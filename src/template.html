@@ -636,7 +636,7 @@ function normalize(){
 
 /* ═════════════ STAV ═════════════ */
 const state={lang:'cs',layer:'conflicts',view:'globe',filter:'all',selectedId:null,query:'',sort:'level',year:{},texture:'night',
-  opts:{relief:true,stars:true,borders:true,countries:true,labels:false,ai:false},autoRotate:true,touring:false};
+  opts:{relief:true,stars:false,borders:true,countries:true,labels:false,ai:false},autoRotate:true,touring:false};
 let globe=null,countryFeatures=[],tourTimer=null,playTimer=null,flat=null;
 const RANGE={};
 
@@ -943,6 +943,7 @@ function initGlobe(){
     .polygonLabel(f=>{const c=countryMap().get(f.id)||originMap().get(f.id);return c?tipHtml(c):''})
     .onPolygonClick(f=>{const c=countryMap().get(f.id)||originMap().get(f.id);if(c){stopTour();select(c.id,false)}})
     .onPolygonHover(f=>{$('#globeCanvas').style.cursor=f&&(countryMap().has(f.id)||originMap().has(f.id))?'pointer':''});
+  try{globe.renderer().setPixelRatio(Math.min(window.devicePixelRatio||1,1.5))}catch(e){}
   const ctr=globe.controls();ctr.autoRotate=state.autoRotate;ctr.autoRotateSpeed=.35;ctr.enableDamping=true;
   ctr.addEventListener('start',()=>{if(state.touring)stopTour()});
   globe.pointOfView(homePov(),0);
@@ -967,8 +968,10 @@ function setAi(on){state.opts.ai=on;$('#aiBtn').classList.toggle('on',on);if(!on
 const homePov=()=>({lat:22,lng:30,altitude:innerWidth<700?3.1:2.3});
 
 /* ═════════════ PLOCHÁ MAPA (D3) ═════════════ */
+let flatFeatures=null;
 function initFlat(){
   if(typeof d3==='undefined'||flat)return;
+  fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json').then(r=>r.json()).then(w=>{flatFeatures=topojson.feature(w,w.objects.countries).features.filter(f=>f.id!=='010');renderFlat()}).catch(()=>{});
   const svg=d3.select('#flatMap').append('svg');const g=svg.append('g');
   flat={svg,g,proj:d3.geoNaturalEarth1(),k:1};
   flat.path=d3.geoPath(flat.proj);
@@ -997,7 +1000,7 @@ function scaleMarks(){
 function renderFlat(){
   if(!flat||state.view!=='map')return;
   const data=visible(),sel=state.selectedId,cm=countryMap(),om=originMap(),P=flat.proj;
-  flat.land.selectAll('path').data(countryFeatures,f=>f.id).join('path').attr('class',f=>'land'+(cm.has(f.id)||om.has(f.id)?' hit':''))
+  flat.land.selectAll('path').data(flatFeatures||countryFeatures,f=>f.id).join('path').attr('class',f=>'land'+(cm.has(f.id)||om.has(f.id)?' hit':''))
     .attr('d',flat.path)
     .style('fill',f=>{const c=state.opts.countries&&cm.get(f.id);if(c)return colorOf(c)+(c.id===sel?'cc':'66');if(state.opts.countries&&om.get(f.id))return '#ff475740';return '#14263c'})
     .style('stroke',f=>{const c=cm.get(f.id);return c&&state.opts.countries?colorOf(c):'#5d7da3'})
@@ -1058,9 +1061,9 @@ function togglePlay(){
 }
 
 /* ═════════════ PREFERENCE, UDÁLOSTI ═════════════ */
-function savePrefs(){try{localStorage.setItem('atlas-prefs2',JSON.stringify({texture:state.texture,opts:state.opts,lang:state.lang,view:state.view}))}catch(e){}}
+function savePrefs(){try{localStorage.setItem('atlas-prefs3',JSON.stringify({texture:state.texture,opts:state.opts,lang:state.lang,view:state.view}))}catch(e){}}
 function loadPrefs(){
-  let saved=null;try{saved=JSON.parse(localStorage.getItem('atlas-prefs2')||'null')}catch(e){}
+  let saved=null;try{saved=JSON.parse(localStorage.getItem('atlas-prefs3')||'null')}catch(e){}
   if(saved){if(TEXTURES[saved.texture])state.texture=saved.texture;Object.assign(state.opts,saved.opts||{});if(T[saved.lang])state.lang=saved.lang;if(saved.view==='map')state.view='map'}
   else if(!/^(cs|sk)/.test(navigator.language||'cs'))state.lang='en';
   const q=new URLSearchParams(location.search);if(T[q.get('lang')])state.lang=q.get('lang');
@@ -1104,7 +1107,7 @@ normalize();loadPrefs();setupYears();$('#aiBtn').classList.toggle('on',!!state.o
 document.body.classList.toggle('mode-map',state.view==='map');
 initGlobe();if(state.view==='map')initFlat();
 applyLang();
-fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json').then(r=>r.json())
+fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r=>r.json())
   .then(w=>{countryFeatures=topojson.feature(w,w.objects.countries).features.filter(f=>f.id!=='010');updateViz()})
   .catch(()=>toast(t('bordersErr')));
 const fromHash=decodeURIComponent(location.hash.slice(1));
