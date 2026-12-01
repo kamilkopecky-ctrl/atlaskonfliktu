@@ -96,7 +96,7 @@ main.app{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background
 #flatMap .mk.sel{stroke:#fff;stroke-width:2}
 #flatMap .pulse{fill:none;vector-effect:non-scaling-stroke;stroke-width:1.5;animation:pul 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pul{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(2.4)}}
-#flatMap .lbl{font:600 11px var(--fd);fill:#fff;paint-order:stroke;stroke:#060c16;stroke-width:3px;pointer-events:none}
+#flatMap .lbl{font-family:var(--fd);font-weight:600;fill:#fff;paint-order:stroke;stroke:#060c16;stroke-width:3px;pointer-events:none}
 .ftip{position:absolute;z-index:8;pointer-events:none;display:none}
 
 .panel-glass{background:#0a1524e0;border:1px solid var(--line2);backdrop-filter:blur(10px)}
@@ -444,6 +444,7 @@ cs:{
   att:{official:'Oficiální atribuce',researchers:'Bezpečnostní výzkum',suspected:'Podezření'},
   fOfficial:'Oficiální atribuce',
   nuke:'Jaderná mocnost',nukeU:'Nepřiznaný jaderný arzenál (odhad SIPRI)',nukeParty:'Stranou konfliktu je jaderná mocnost',
+  originOf:'přisouzený původ',originClick:'Kliknutím zobrazíte seznam',
   radarBtn:'Živé DDoS toky',radarShare:'útoků (7 dní)',radarNote:'Oranžové toky: podíl DDoS útoků podle polohy zdrojových IP za 7 dní – nejde o atribuci státu.',warwatch:'Právní klasifikace (WAR WATCH)',
   aiBtn:'AI zbraně',aiFull:'Plně autonomní',aiSemi:'Poloautonomní',aiLegendNote:'◆ plný = plně autonomní, ◇ obrys = poloautonomní',
   aiType:{loitering:'Bezpilotní munice',terminal:'Dron s AI naváděním',swarm:'Roj dronů',strike:'Útočný dron s AI',targeting:'AI výběr cílů'},
@@ -488,6 +489,7 @@ en:{
   att:{official:'Official attribution',researchers:'Security research',suspected:'Suspected'},
   fOfficial:'Official attribution',
   nuke:'Nuclear-armed state',nukeU:'Undeclared nuclear arsenal (SIPRI estimate)',nukeParty:'A nuclear-armed state is a party to the conflict',
+  originOf:'attributed origin of',originClick:'Click to list them',
   radarBtn:'Live DDoS flows',radarShare:'of attacks (7 days)',radarNote:'Orange flows: share of DDoS attacks by source-IP location over 7 days – not a state attribution.',warwatch:'Legal classification (WAR WATCH)',
   aiBtn:'AI weapons',aiFull:'Fully autonomous',aiSemi:'Semi-autonomous',aiLegendNote:'◆ filled = fully autonomous, ◇ outline = semi-autonomous',
   aiType:{loitering:'Loitering munition',terminal:'AI terminal-guidance drone',swarm:'Drone swarm',strike:'AI attack drone',targeting:'AI targeting system'},
@@ -875,7 +877,9 @@ async function loadExternal(){
 
 /* ═════════════ VIZUALIZACE: SPOLEČNÉ ═════════════ */
 function countryMap(){const m=new Map();visible().forEach(c=>c.countries.forEach(id=>{const cur=m.get(id);if(!cur||RANK[c.level]<RANK[cur.level])m.set(id,c)}));return m}
-function originMap(){const m=new Map();if(isCyber())visible().forEach(c=>{if(c.originNum&&!m.has(c.originNum))m.set(c.originNum,c)});return m}
+function originMap(){const m=new Map();if(isCyber())visible().forEach(c=>{if(!c.originNum)return;if(!m.has(c.originNum))m.set(c.originNum,{origin:c.from.c,list:[]});m.get(c.originNum).list.push(c)});return m}
+const originTip=o=>`<div class="tooltip"><b>${safe(countryName(o.origin))}</b> – ${t('originOf')} ${plural(o.list.length,W.ops)}<br><small>${o.list.slice(0,5).map(c=>'• '+safe(L(c.name))).join('<br>')}${o.list.length>5?'<br>…':''}</small><br><small style="color:var(--accent)">${t('originClick')}</small></div>`;
+function openOrigin(o){stopTour();state.query=countryName(o.origin);$('#search').value=state.query;setSide(true);render()}
 function radarArcs(){if(!isCyber()||!state.opts.radar||!DATA.radar?.pairs)return [];const mx=Math.max(...DATA.radar.pairs.map(p=>p.v))||1;
   return DATA.radar.pairs.map(p=>{const a=centroidOf(p.o),b=centroidOf(p.t);return a&&b?{radar:1,p,w:p.v/mx,sLat:a[0],sLng:a[1],eLat:b[0],eLng:b[1]}:null}).filter(Boolean)}
 function arcsFor(data){if(!isCyber())return [];const out=radarArcs();data.forEach(c=>{const o=GEO[c.from.c];if(!o)return;c.targets.forEach(tg=>{const g=GEO[tg];if(g)out.push({c,sLat:o[1],sLng:o[2],eLat:g[1],eLng:g[2]})})});return out}
@@ -940,8 +944,8 @@ function initGlobe(){
     .htmlLat('lat').htmlLng('lng').htmlAltitude(.05)
     .htmlElement(c=>c._ai?aiIcon(c):(()=>{const el=document.createElement('div');el.className='glabel';el.style.setProperty('--c',colorOf(c));el.textContent=L(c.name);return el})())
     .polygonsTransitionDuration(300)
-    .polygonLabel(f=>{const c=countryMap().get(f.id)||originMap().get(f.id);return c?tipHtml(c):''})
-    .onPolygonClick(f=>{const c=countryMap().get(f.id)||originMap().get(f.id);if(c){stopTour();select(c.id,false)}})
+    .polygonLabel(f=>{const c=countryMap().get(f.id);if(c)return tipHtml(c);const o=originMap().get(f.id);return o?originTip(o):''})
+    .onPolygonClick(f=>{const c=countryMap().get(f.id);if(c){stopTour();select(c.id,false);return}const o=originMap().get(f.id);if(o)openOrigin(o)})
     .onPolygonHover(f=>{$('#globeCanvas').style.cursor=f&&(countryMap().has(f.id)||originMap().has(f.id))?'pointer':''});
   try{globe.renderer().setPixelRatio(Math.min(window.devicePixelRatio||1,1.5))}catch(e){}
   const ctr=globe.controls();ctr.autoRotate=state.autoRotate;ctr.autoRotateSpeed=.35;ctr.enableDamping=true;
@@ -995,7 +999,7 @@ function scaleMarks(){
   flat.marks.selectAll('.mk').attr('width',d=>d.s/k).attr('height',d=>d.s/k).attr('x',d=>d.x-d.s/k/2).attr('y',d=>d.y-d.s/k/2);
   flat.marks.selectAll('.pulse').attr('r',14/k);
   const s2=16/k;flat.ai.selectAll('g.aim').attr('transform',d=>`translate(${d.x},${d.y})`);flat.ai.selectAll('g.aim rect').attr('x',-s2/2).attr('y',-s2/2).attr('width',s2).attr('height',s2).attr('transform','rotate(45)');flat.ai.selectAll('g.aim text').attr('font-size',8/k).attr('y',3/k);
-  flat.labels.selectAll('text').attr('font-size',11/k).attr('stroke-width',3/k).attr('x',d=>d.x+8/k).attr('y',d=>d.y+4/k);
+  flat.labels.selectAll('text').style('font-size',(11/k)+'px').style('stroke-width',(3/k)+'px').attr('x',d=>d.x+8/k).attr('y',d=>d.y+4/k);
 }
 function renderFlat(){
   if(!flat||state.view!=='map')return;
@@ -1004,8 +1008,8 @@ function renderFlat(){
     .attr('d',flat.path)
     .style('fill',f=>{const c=state.opts.countries&&cm.get(f.id);if(c)return colorOf(c)+(c.id===sel?'cc':'66');if(state.opts.countries&&om.get(f.id))return '#ff475740';return '#14263c'})
     .style('stroke',f=>{const c=cm.get(f.id);return c&&state.opts.countries?colorOf(c):'#5d7da3'})
-    .on('click',(e,f)=>{const c=cm.get(f.id)||om.get(f.id);if(c){stopTour();select(c.id,false)}})
-    .on('mousemove',(e,f)=>{const c=cm.get(f.id)||om.get(f.id);showTip(e,c)}).on('mouseleave',()=>showTip(null));
+    .on('click',(e,f)=>{const c=cm.get(f.id);if(c){stopTour();select(c.id,false);return}const o=om.get(f.id);if(o)openOrigin(o)})
+    .on('mousemove',(e,f)=>{const c=cm.get(f.id);if(c)return showTip(e,c);const o=om.get(f.id);if(!o)return showTip(null);const el=$('#ftip'),r=$('#stage').getBoundingClientRect();el.innerHTML=originTip(o);el.style.display='block';el.style.left=(e.clientX-r.left+14)+'px';el.style.top=(e.clientY-r.top+14)+'px'}).on('mouseleave',()=>showTip(null));
   const arcs=arcsFor(data).map(a=>{const s=P([a.sLng,a.sLat]),e=P([a.eLng,a.eLat]);const mx=(s[0]+e[0])/2,my=(s[1]+e[1])/2,dx=e[0]-s[0],dy=e[1]-s[1],d=Math.hypot(dx,dy);
     return {...a,d:`M${s[0]},${s[1]} Q${mx+dy*.25},${my-dx*.25 - d*.08} ${e[0]},${e[1]}`}});
   flat.arcs.selectAll('path').data(arcs).join('path').attr('class',a=>'arc'+(a.radar?' radar':a.c.id===sel?' sel':'')).attr('d',a=>a.d).attr('stroke',a=>a.radar?'#ffb347':colorOf(a.c)).style('stroke-width',a=>a.radar?.6+a.w*3:null).style('opacity',a=>a.radar?.35+a.w*.6:null)
