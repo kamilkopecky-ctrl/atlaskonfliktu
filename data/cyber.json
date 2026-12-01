@@ -1,0 +1,164 @@
+{
+  "updated": "2026-12-01",
+  "note": "Kybernetické a hybridní operace s veřejnou atribucí. kind: cyber | hybrid. cat: destructive | espionage | prepositioning | theft | ddos | influence | sabotage | airspace | undersea. attribution.level: official (oficiální atribuce státu) | researchers (bezpečnostní výzkum) | suspected (podezření, vyšetřování). from.c / targets = ISO2 kódy.",
+  "global": [
+    {"n": "3 416", "label": {"cs": "politicky významných kyberincidentů 2000–2024 (EuRepoC)", "en": "politically relevant cyber incidents 2000–2024 (EuRepoC)"}, "url": "https://zenodo.org/records/14965395"},
+    {"n": "151", "label": {"cs": "ruských hybridních akcí v Evropě 2/2022–2/2026 (Globsec)", "en": "Russian hybrid actions in Europe 2/2022–2/2026 (Globsec)"}, "url": "https://www.everycrsreport.com/reports/R49134.html"}
+  ],
+  "incidents": [
+    {
+      "id": "handala-stryker", "kind": "cyber", "cat": "destructive", "date": "2026-03-11",
+      "from": {"c": "ir", "actor": "Handala Hack (MOIS)"}, "targets": ["us", "il"],
+      "attribution": {"level": "official", "by": {"cs": "Ministerstvo spravedlnosti USA (březen 2026)", "en": "US Department of Justice (March 2026)"}},
+      "name": {"cs": "Írán: Handala a wiper proti Strykeru", "en": "Iran: Handala wiper against Stryker"},
+      "summary": {
+        "cs": "Během války s Íránem se persona Handala přihlásila k destruktivnímu útoku na americkou zdravotnickou firmu Stryker a k útokům na izraelské cíle. Ministerstvo spravedlnosti USA ji označilo za krycí identitu íránského ministerstva zpravodajství (MOIS) a FBI zabavila její domény.",
+        "en": "During the Iran war the Handala persona claimed a destructive attack on US med-tech firm Stryker and attacks on Israeli targets. The US Justice Department identified it as a front for Iran's Ministry of Intelligence (MOIS), and the FBI seized its domains."
+      },
+      "sources": [["Unit 42", "https://unit42.paloaltonetworks.com/iranian-cyberattacks-2026/"], ["JISS", "https://jiss.org.il/en/davidi-irans-escalating-cyberwar/"], ["Wikipedia", "https://en.wikipedia.org/wiki/Cyberwarfare_during_the_2026_Iran_war"]]
+    },
+    {
+      "id": "poland-grid", "kind": "cyber", "cat": "destructive", "date": "2025-12-29",
+      "from": {"c": "ru", "actor": "Sandworm / Berserk Bear"}, "targets": ["pl"],
+      "attribution": {"level": "researchers", "by": {"cs": "CERT Polska (Berserk Bear), ESET (Sandworm, střední jistota)", "en": "CERT Polska (Berserk Bear), ESET (Sandworm, medium confidence)"}},
+      "name": {"cs": "Útok na polskou energetickou síť", "en": "Attack on Poland's power grid"},
+      "summary": {
+        "cs": "Na přelomu roku 2025 zasáhl destruktivní malware DynoWiper řídicí systémy zhruba 30 zařízení decentralizované výroby energie. Výpadku proudu se podařilo zabránit; útok je připisován ruským státním skupinám.",
+        "en": "At the turn of 2025 the destructive DynoWiper malware hit control systems at around 30 distributed energy facilities. A blackout was averted; the attack is attributed to Russian state groups."
+      },
+      "sources": [["ESET", "https://www.welivesecurity.com/en/eset-research/eset-research-sandworm-cyberattack-poland-power-grid-late-2025/"], ["The Record", "https://therecord.media/poland-electrical-grid-cyberattack-30-facilities-affected"]]
+    },
+    {
+      "id": "ukraine-cyber", "kind": "cyber", "cat": "destructive", "date": "2022-02-23",
+      "from": {"c": "ru", "actor": "GRU – Sandworm (APT44) a další"}, "targets": ["ua"],
+      "attribution": {"level": "official", "by": {"cs": "Ukrajina, EU, Spojené království, USA", "en": "Ukraine, EU, United Kingdom, US"}},
+      "name": {"cs": "Kybernetická válka proti Ukrajině", "en": "Cyber war against Ukraine"},
+      "summary": {
+        "cs": "Souběžně s invazí probíhají ruské destruktivní útoky wipery na ukrajinské úřady, energetiku a telekomunikace, kyberšpionáž i vlivové operace. Jde o nejdelší kybernetickou kampaň doprovázející konvenční válku.",
+        "en": "Alongside the invasion, Russia conducts destructive wiper attacks on Ukrainian government, energy and telecoms, plus espionage and influence operations – the longest cyber campaign accompanying a conventional war."
+      },
+      "sources": [["CERT-UA", "https://cert.gov.ua/"], ["EuRepoC", "https://eurepoc.eu/"]]
+    },
+    {
+      "id": "apt31-czech", "kind": "cyber", "cat": "espionage", "date": "2025-05-28",
+      "from": {"c": "cn", "actor": "APT31"}, "targets": ["cz"],
+      "attribution": {"level": "official", "by": {"cs": "Vláda ČR – národní atribuce (BIS, VZ, ÚZSI, NÚKIB)", "en": "Czech government – national attribution (BIS, VZ, ÚZSI, NÚKIB)"}},
+      "name": {"cs": "Čína: APT31 proti českému MZV", "en": "China: APT31 against the Czech MFA"},
+      "summary": {
+        "cs": "Česká vláda v květnu 2025 poprvé provedla národní atribuci a s vysokou mírou jistoty označila Čínu za odpovědnou za kampaň proti neutajované síti Ministerstva zahraničních věcí. NÚKIB i v roce 2026 upozorňuje na aktivitu APT31.",
+        "en": "In May 2025 the Czech government made its first national attribution, naming China with high confidence as responsible for a campaign against an unclassified Foreign Ministry network. NÚKIB continued to warn of APT31 activity in 2026."
+      },
+      "sources": [["MZV ČR", "https://mzv.gov.cz/jnp/cz/udalosti_a_media/tiskove_zpravy/prohlaseni_vlady_ceske_republiky.html"], ["NÚKIB", "https://nukib.gov.cz/cs/infoservis/aktuality/2453-nukib-vydal-zpravu-o-stavu-kyberneticke-bezpecnosti-cr-za-rok-2025-incidentu-ubylo-sofistikovanost-utocniku-roste/"]]
+    },
+    {
+      "id": "salt-typhoon", "kind": "cyber", "cat": "espionage", "date": "2024-09-25",
+      "from": {"c": "cn", "actor": "Salt Typhoon"}, "targets": ["us"],
+      "attribution": {"level": "official", "by": {"cs": "CISA, FBI, NSA a spojenci", "en": "CISA, FBI, NSA and allies"}},
+      "name": {"cs": "Čína: Salt Typhoon v telekomunikacích", "en": "China: Salt Typhoon in telecoms"},
+      "summary": {
+        "cs": "Čínská státní skupina pronikla do nejméně devíti amerických operátorů včetně systémů pro zákonné odposlechy a působí i v sítích dalších zemí. V roce 2026 bezpečnostní firmy dál hlásí nové průniky do telekomunikací.",
+        "en": "A Chinese state group breached at least nine US carriers, including lawful-intercept systems, and operates in other countries' networks too. In 2026 security firms continued to report new telecom intrusions."
+      },
+      "sources": [["CISA", "https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors/china"], ["Tech Times", "https://www.techtimes.com/articles/321930/20260729/state-hackers-already-inside-cisa-demands-pre-built-infrastructure-isolation-plans.htm"]]
+    },
+    {
+      "id": "volt-typhoon", "kind": "cyber", "cat": "prepositioning", "date": "2023-05-24",
+      "from": {"c": "cn", "actor": "Volt Typhoon"}, "targets": ["us"],
+      "attribution": {"level": "official", "by": {"cs": "CISA, NSA, FBI; výroční hodnocení ODNI 2026", "en": "CISA, NSA, FBI; ODNI 2026 Annual Threat Assessment"}},
+      "name": {"cs": "Čína: Volt Typhoon v kritické infrastruktuře", "en": "China: Volt Typhoon in critical infrastructure"},
+      "summary": {
+        "cs": "Podle amerických úřadů se skupina nesoustředí na krádež dat, ale na skryté předpozicování v energetice, vodárenství a dopravě, aby mohla služby narušit v případě krize nebo konfliktu.",
+        "en": "According to US agencies, the group focuses not on data theft but on covert pre-positioning in energy, water and transport, enabling disruption of services in a crisis or conflict."
+      },
+      "sources": [["CISA", "https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors/china"]]
+    },
+    {
+      "id": "binance-heist", "kind": "cyber", "cat": "theft", "date": "2026-10-29",
+      "from": {"c": "kp", "actor": "TraderTraitor (Lazarus)"}, "targets": [],
+      "attribution": {"level": "official", "by": {"cs": "FBI (31. října 2026)", "en": "FBI (31 October 2026)"}},
+      "name": {"cs": "KLDR: krádež 6,3 mld. USD z Binance", "en": "North Korea: $6.3bn Binance theft"},
+      "summary": {
+        "cs": "Největší krádež kryptoměn v historii. FBI ji připsala severokorejské skupině TraderTraitor, napojené na Lazarus; část prostředků se podařilo zmrazit. Krádeže kryptoměn jsou pro KLDR významným státním příjmem.",
+        "en": "The largest crypto theft on record. The FBI attributed it to North Korea's TraderTraitor, linked to Lazarus; part of the funds was frozen. Crypto theft is a major state revenue source for Pyongyang."
+      },
+      "sources": [["BleepingComputer", "https://www.bleepingcomputer.com/news/security/fbi-links-63-billion-binance-crypto-heist-to-north-korean-hackers/"], ["NPR", "https://www.npr.org/2026/11/02/nx-s1-6023424/fbi-says-north-korean-hackers-are-behind-the-theft-of-6-3b-from-binance"]]
+    },
+    {
+      "id": "cz-ddos", "kind": "cyber", "cat": "ddos", "date": "2026-01-15",
+      "from": {"c": "ru", "actor": "Proruští hacktivisté (NoName057(16) aj.)"}, "targets": ["cz"],
+      "attribution": {"level": "suspected", "by": {"cs": "NÚKIB – proruští hacktivisté (bez státní atribuce)", "en": "NÚKIB – pro-Russian hacktivists (no state attribution)"}},
+      "name": {"cs": "Vlna DDoS útoků na Česko", "en": "DDoS wave against Czechia"},
+      "summary": {
+        "cs": "V prvním čtvrtletí 2026 evidoval NÚKIB přes 70 incidentů, nejvíce za poslední rok; nárůst způsobila hlavně lednová vlna DDoS útoků proruských hacktivistů na weby úřadů a firem.",
+        "en": "In Q1 2026 NÚKIB recorded over 70 incidents, the most in a year, driven mainly by a January wave of DDoS attacks by pro-Russian hacktivists on government and company websites."
+      },
+      "sources": [["NÚKIB Q1 2026", "https://nukib.gov.cz/download/publikace/vyzkum/2026-Ctvrtletni-prehled-hrozeb_Q1.pdf"]]
+    },
+    {
+      "id": "leipzig-drone", "kind": "hybrid", "cat": "sabotage", "date": "2026-08-04",
+      "from": {"c": "ru", "actor": "Ruské zpravodajské služby"}, "targets": ["de"],
+      "attribution": {"level": "official", "by": {"cs": "Vláda SRN (1. září 2026)", "en": "German government (1 September 2026)"}},
+      "name": {"cs": "Sabotážní dron na letišti Lipsko/Halle", "en": "Sabotage drone at Leipzig/Halle airport"},
+      "summary": {
+        "cs": "Dron s výbušninou zasáhl křídlo nákladního letounu An-124 poblíž palivové nádrže. Německá vláda útok připsala Rusku jako součást širšího vzorce hybridních operací v Evropě.",
+        "en": "An explosive-laden drone struck the wing of an An-124 cargo aircraft near its fuel tank. The German government attributed the attack to Russia as part of a broader pattern of hybrid operations in Europe."
+      },
+      "sources": [["Recorded Future", "https://www.recordedfuture.com/blog/russia-new-generation-warfare"], ["ACLED", "https://acleddata.com/report/sabotage-escalation-russias-hybrid-threats-ramp-across-europe"]]
+    },
+    {
+      "id": "sabotage-europe", "kind": "hybrid", "cat": "sabotage", "date": "2026-04-01",
+      "from": {"c": "ru", "actor": "GRU / najímaní agenti"}, "targets": ["de", "pl", "ee", "lt", "bg", "sk"],
+      "attribution": {"level": "suspected", "by": {"cs": "národní úřady a novináři (EBU/SVT), ACLED, Globsec", "en": "national authorities and journalists (EBU/SVT), ACLED, Globsec"}},
+      "name": {"cs": "Sabotáže a žhářství v Evropě", "en": "Sabotage and arson across Europe"},
+      "summary": {
+        "cs": "Rusko podle západních zpravodajců najímá přes sociální sítě jednorázové agenty k žhářství a sabotážím, nově i proti výrobcům dronů a munice. Společné vyšetřování EBU a SVT napočítalo mezi dubnem a říjnem 2026 nejméně 54 útoků nebo pokusů spojovaných s Ruskem.",
+        "en": "According to Western intelligence, Russia recruits disposable agents via social media for arson and sabotage, increasingly against drone and munitions makers. A joint EBU/SVT investigation counted at least 54 attacks or plots linked to Russia between April and October 2026."
+      },
+      "sources": [["ACLED", "https://acleddata.com/report/sabotage-escalation-russias-hybrid-threats-ramp-across-europe"], ["CRS", "https://www.everycrsreport.com/reports/R49134.html"]]
+    },
+    {
+      "id": "baltic-cables", "kind": "hybrid", "cat": "undersea", "date": "2025-12-31",
+      "from": {"c": "ru", "actor": "Lodě stínové flotily"}, "targets": ["fi", "ee", "lv", "se"],
+      "attribution": {"level": "suspected", "by": {"cs": "vyšetřování Finska a dalších států, obžaloba kapitána lodi Fitburg", "en": "investigations by Finland and others; charges against the Fitburg captain"}},
+      "name": {"cs": "Poškozování kabelů v Baltském moři", "en": "Undersea cable damage in the Baltic"},
+      "summary": {
+        "cs": "Lodě ruské stínové flotily jsou podezřelé z poškozování podmořských kabelů a plynovodů tažením kotev. Od roku 2023 jde o 11 poškozených prvků infrastruktury; po silvestrovském přerušení kabelů 2025 Finsko obžalovalo kapitána lodi Fitburg.",
+        "en": "Russian shadow-fleet vessels are suspected of damaging undersea cables and pipelines by dragging anchors – 11 pieces of infrastructure since 2023. After the New Year's Eve 2025 cable cuts, Finland charged the captain of the Fitburg."
+      },
+      "sources": [["ACLED", "https://acleddata.com/report/russias-shadow-fleet-presents-sustained-hybrid-war-threat-sea"], ["UNITED24", "https://united24media.com/latest-news/eu-pledges-action-on-russian-shadow-fleet-after-baltic-sea-cable-damage-14704"]]
+    },
+    {
+      "id": "drone-incursions", "kind": "hybrid", "cat": "airspace", "date": "2025-09-09",
+      "from": {"c": "ru", "actor": "Ruské ozbrojené síly"}, "targets": ["pl", "ee", "se"],
+      "attribution": {"level": "official", "by": {"cs": "Polsko, Estonsko, Švédsko, NATO", "en": "Poland, Estonia, Sweden, NATO"}},
+      "name": {"cs": "Drony nad státy NATO", "en": "Drones over NATO states"},
+      "summary": {
+        "cs": "V září 2025 přeletělo nad Polsko asi 21 ruských dronů a uzavřela se letiště ve Varšavě, Řešově a Lublinu. Narušování vzdušného prostoru pokračovalo i v roce 2026, například nad Öresundem (únor) a Estonskem (září).",
+        "en": "In September 2025 some 21 Russian drones crossed into Poland, closing airports in Warsaw, Rzeszów and Lublin. Airspace violations continued in 2026, e.g. over the Øresund (February) and Estonia (September)."
+      },
+      "sources": [["Wikipedia", "https://en.wikipedia.org/wiki/%C3%98resund_drone_incident"], ["Recorded Future", "https://www.recordedfuture.com/blog/russia-new-generation-warfare"]]
+    },
+    {
+      "id": "elections", "kind": "hybrid", "cat": "influence", "date": "2024-12-06",
+      "from": {"c": "ru", "actor": "Vlivové sítě napojené na Rusko"}, "targets": ["ro", "md"],
+      "attribution": {"level": "official", "by": {"cs": "rumunské a moldavské úřady", "en": "Romanian and Moldovan authorities"}},
+      "name": {"cs": "Zásahy do voleb (Rumunsko, Moldavsko)", "en": "Election interference (Romania, Moldova)"},
+      "summary": {
+        "cs": "Rumunský ústavní soud v prosinci 2024 zrušil první kolo prezidentských voleb po odtajnění zpráv o koordinované kampani na sociálních sítích. Moldavské úřady hlásily rozsáhlé ruské vměšování i před parlamentními volbami v září 2025.",
+        "en": "Romania's Constitutional Court annulled the first round of the presidential election in December 2024 after declassified reports of a coordinated social-media campaign. Moldovan authorities reported large-scale Russian interference before the September 2025 parliamentary election."
+      },
+      "sources": [["Wikipedia – RO 2024", "https://en.wikipedia.org/wiki/2024_Romanian_presidential_election"], ["Wikipedia – MD 2025", "https://en.wikipedia.org/wiki/2025_Moldovan_parliamentary_election"]]
+    },
+    {
+      "id": "taiwan", "kind": "hybrid", "cat": "undersea", "date": "2026-03-30",
+      "from": {"c": "cn", "actor": "ČLR – státní a napojení aktéři"}, "targets": ["tw"],
+      "attribution": {"level": "suspected", "by": {"cs": "tchajwanské úřady (Národní bezpečnostní úřad)", "en": "Taiwanese authorities (National Security Bureau)"}},
+      "name": {"cs": "Tlak na Tchaj-wan: kyber a kabely", "en": "Pressure on Taiwan: cyber and cables"},
+      "summary": {
+        "cs": "Tchaj-wan čelí podle vlastních úřadů milionům pokusů o průnik denně, připisovaným Číně, a opakovanému přerušování podmořských kabelů, naposledy kabelu Tchaj-wan–Macu v březnu 2026.",
+        "en": "According to its own authorities, Taiwan faces millions of intrusion attempts a day attributed to China, and repeated undersea cable cuts, most recently the Taiwan–Matsu cable in March 2026."
+      },
+      "sources": [["NSB Taiwan", "https://www.nsb.gov.tw/en/"], ["War Watch", "https://warwatchlive.com/analysis/undersea-cable-security-2026.html"]]
+    }
+  ]
+}

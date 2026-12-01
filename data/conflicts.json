@@ -1,0 +1,1255 @@
+{
+  "updated": "2026-12-01",
+  "note": "Redakčně ověřený přehled. level: war | major | tension | calm. phase = datum začátku současné fáze (ISO). countries = ISO 3166-1 numerické kódy (world-atlas). acled = názvy zemí v ACLED. sides = dvě strany konfliktu; c = ISO2 kód státu (vlajka), n = nestátní aktér, r: support = podporovatel.",
+  "global": {
+    "year": 2025,
+    "stateBased": 65,
+    "wars": 13,
+    "interstate": 8,
+    "source": "https://www.uu.se/en/press/press-releases/2026/2026-06-09-ucdp-record-number-of-conflicts-between-states"
+  },
+  "conflicts": [
+    {
+      "id": "ukraine",
+      "level": "war",
+      "lat": 49.0,
+      "lng": 32.0,
+      "scale": 6.5,
+      "since": 2022,
+      "phase": "2022-02-24",
+      "countries": [
+        "804"
+      ],
+      "acled": [
+        "Ukraine"
+      ],
+      "sides": [
+        [
+          {
+            "c": "ru"
+          }
+        ],
+        [
+          {
+            "c": "ua"
+          }
+        ]
+      ],
+      "name": {
+        "cs": "Rusko–Ukrajina",
+        "en": "Russia–Ukraine"
+      },
+      "place": {
+        "cs": "Ukrajina",
+        "en": "Ukraine"
+      },
+      "start": {
+        "cs": "24. února 2022 (konflikt od 2014)",
+        "en": "24 February 2022 (conflict since 2014)"
+      },
+      "type": {
+        "cs": "Mezistátní válka",
+        "en": "Interstate war"
+      },
+      "summary": {
+        "cs": "Plnohodnotná ruská invaze se blíží pátému výročí. V listopadu 2026 se v Abú Zabí obnovila třístranná jednání s USA; Ukrajina nabízí příměří na současné linii dotyku, Rusko trvá na dalších územních požadavcích.",
+        "en": "Russia's full-scale invasion is nearing its fifth anniversary. Trilateral talks with the US resumed in Abu Dhabi in November 2026; Ukraine offers a ceasefire along the current contact line while Russia maintains further territorial demands."
+      },
+      "sources": [
+        [
+          "ACLED",
+          "https://acleddata.com/"
+        ],
+        [
+          "UCDP",
+          "https://ucdp.uu.se/"
+        ],
+        [
+          "OSN / UN Ukraine",
+          "https://ukraine.un.org/"
+        ]
+      ],
+      "region": "europe"
+    },
+    {
+      "id": "sudan",
+      "level": "war",
+      "lat": 13.5,
+      "lng": 30.0,
+      "scale": 6.5,
+      "since": 2023,
+      "phase": "2023-04-15",
+      "countries": [
+        "729"
+      ],
+      "acled": [
+        "Sudan"
+      ],
+      "sides": [
+        [
+          {
+            "c": "sd",
+            "n": {
+              "cs": "Súdánská armáda (SAF)",
+              "en": "Sudanese Armed Forces (SAF)"
+            }
+          }
+        ],
+        [
+          {
+            "n": {
+              "cs": "Jednotky rychlé podpory (RSF)",
+              "en": "Rapid Support Forces (RSF)"
+            }
+          }
+        ]
+      ],
+      "name": {
+        "cs": "Válka v Súdánu",
+        "en": "War in Sudan"
+      },
+      "place": {
+        "cs": "Súdán (Kordofán, Dárfúr, Modrý Nil)",
+        "en": "Sudan (Kordofan, Darfur, Blue Nile)"
+      },
+      "start": {
+        "cs": "15. dubna 2023",
+        "en": "15 April 2023"
+      },
+      "type": {
+        "cs": "Vnitrostátní ozbrojený konflikt",
+        "en": "Intrastate armed conflict"
+      },
+      "summary": {
+        "cs": "Armáda v listopadu 2026 prolomila obklíčení El Obeidu a postupuje do Západního Kordofánu; RSF drží velkou část Dárfúru. Odhadem až 150 tisíc mrtvých a přes 14 milionů vysídlených – jedna z nejhorších humanitárních krizí světa.",
+        "en": "In November 2026 the army broke the siege of El Obeid and is advancing into West Kordofan; the RSF holds much of Darfur. An estimated up to 150,000 dead and over 14 million displaced – one of the world's worst humanitarian crises."
+      },
+      "sources": [
+        [
+          "ACLED",
+          "https://acleddata.com/"
+        ],
+        [
+          "OCHA Sudan",
+          "https://www.unocha.org/sudan"
+        ],
+        [
+          "UCDP",
+          "https://ucdp.uu.se/"
+        ]
+      ],
+      "region": "africa"
+    },
+    {
+      "id": "myanmar",
+      "level": "war",
+      "lat": 21.0,
+      "lng": 96.0,
+      "scale": 5.7,
+      "since": 2021,
+      "phase": "2021-02-01",
+      "countries": [
+        "104"
+      ],
+      "acled": [
+        "Myanmar"
+      ],
+      "sides": [
+        [
+          {
+            "c": "mm",
+            "n": {
+              "cs": "Vojenská junta",
+              "en": "Military junta"
+            }
+          }
+        ],
+        [
+          {
+            "n": {
+              "cs": "Etnické ozbrojené organizace",
+              "en": "Ethnic armed organisations"
+            }
+          },
+          {
+            "n": {
+              "cs": "Lidové obranné síly (PDF)",
+              "en": "People's Defence Forces (PDF)"
+            }
+          }
+        ]
+      ],
+      "name": {
+        "cs": "Občanská válka v Myanmaru",
+        "en": "Myanmar civil war"
+      },
+      "place": {
+        "cs": "Myanmar",
+        "en": "Myanmar"
+      },
+      "start": {
+        "cs": "1. února 2021 (vojenský převrat)",
+        "en": "1 February 2021 (military coup)"
+      },
+      "type": {
+        "cs": "Vnitrostátní ozbrojený konflikt",
+        "en": "Intrastate armed conflict"
+      },
+      "summary": {
+        "cs": "Boje pokračují na mnoha frontách – v Šanském státě, Mandalaji, Rakhinu i Karenském státě. Junta se opírá hlavně o letecké údery, které opakovaně zasahují civilisty.",
+        "en": "Fighting continues on many fronts – Shan State, Mandalay, Rakhine and Karen State. The junta relies heavily on airstrikes that repeatedly hit civilians."
+      },
+      "sources": [
+        [
+          "ACLED",
+          "https://acleddata.com/"
+        ],
+        [
+          "UCDP",
+          "https://ucdp.uu.se/"
+        ],
+        [
+          "OSN / UN Myanmar",
+          "https://myanmar.un.org/"
+        ]
+      ],
+      "region": "asia"
+    },
+    {
+      "id": "iran",
+      "level": "war",
+      "lat": 30.5,
+      "lng": 53.5,
+      "scale": 6.5,
+      "since": 2026,
+      "phase": "2026-02-28",
+      "countries": [
+        "364"
+      ],
+      "acled": [
+        "Iran"
+      ],
+      "sides": [
+        [
+          {
+            "c": "us"
+          },
+          {
+            "c": "il"
+          }
+        ],
+        [
+          {
+            "c": "ir"
+          }
+        ]
+      ],
+      "name": {
+        "cs": "Válka s Íránem a krize v Hormuzu",
+        "en": "Iran war & Hormuz crisis"
+      },
+      "place": {
+        "cs": "Írán, Perský záliv, Hormuzský průliv",
+        "en": "Iran, Persian Gulf, Strait of Hormuz"
+      },
+      "start": {
+        "cs": "28. února 2026",
+        "en": "28 February 2026"
+      },
+      "type": {
+        "cs": "Mezistátní válka",
+        "en": "Interstate war"
+      },
+      "summary": {
+        "cs": "Válka začala americko-izraelskými údery 28. února 2026. Příměří z dubna a Islámábádské memorandum z června se v červenci rozpadly; v listopadu pokračovala americká blokáda íránských přístavů, útoky na tankery a jednání o ukončení bojů.",
+        "en": "The war began with US-Israeli strikes on 28 February 2026. An April ceasefire and the June Islamabad Memorandum collapsed in July; in November the US blockade of Iranian ports, attacks on tankers and talks on ending the fighting continued."
+      },
+      "sources": [
+        [
+          "ACLED",
+          "https://acleddata.com/"
+        ],
+        [
+          "Crisis Group",
+          "https://www.crisisgroup.org/middle-east-north-africa/gulf-and-arabian-peninsula/iran"
+        ],
+        [
+          "UCDP",
+          "https://ucdp.uu.se/"
+        ]
+      ],
+      "region": "mideast"
+    },
+    {
+      "id": "ethiopia",
+      "level": "war",
+      "lat": 14.0,
+      "lng": 38.8,
+      "scale": 4.8,
+      "since": 2026,
+      "phase": "2026-09-23",
+      "countries": [
+        "231",
+        "232"
+      ],
+      "acled": [
+        "Ethiopia",
+        "Eritrea"
+      ],
+      "sides": [
+        [
+          {
+            "c": "et"
+          }
+        ],
+        [
+          {
+            "n": {
+              "cs": "TPLF / Tigrajské obranné síly",
+              "en": "TPLF / Tigray Defense Forces"
+            }
+          },
+          {
+            "c": "er"
+          }
+        ]
+      ],
+      "name": {
+        "cs": "Tigraj a Etiopie–Eritrea",
+        "en": "Tigray & Ethiopia–Eritrea"
+      },
+      "place": {
+        "cs": "Tigraj, etiopsko-eritrejská hranice",
+        "en": "Tigray, Ethiopia–Eritrea border"
+      },
+      "start": {
+        "cs": "23. září 2026 (etiopská ofenziva)",
+        "en": "23 September 2026 (Ethiopian offensive)"
+      },
+      "type": {
+        "cs": "Vnitrostátní a mezistátní konflikt",
+        "en": "Intrastate and interstate conflict"
+      },
+      "summary": {
+        "cs": "Tigrajské vedení v září 2026 vypovědělo pretorijskou mírovou dohodu a etiopská armáda zahájila ofenzivu. Eritrejská vojska vstoupila do Tigraje a boje se přenesly k hranici u Badme – největší eskalace od války 2020–2022.",
+        "en": "Tigray's leadership abandoned the Pretoria peace deal in September 2026 and the Ethiopian army launched an offensive. Eritrean troops entered Tigray and fighting reached the border around Badme – the biggest escalation since the 2020–2022 war."
+      },
+      "sources": [
+        [
+          "ACLED Ethiopia",
+          "https://acleddata.com/country/conflict-ethiopia"
+        ],
+        [
+          "Crisis Group",
+          "https://www.crisisgroup.org/africa/horn-africa/ethiopia"
+        ],
+        [
+          "UCDP",
+          "https://ucdp.uu.se/"
+        ]
+      ],
+      "region": "africa"
+    },
+    {
+      "id": "yemen",
+      "level": "war",
+      "lat": 16.0,
+      "lng": 45.0,
+      "scale": 5.5,
+      "since": 2014,
+      "phase": "2026-09-23",
+      "countries": [
+        "887",
+        "682"
+      ],
+      "acled": [
+        "Yemen",
+        "Saudi Arabia"
+      ],
+      "sides": [
+        [
+          {
+            "c": "ye",
+            "n": {
+              "cs": "Jemenská vláda",
+              "en": "Yemeni government"
+            }
+          },
+          {
+            "c": "sa"
+          }
+        ],
+        [
+          {
+            "n": {
+              "cs": "Hútíové",
+              "en": "Houthis"
+            }
+          }
+        ]
+      ],
+      "name": {
+        "cs": "Jemen a saúdsko-hútíjská válka",
+        "en": "Yemen & Saudi–Houthi war"
+      },
+      "place": {
+        "cs": "Jemen, Saúdská Arábie, Rudé moře",
+        "en": "Yemen, Saudi Arabia, Red Sea"
+      },
+      "start": {
+        "cs": "2014; nová eskalace od září 2026",
+        "en": "2014; renewed escalation since September 2026"
+      },
+      "type": {
+        "cs": "Internacionalizovaná občanská válka",
+        "en": "Internationalised civil war"
+      },
+      "summary": {
+        "cs": "V souvislosti s válkou s Íránem Hútíové obnovili raketové a dronové útoky na Saúdskou Arábii včetně Rijádu a přístavů Džizán a Džidda. Saúdy vedená koalice odpovídá leteckou kampaní a boje zesílily u Taizu a Hudajdy.",
+        "en": "Linked to the Iran war, the Houthis resumed missile and drone attacks on Saudi Arabia, including Riyadh and the ports of Jizan and Jeddah. The Saudi-led coalition responded with an air campaign, and fighting intensified around Taiz and Hodeidah."
+      },
+      "sources": [
+        [
+          "ACLED",
+          "https://acleddata.com/"
+        ],
+        [
+          "OSN / UN Yemen",
+          "https://yemen.un.org/"
+        ],
+        [
+          "UCDP",
+          "https://ucdp.uu.se/"
+        ]
+      ],
+      "region": "mideast"
+    },
+    {
+      "id": "gaza",
+      "level": "major",
+      "lat": 31.4,
+      "lng": 34.4,
+      "scale": 3.6,
+      "since": 2023,
+      "phase": "2023-10-07",
+      "countries": [
+        "275",
+        "376"
+      ],
+      "acled": [
+        "Palestine",
+        "Israel"
+      ],
+      "sides": [
+        [
+          {
+            "c": "il"
+          }
+        ],
+        [
+          {
+            "n": {
+              "cs": "Hamás a další skupiny",
+              "en": "Hamas and other groups"
+            }
+          }
+        ]
+      ],
+      "name": {
+        "cs": "Gaza – křehké příměří",
+        "en": "Gaza – fragile truce"
+      },
+      "place": {
+        "cs": "Pásmo Gazy",
+        "en": "Gaza Strip"
+      },
+      "start": {
+        "cs": "7. října 2023; příměří od října 2025",
+        "en": "7 October 2023; truce since October 2025"
+      },
+      "type": {
+        "cs": "Ozbrojený konflikt v režimu příměří",
+        "en": "Armed conflict under a truce"
+      },
+      "summary": {
+        "cs": "Příměří z října 2025 se postupně rozpadá: v listopadu 2026 izraelská armáda zahájila pozemní operaci ve střední části pásma a pokračují smrtící údery. Humanitární situaci zhoršují omezení pomoci.",
+        "en": "The October 2025 truce is unravelling: in November 2026 the Israeli army launched a ground operation in the central strip and deadly strikes continue. Aid restrictions worsen the humanitarian situation."
+      },
+      "sources": [
+        [
+          "ACLED",
+          "https://acleddata.com/"
+        ],
+        [
+          "OCHA oPt",
+          "https://www.ochaopt.org/"
+        ],
+        [
+          "Crisis Group",
+          "https://www.crisisgroup.org/middle-east-north-africa/east-mediterranean-mena/israelpalestine"
+        ]
+      ],
+      "region": "mideast"
+    },
+    {
+      "id": "lebanon",
+      "level": "major",
+      "lat": 33.6,
+      "lng": 35.7,
+      "scale": 3.2,
+      "since": 2026,
+      "phase": "2026-03-02",
+      "countries": [
+        "422"
+      ],
+      "acled": [
+        "Lebanon"
+      ],
+      "sides": [
+        [
+          {
+            "c": "il"
+          }
+        ],
+        [
+          {
+            "n": {
+              "cs": "Hizballáh",
+              "en": "Hezbollah"
+            }
+          }
+        ]
+      ],
+      "name": {
+        "cs": "Izrael–Hizballáh (Libanon)",
+        "en": "Israel–Hezbollah (Lebanon)"
+      },
+      "place": {
+        "cs": "Jižní Libanon a sever Izraele",
+        "en": "Southern Lebanon & northern Israel"
+      },
+      "start": {
+        "cs": "2. března 2026",
+        "en": "2 March 2026"
+      },
+      "type": {
+        "cs": "Ozbrojený konflikt",
+        "en": "Armed conflict"
+      },
+      "summary": {
+        "cs": "Válka v Libanonu propukla v březnu 2026 jako součást regionální války s Íránem. Od 16. dubna platí formální příměří, Izrael však dál provádí letecké údery a na hranici pokračují střety.",
+        "en": "War in Lebanon broke out in March 2026 as part of the regional Iran war. A formal ceasefire has applied since 16 April, but Israel continues airstrikes and border clashes persist."
+      },
+      "sources": [
+        [
+          "ACLED",
+          "https://acleddata.com/"
+        ],
+        [
+          "UNIFIL",
+          "https://unifil.unmissions.org/"
+        ],
+        [
+          "Crisis Group",
+          "https://www.crisisgroup.org/middle-east-north-africa/east-mediterranean-mena/lebanon"
+        ]
+      ],
+      "region": "mideast"
+    },
+    {
+      "id": "drc",
+      "level": "major",
+      "lat": -2.0,
+      "lng": 28.9,
+      "scale": 5.2,
+      "since": 2021,
+      "phase": "2021-11-01",
+      "countries": [
+        "180"
+      ],
+      "acled": [
+        "Democratic Republic of Congo"
+      ],
+      "sides": [
+        [
+          {
+            "c": "cd"
+          }
+        ],
+        [
+          {
+            "n": {
+              "cs": "FRN / M23 (Kabilova koalice)",
+              "en": "FRN / M23 (Kabila's coalition)"
+            }
+          },
+          {
+            "c": "rw",
+            "r": "support"
+          }
+        ]
+      ],
+      "name": {
+        "cs": "Východní DR Kongo",
+        "en": "Eastern DR Congo"
+      },
+      "place": {
+        "cs": "Severní a Jižní Kivu",
+        "en": "North & South Kivu"
+      },
+      "start": {
+        "cs": "1990. léta; obnovená M23 od konce 2021",
+        "en": "1990s; M23 resurgence since late 2021"
+      },
+      "type": {
+        "cs": "Internacionalizovaný ozbrojený konflikt",
+        "en": "Internationalised armed conflict"
+      },
+      "summary": {
+        "cs": "Povstalci drží Gomu i Bukavu; v říjnu 2026 vznikla koalice FRN v čele s bývalým prezidentem Kabilou, jejíž hlavní silou je M23 podporovaná podle OSN Rwandou. Koncem listopadu dobyla Luvungi a postupuje k Uviře.",
+        "en": "Rebels hold Goma and Bukavu; in October 2026 the FRN coalition led by former president Kabila was formed, with M23 – backed by Rwanda according to the UN – as its main force. In late November it took Luvungi and is advancing on Uvira."
+      },
+      "sources": [
+        [
+          "ACLED",
+          "https://acleddata.com/"
+        ],
+        [
+          "MONUSCO",
+          "https://monusco.unmissions.org/"
+        ],
+        [
+          "Crisis Group",
+          "https://www.crisisgroup.org/africa/great-lakes/democratic-republic-congo"
+        ]
+      ],
+      "region": "africa"
+    },
+    {
+      "id": "afpak",
+      "level": "major",
+      "lat": 33.0,
+      "lng": 69.8,
+      "scale": 4.8,
+      "since": 2025,
+      "phase": "2025-10-09",
+      "countries": [
+        "004",
+        "586"
+      ],
+      "acled": [
+        "Afghanistan",
+        "Pakistan"
+      ],
+      "sides": [
+        [
+          {
+            "c": "pk"
+          }
+        ],
+        [
+          {
+            "c": "af",
+            "n": {
+              "cs": "Tálibán",
+              "en": "Taliban"
+            }
+          },
+          {
+            "n": {
+              "cs": "Pákistánský Tálibán (TTP)",
+              "en": "Pakistani Taliban (TTP)"
+            }
+          }
+        ]
+      ],
+      "name": {
+        "cs": "Afghánistán–Pákistán",
+        "en": "Afghanistan–Pakistan"
+      },
+      "place": {
+        "cs": "Hranice (Paktíka, Chajbar Paštúnchwá)",
+        "en": "Border (Paktika, Khyber Pakhtunkhwa)"
+      },
+      "start": {
+        "cs": "9. října 2025 (pákistánské údery)",
+        "en": "9 October 2025 (Pakistani strikes)"
+      },
+      "type": {
+        "cs": "Mezistátní pohraniční konflikt",
+        "en": "Interstate border conflict"
+      },
+      "summary": {
+        "cs": "Od podzimu 2025 se střídají pákistánské letecké údery v Afghánistánu a přestřelky s tálibánskými silami na hranici. Jednání v Moskvě v říjnu 2026 skončila bez dohody a střety pokračují.",
+        "en": "Since autumn 2025, Pakistani airstrikes in Afghanistan have alternated with border firefights with Taliban forces. Talks in Moscow in October 2026 ended without agreement and clashes continue."
+      },
+      "sources": [
+        [
+          "ACLED",
+          "https://acleddata.com/"
+        ],
+        [
+          "CFR Tracker",
+          "https://www.cfr.org/global-conflict-tracker/conflict/war-afghanistan"
+        ],
+        [
+          "UCDP",
+          "https://ucdp.uu.se/"
+        ]
+      ],
+      "region": "asia"
+    },
+    {
+      "id": "sahel",
+      "level": "major",
+      "lat": 14.5,
+      "lng": -1.0,
+      "scale": 7.3,
+      "since": 2012,
+      "phase": "2012-01-17",
+      "countries": [
+        "466",
+        "854",
+        "562"
+      ],
+      "acled": [
+        "Mali",
+        "Burkina Faso",
+        "Niger"
+      ],
+      "sides": [
+        [
+          {
+            "c": "ml"
+          },
+          {
+            "c": "bf"
+          },
+          {
+            "c": "ne"
+          }
+        ],
+        [
+          {
+            "n": {
+              "cs": "JNIM (al-Káida)",
+              "en": "JNIM (al-Qaeda)"
+            }
+          },
+          {
+            "n": {
+              "cs": "Islámský stát – Sahel",
+              "en": "Islamic State Sahel"
+            }
+          }
+        ]
+      ],
+      "name": {
+        "cs": "Sahelské konflikty",
+        "en": "Sahel conflicts"
+      },
+      "place": {
+        "cs": "Mali · Burkina Faso · Niger",
+        "en": "Mali · Burkina Faso · Niger"
+      },
+      "start": {
+        "cs": "2012 (Mali); šíření od 2015",
+        "en": "2012 (Mali); spreading since 2015"
+      },
+      "type": {
+        "cs": "Souběžná povstání",
+        "en": "Parallel insurgencies"
+      },
+      "summary": {
+        "cs": "Džihádistická JNIM stále častěji útočí na města a blokuje zásobovací trasy; armády spolu s ruskými silami doprovázejí konvoje. V trojmezí soupeří JNIM s Islámským státem o území.",
+        "en": "Jihadist JNIM increasingly attacks cities and blockades supply routes; armies escort convoys alongside Russian forces. In the tri-border area JNIM competes with Islamic State for territory."
+      },
+      "sources": [
+        [
+          "ACLED",
+          "https://acleddata.com/"
+        ],
+        [
+          "Crisis Group",
+          "https://www.crisisgroup.org/africa/sahel"
+        ],
+        [
+          "UCDP",
+          "https://ucdp.uu.se/"
+        ]
+      ],
+      "region": "africa"
+    },
+    {
+      "id": "nigeria",
+      "level": "major",
+      "lat": 11.8,
+      "lng": 13.2,
+      "scale": 4.5,
+      "since": 2009,
+      "phase": "2009-07-26",
+      "countries": [
+        "566"
+      ],
+      "acled": [
+        "Nigeria"
+      ],
+      "sides": [
+        [
+          {
+            "c": "ng"
+          }
+        ],
+        [
+          {
+            "n": {
+              "cs": "ISWAP",
+              "en": "ISWAP"
+            }
+          },
+          {
+            "n": {
+              "cs": "Boko Haram (JAS)",
+              "en": "Boko Haram (JAS)"
+            }
+          }
+        ]
+      ],
+      "name": {
+        "cs": "Severovýchodní Nigérie",
+        "en": "North-east Nigeria"
+      },
+      "place": {
+        "cs": "Borno a oblast Čadského jezera",
+        "en": "Borno & Lake Chad basin"
+      },
+      "start": {
+        "cs": "2009 (povstání Boko Haram)",
+        "en": "2009 (Boko Haram uprising)"
+      },
+      "type": {
+        "cs": "Vnitrostátní ozbrojený konflikt",
+        "en": "Intrastate armed conflict"
+      },
+      "summary": {
+        "cs": "Armáda bojuje s ISWAP a frakcí Boko Haram, které se zároveň střetávají mezi sebou. Na severozápadě země k tomu působí ozbrojené gangy zaměřené na únosy.",
+        "en": "The army fights ISWAP and a Boko Haram faction, which also clash with each other. In the north-west, armed bandit gangs focused on kidnapping add to the violence."
+      },
+      "sources": [
+        [
+          "ACLED",
+          "https://acleddata.com/"
+        ],
+        [
+          "Crisis Group",
+          "https://www.crisisgroup.org/africa/west-africa/nigeria"
+        ],
+        [
+          "UCDP",
+          "https://ucdp.uu.se/"
+        ]
+      ],
+      "region": "africa"
+    },
+    {
+      "id": "somalia",
+      "level": "major",
+      "lat": 5.5,
+      "lng": 46.0,
+      "scale": 5.0,
+      "since": 2006,
+      "phase": "2006-12-24",
+      "countries": [
+        "706"
+      ],
+      "acled": [
+        "Somalia"
+      ],
+      "sides": [
+        [
+          {
+            "c": "so"
+          }
+        ],
+        [
+          {
+            "n": {
+              "cs": "aš-Šabáb",
+              "en": "al-Shabaab"
+            }
+          }
+        ]
+      ],
+      "name": {
+        "cs": "Somálsko",
+        "en": "Somalia"
+      },
+      "place": {
+        "cs": "Střední a jižní Somálsko",
+        "en": "Central & southern Somalia"
+      },
+      "start": {
+        "cs": "2006 (současná fáze povstání)",
+        "en": "2006 (current insurgency phase)"
+      },
+      "type": {
+        "cs": "Vnitrostátní ozbrojený konflikt",
+        "en": "Intrastate armed conflict"
+      },
+      "summary": {
+        "cs": "Vláda s podporou Africké unie vede dlouhodobý boj s aš-Šabábem, mimo jiné ve státě Galmudug. Na severu se k tomu přidávají klanové střety na hranici se Somalilandem.",
+        "en": "The government, supported by the African Union, wages a long war against al-Shabaab, including in Galmudug state. In the north, clan clashes on the Somaliland frontline add to the violence."
+      },
+      "sources": [
+        [
+          "ACLED",
+          "https://acleddata.com/"
+        ],
+        [
+          "OSN / UN Somalia",
+          "https://somalia.un.org/"
+        ],
+        [
+          "UCDP",
+          "https://ucdp.uu.se/"
+        ]
+      ],
+      "region": "africa"
+    },
+    {
+      "id": "haiti",
+      "level": "major",
+      "lat": 18.9,
+      "lng": -72.3,
+      "scale": 4.0,
+      "since": 2021,
+      "phase": "2021-07-07",
+      "countries": [
+        "332"
+      ],
+      "acled": [
+        "Haiti"
+      ],
+      "sides": [
+        [
+          {
+            "c": "ht"
+          },
+          {
+            "n": {
+              "cs": "Mezinárodní síly proti gangům",
+              "en": "International anti-gang force"
+            }
+          }
+        ],
+        [
+          {
+            "n": {
+              "cs": "Gangová koalice Viv Ansanm",
+              "en": "Viv Ansanm gang coalition"
+            }
+          }
+        ]
+      ],
+      "name": {
+        "cs": "Ozbrojené násilí na Haiti",
+        "en": "Armed violence in Haiti"
+      },
+      "place": {
+        "cs": "Port-au-Prince a okolí",
+        "en": "Port-au-Prince and surroundings"
+      },
+      "start": {
+        "cs": "výrazná eskalace od 2021",
+        "en": "major escalation since 2021"
+      },
+      "type": {
+        "cs": "Organizované ozbrojené násilí",
+        "en": "Organised armed violence"
+      },
+      "summary": {
+        "cs": "Gangy ovládají velkou část hlavního města. Proti nim nově nasazené mezinárodní jednotky (mj. ze Salvadoru) usilují o rychlé úspěchy, což zvyšuje riziko pro civilisty v křížové palbě.",
+        "en": "Gangs control much of the capital. Newly deployed international troops (including from El Salvador) seek quick wins, raising risks for civilians caught in the crossfire."
+      },
+      "sources": [
+        [
+          "ACLED",
+          "https://acleddata.com/"
+        ],
+        [
+          "BINUH / OSN",
+          "https://binuh.unmissions.org/"
+        ],
+        [
+          "Crisis Group",
+          "https://www.crisisgroup.org/latin-america-caribbean/haiti"
+        ]
+      ],
+      "region": "americas"
+    },
+    {
+      "id": "syria",
+      "level": "tension",
+      "lat": 35.0,
+      "lng": 38.5,
+      "scale": 5.0,
+      "since": 2011,
+      "phase": "2024-12-08",
+      "countries": [
+        "760"
+      ],
+      "acled": [
+        "Syria"
+      ],
+      "sides": [
+        [
+          {
+            "c": "sy",
+            "n": {
+              "cs": "Přechodná vláda",
+              "en": "Transitional government"
+            }
+          }
+        ],
+        [
+          {
+            "n": {
+              "cs": "Místní milice (Suvajdá)",
+              "en": "Local militias (Sweida)"
+            }
+          },
+          {
+            "n": {
+              "cs": "Buňky IS",
+              "en": "IS cells"
+            }
+          }
+        ]
+      ],
+      "name": {
+        "cs": "Sýrie po pádu Asada",
+        "en": "Syria after Assad"
+      },
+      "place": {
+        "cs": "Sýrie (Suvajdá, východ země)",
+        "en": "Syria (Sweida, the east)"
+      },
+      "start": {
+        "cs": "2011; nová fáze od pádu Asada 8. 12. 2024",
+        "en": "2011; new phase since Assad's fall on 8 Dec 2024"
+      },
+      "type": {
+        "cs": "Lokální násilí a napětí",
+        "en": "Localised violence and tension"
+      },
+      "summary": {
+        "cs": "Přechodná vláda v lednu 2026 převzala většinu území SDF, které se v srpnu rozpustily. Napětí trvá hlavně v drúzské Suvajdě a přetrvávají útoky buněk Islámského státu.",
+        "en": "In January 2026 the transitional government took over most SDF territory; the SDF dissolved in August. Tension persists mainly in Druze-majority Sweida, and Islamic State cells continue attacks."
+      },
+      "sources": [
+        [
+          "ACLED",
+          "https://acleddata.com/"
+        ],
+        [
+          "OSN / UN Syria",
+          "https://syria.un.org/"
+        ],
+        [
+          "UCDP",
+          "https://ucdp.uu.se/"
+        ]
+      ],
+      "region": "mideast"
+    },
+    {
+      "id": "colombia",
+      "level": "tension",
+      "lat": 6.5,
+      "lng": -73.5,
+      "scale": 5.0,
+      "since": 2016,
+      "phase": "2016-11-24",
+      "countries": [
+        "170"
+      ],
+      "acled": [
+        "Colombia"
+      ],
+      "sides": [
+        [
+          {
+            "c": "co"
+          }
+        ],
+        [
+          {
+            "n": {
+              "cs": "ELN",
+              "en": "ELN"
+            }
+          },
+          {
+            "n": {
+              "cs": "Disidenti FARC",
+              "en": "FARC dissidents"
+            }
+          }
+        ]
+      ],
+      "name": {
+        "cs": "Kolumbie",
+        "en": "Colombia"
+      },
+      "place": {
+        "cs": "Kolumbie (Catatumbo, Cauca)",
+        "en": "Colombia (Catatumbo, Cauca)"
+      },
+      "start": {
+        "cs": "2016 (po mírové dohodě s FARC)",
+        "en": "2016 (after the FARC peace deal)"
+      },
+      "type": {
+        "cs": "Lokální ozbrojené konflikty",
+        "en": "Localised armed conflicts"
+      },
+      "summary": {
+        "cs": "Mírová dohoda z roku 2016 ukončila konflikt s FARC, ale v několika regionech dál bojují ELN a disidentské frakce o území a pašerácké trasy.",
+        "en": "The 2016 peace deal ended the conflict with the FARC, but in several regions the ELN and dissident factions still fight over territory and trafficking routes."
+      },
+      "sources": [
+        [
+          "ACLED",
+          "https://acleddata.com/"
+        ],
+        [
+          "UCDP",
+          "https://ucdp.uu.se/"
+        ],
+        [
+          "Crisis Group",
+          "https://www.crisisgroup.org/latin-america-caribbean/andes/colombia"
+        ]
+      ],
+      "region": "americas"
+    },
+    {
+      "id": "armenia",
+      "level": "calm",
+      "lat": 40.2,
+      "lng": 46.7,
+      "scale": 3.5,
+      "since": 2020,
+      "phase": "2025-08-08",
+      "countries": [
+        "051",
+        "031"
+      ],
+      "acled": [
+        "Armenia",
+        "Azerbaijan"
+      ],
+      "sides": [
+        [
+          {
+            "c": "am"
+          }
+        ],
+        [
+          {
+            "c": "az"
+          }
+        ]
+      ],
+      "name": {
+        "cs": "Arménie–Ázerbájdžán",
+        "en": "Armenia–Azerbaijan"
+      },
+      "place": {
+        "cs": "Jižní Kavkaz",
+        "en": "South Caucasus"
+      },
+      "start": {
+        "cs": "mírová deklarace 8. 8. 2025",
+        "en": "peace declaration on 8 Aug 2025"
+      },
+      "type": {
+        "cs": "Mírový proces",
+        "en": "Peace process"
+      },
+      "summary": {
+        "cs": "Po washingtonské deklaraci ze srpna 2025 panuje na hranici faktický klid a obnovuje se obchod. Mírová smlouva je parafovaná, ale zatím nepodepsaná – Ázerbájdžán požaduje změnu arménské ústavy.",
+        "en": "Since the August 2025 Washington declaration the border has been de facto calm and trade is resuming. The peace treaty is initialled but not yet signed – Azerbaijan demands changes to Armenia's constitution."
+      },
+      "sources": [
+        [
+          "Crisis Group",
+          "https://www.crisisgroup.org/europe-central-asia/caucasus/nagorno-karabakh-conflict"
+        ],
+        [
+          "ACLED",
+          "https://acleddata.com/"
+        ]
+      ],
+      "region": "europe"
+    },
+    {
+      "id": "venezuela",
+      "level": "calm",
+      "lat": 7.5,
+      "lng": -66.0,
+      "scale": 4.5,
+      "since": 2026,
+      "phase": "2026-01-03",
+      "countries": [
+        "862"
+      ],
+      "acled": [
+        "Venezuela"
+      ],
+      "sides": [
+        [
+          {
+            "c": "us"
+          }
+        ],
+        [
+          {
+            "c": "ve"
+          }
+        ]
+      ],
+      "name": {
+        "cs": "USA–Venezuela",
+        "en": "US–Venezuela"
+      },
+      "place": {
+        "cs": "Venezuela",
+        "en": "Venezuela"
+      },
+      "start": {
+        "cs": "3. ledna 2026 (americká intervence)",
+        "en": "3 January 2026 (US intervention)"
+      },
+      "type": {
+        "cs": "Ukončená intervence",
+        "en": "Concluded intervention"
+      },
+      "summary": {
+        "cs": "Americké síly v lednu 2026 zajaly Nicoláse Madura. V listopadu 2026 USA a prozatímní vláda podepsaly dohodu o vojenské spolupráci a Washington válku prohlásil za skončenou; jednání o termínu voleb pokračují.",
+        "en": "US forces captured Nicolás Maduro in January 2026. In November 2026 the US and the interim government signed a military cooperation deal and Washington declared the war over; talks on an election date continue."
+      },
+      "sources": [
+        [
+          "ACLED",
+          "https://acleddata.com/"
+        ],
+        [
+          "Crisis Group",
+          "https://www.crisisgroup.org/latin-america-caribbean/andes/venezuela"
+        ]
+      ],
+      "region": "americas"
+    }
+  ]
+}

@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060c16">
+<title>Atlas konfliktů — války, kybernetické a hybridní konflikty</title>
+<meta name="description" content="Interaktivní globus a mapa probíhajících válek, ozbrojených konfliktů a kybernetických a hybridních operací. Institut výzkumu a vzdělávání v oblasti digitálních technologií a kyberbezpečnosti, PdF UP Olomouc · E-Bezpečí.">
+<meta name="author" content="Institut výzkumu a vzdělávání v oblasti digitálních technologií a kyberbezpečnosti, Pedagogická fakulta Univerzity Palackého v Olomouci">
+<link rel="canonical" href="https://www.e-bezpeci.cz/atlaskonfliktu/">
+<meta property="og:title" content="Atlas konfliktů">
+<meta property="og:description" content="Války, ozbrojené konflikty a kybernetické a hybridní operace na interaktivním globu.">
+<meta property="og:url" content="https://www.e-bezpeci.cz/atlaskonfliktu/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Saira:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#060c16;--panel:#0c1726;--line:#1d2c40;--line2:#2a3e57;
+  --muted:#8597ad;--soft:#b3c2d3;--text:#eef4fa;--accent:#5cc8ff;
+  --red:#ff4757;--orange:#ff9a3c;--yellow:#f4cf5d;--green:#3ddc97;--violet:#a78bfa;--teal:#2dd4bf;
+  --fd:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;
+  --fb:"Saira",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:3px;--cut:12px;--hh:64px;--side:400px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 14.5px/1.5 var(--fb);-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+a{color:var(--accent)}
+.eyebrow{font:600 10.5px/1.2 var(--fd);letter-spacing:.18em;text-transform:uppercase;color:#7f9bb8}
+.cut{clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:#081220}
+.seg button{border:0;background:transparent;padding:7px 12px;font:700 11px var(--fd);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.seg button+button{border-left:1px solid var(--line2)}
+.seg button:hover{color:var(--text)}
+.seg button.on{background:var(--c,var(--accent));color:#04121f}
+.seg button i{width:8px;height:8px;background:currentColor;display:inline-block}
+
+/* ── Struktura: celá obrazovka ── */
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+header{flex:none;min-height:var(--hh);padding:8px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;background:#060c16f2;backdrop-filter:blur(14px);position:relative;z-index:30}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;text-decoration:none;color:inherit;flex:none}
+.mark{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid #2f4a68;background:linear-gradient(145deg,#132a44,#0a1626);clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
+.mark svg{width:19px;height:19px}
+.brand strong{display:block;font:700 17px/1.1 var(--fd);letter-spacing:.04em;text-transform:uppercase}
+.brand small{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.hright{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hbtn{border:1px solid var(--line2);background:transparent;border-radius:var(--r);padding:7px 11px;font:700 11px var(--fd);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);cursor:pointer}
+.hbtn:hover{border-color:var(--accent);color:var(--text)}
+
+/* kompaktní čísla v záhlaví */
+.kpis{display:flex;gap:6px;flex:1 1 auto;justify-content:center;min-width:0}
+.kpi{--c:var(--accent);position:relative;display:flex;align-items:center;gap:9px;text-align:left;border:0;background:#0d1a2b;padding:5px 14px 5px 12px;cursor:pointer;transition:background .15s;--cut:9px;min-width:0}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.kpi:hover{background:#13253b}
+.kpi.active{background:color-mix(in srgb,var(--c) 24%,#0d1a2b)}
+.kpi.static{cursor:default}.kpi.static:hover{background:#0d1a2b}
+.kpi .num{font:700 28px/1 var(--fd);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--c);text-shadow:0 0 18px color-mix(in srgb,var(--c) 40%,transparent)}
+.kpi .lbl{font:600 10px/1.15 var(--fd);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);max-width:92px}
+.kpi .sub{display:none}
+
+.global{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;background:#0a1524}
+.global strong{font:600 10px var(--fd);letter-spacing:.14em;text-transform:uppercase;color:#9fb6cd}
+.global .g{display:flex;align-items:baseline;gap:7px}
+.global .g b{font:700 16px var(--fd);color:var(--text);font-variant-numeric:tabular-nums;min-width:38px}
+.global a{font:600 10.5px var(--fd);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+
+main.app{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 50% 50%,#10233a 0,#0a1626 45%,var(--bg) 100%)}
+.stage{position:absolute;top:0;left:0;bottom:0;right:0;transition:right .3s ease}
+.app.side-open .stage{right:var(--side)}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.4;
+  background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 50%,#000 25%,transparent 75%)}
+.stage:fullscreen{background:var(--bg)}
+#globeCanvas,#flatMap{position:absolute;inset:0}
+#globeCanvas{cursor:grab}#globeCanvas:active{cursor:grabbing}
+#flatMap{display:none}
+.mode-map #globeCanvas{display:none}.mode-map #flatMap{display:block}
+.mode-map .globe-only{display:none!important}
+#flatMap svg{width:100%;height:100%;display:block;cursor:grab}
+#flatMap svg:active{cursor:grabbing}
+#flatMap .sphere{fill:#081628}
+#flatMap .grat{fill:none;stroke:#ffffff0d;vector-effect:non-scaling-stroke}
+#flatMap .land{fill:#16293f;stroke:#5d7da3;stroke-width:.7;vector-effect:non-scaling-stroke}
+#flatMap .land.hit{cursor:pointer}
+#flatMap .arc{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:6 5;animation:dash 1.6s linear infinite;opacity:.9}
+#flatMap .arc.sel{stroke-width:3}
+#flatMap .arc.radar{animation-duration:.9s}
+@keyframes dash{to{stroke-dashoffset:-22}}
+#flatMap .mk{cursor:pointer;stroke:#060c16;vector-effect:non-scaling-stroke;stroke-width:1.5}
+#flatMap .mk.sel{stroke:#fff;stroke-width:2}
+#flatMap .pulse{fill:none;vector-effect:non-scaling-stroke;stroke-width:1.5;animation:pul 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pul{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(2.4)}}
+#flatMap .lbl{font:600 11px var(--fd);fill:#fff;paint-order:stroke;stroke:#060c16;stroke-width:3px;pointer-events:none}
+.ftip{position:absolute;z-index:8;pointer-events:none;display:none}
+
+.panel-glass{background:#0a1524e0;border:1px solid var(--line2);backdrop-filter:blur(10px)}
+.regions{position:absolute;left:16px;top:14px;z-index:5;max-width:calc(100% - 300px);overflow-x:auto}
+.regions .seg button{padding:6px 10px;font-size:10.5px}
+.map-controls{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:6px;z-index:5;flex-wrap:wrap;transition:bottom .3s}
+.cbtn{height:36px;min-width:36px;padding:0 10px;border:1px solid var(--line2);background:#0b1828e6;border-radius:var(--r);cursor:pointer;font-size:15px;white-space:nowrap;transition:.15s}
+.cbtn:hover{border-color:var(--accent);background:#10253c}
+.cbtn.on{border-color:var(--accent);color:var(--accent)}
+.cbtn.tour{font:600 11px var(--fd);letter-spacing:.12em;text-transform:uppercase}
+.hint{margin-left:8px;color:var(--muted);font-size:11.5px}
+.view-panel{position:absolute;right:16px;top:14px;z-index:6;width:236px;padding:9px 12px;--cut:12px}
+.vp-head{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:0;background:none;padding:0;cursor:pointer}
+.vp-head span:last-child{color:var(--muted);font-size:11px;transition:transform .2s}
+.view-panel.collapsed{width:auto}
+.view-panel.collapsed .vp-body{display:none}.view-panel.collapsed .vp-head span:last-child{transform:rotate(-90deg)}
+.textures{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+.tex{border:1px solid var(--line2);border-radius:var(--r);background:#0a1524;color:var(--soft);padding:4px 4px 5px;cursor:pointer;font:600 10px var(--fd);letter-spacing:.06em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:4px}
+.tex i{display:block;width:100%;height:28px;border-radius:2px;background-size:cover;background-position:center}
+.tex.active{border-color:var(--accent);color:#fff;box-shadow:inset 0 0 0 1px var(--accent)}
+.toggles{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.chip{border:1px solid var(--line2);border-radius:var(--r);background:#0a1524;color:var(--muted);padding:3px 8px;font:600 10px var(--fd);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.chip.on{border-color:#3d7fae;color:var(--text);background:#10273e}
+.chip.on::before{content:"■ ";color:var(--accent);font-size:8px;vertical-align:1px}
+.legend{position:absolute;right:16px;bottom:16px;z-index:5;display:flex;flex-direction:column;gap:5px;padding:9px 12px;font-size:11px;color:var(--soft);transition:bottom .3s}
+.legend-row{display:flex;align-items:center;gap:9px}
+.sq{width:9px;height:9px;flex:none;background:var(--c);box-shadow:0 0 9px var(--c)}
+.legend .note{font-size:10.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:5px;max-width:210px}
+
+/* AI zbraně */
+.aiic{position:relative;width:22px;height:22px;transform:translate(-50%,-50%);cursor:pointer;pointer-events:auto;display:grid;place-items:center;font:700 9px var(--fd);color:#fff;filter:drop-shadow(0 0 6px var(--c))}
+.aiic::before{content:"";position:absolute;inset:3px;transform:rotate(45deg);border:2px solid var(--c);background:#060c16cc}
+.aiic.full::before{background:var(--c)}
+.aiic span{position:relative;z-index:1;text-shadow:0 0 3px #000}
+.aiic:hover{transform:translate(-50%,-50%) scale(1.25)}
+.ai-card{position:absolute;left:16px;top:60px;z-index:7;width:min(340px,calc(100% - 32px));padding:14px 15px;--cut:14px;display:none}
+.ai-card.open{display:block;animation:rise .2s ease}
+.ai-card h3{margin:6px 0 4px;font:700 17px/1.2 var(--fd)}
+.ai-card p{font-size:12.5px;color:#c3d0dd;margin:8px 0}
+.ai-card .x{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
+.ai-card .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.cbtn.ai{font:700 11px var(--fd);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.cbtn.ai i{width:9px;height:9px;transform:rotate(45deg);border:2px solid #ff5fd2}
+.cbtn.ai.on{border-color:#ff5fd2;color:#ff9be6}.cbtn.ai.on i{background:#ff5fd2}
+.cbtn.radarb i{border-color:#ffb347;border-radius:50%;transform:none}.cbtn.radarb.on{border-color:#ffb347;color:#ffd08a}.cbtn.radarb.on i{background:#ffb347}
+.legend .ai-row{display:flex;align-items:center;gap:9px}
+.legend .ai-row i{width:9px;height:9px;transform:rotate(45deg);border:2px solid #ff5fd2;flex:none}
+.legend .ai-row i.f{background:#ff5fd2}
+.region-tag{color:#7f9bb8}
+.readout{position:absolute;left:50%;transform:translateX(-50%);top:16px;z-index:4;font:500 10px var(--fd);letter-spacing:.12em;color:#6f849b;pointer-events:none;text-transform:uppercase}
+
+/* boční panel – přepínač */
+.side-tab{position:absolute;right:16px;top:58px;z-index:7;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:#0a1524f0;border-radius:var(--r);padding:8px 12px;font:700 11px var(--fd);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--text);backdrop-filter:blur(10px)}
+.side-tab b{color:#04121f;background:var(--accent);padding:1px 6px;border-radius:2px;font-size:10.5px}
+.side-tab:hover{border-color:var(--accent)}
+.app.side-open .side-tab{display:none}
+.mode-map .side-tab{top:14px}
+.app:not(.side-open) .view-panel~.side-tab{}
+
+/* ── Spodní záložka s kartami ── */
+.cards{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:6;width:min(1180px,calc(100% - 32px));display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.cards>*{pointer-events:auto}
+.drawer-tab{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);border-bottom:0;background:#0a1524f2;padding:8px 16px;font:700 11px var(--fd);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--text);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%);backdrop-filter:blur(10px)}
+.drawer-tab::before{content:"";width:8px;height:8px;background:var(--hc,var(--red));box-shadow:0 0 10px var(--hc,var(--red))}
+.drawer-tab .ch{transition:transform .25s;color:var(--muted)}
+.cards.open .drawer-tab .ch{transform:rotate(180deg)}
+.cards-body{width:100%;max-height:0;overflow:hidden;transition:max-height .3s ease;background:#081221f2;border:1px solid var(--line2);border-bottom:0;backdrop-filter:blur(12px)}
+.cards.open .cards-body{max-height:300px;overflow-y:auto}
+.cards-inner{padding:12px 14px 14px}
+.cards-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.cards-head span{font-size:11.5px;color:var(--muted)}
+.stage.cards-open .map-controls,.stage.cards-open .legend{bottom:316px}
+.card-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,1fr);gap:10px;overflow-x:auto;padding-bottom:4px}
+.card{--c:var(--red);position:relative;border:0;text-align:left;cursor:pointer;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 10%,#111a2a) 0,#111a2a 55%,#0d1726);padding:15px 16px 14px;--cut:16px;transition:transform .15s}
+.card::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--c)}
+.card::after{content:"";position:absolute;right:0;top:0;width:22px;height:22px;background:linear-gradient(225deg,var(--c) 0 50%,transparent 50%)}
+.card:hover{transform:translateY(-2px)}
+.card.selected{background:linear-gradient(165deg,color-mix(in srgb,var(--c) 22%,#14203a),#0e1a2c)}
+.card .eyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:18px}
+.card h3{margin:6px 0 10px;font:700 17px/1.15 var(--fd);letter-spacing:.02em}
+.sides{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.side-group{display:flex;flex-wrap:wrap;gap:5px}
+.vs{font:700 10px var(--fd);letter-spacing:.15em;color:var(--muted)}
+.party{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--soft);background:#ffffff08;border:1px solid #ffffff12;border-radius:var(--r);padding:2px 7px 2px 3px;white-space:nowrap}
+.party img{width:22px;height:15px;object-fit:cover;border-radius:1px;box-shadow:0 0 0 1px #0006;background:#1b2a3d}
+.party .ns{width:22px;height:15px;display:grid;place-items:center;font-size:9px;color:var(--muted);background:#ffffff0d;border-radius:1px}
+.party.support{opacity:.75;border-style:dashed}
+.nuke{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#f4cf5d;color:#1a1300;font-size:11px;line-height:1;font-weight:700;margin-left:2px;box-shadow:0 0 8px #f4cf5d88;cursor:help}
+.nuke.u{background:transparent;color:#f4cf5d;border:1px solid #f4cf5d}
+.card-stats{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:14px;padding-top:11px;border-top:1px solid #ffffff12}
+.big-num b{display:block;font:700 32px/1 var(--fd);color:var(--c);font-variant-numeric:tabular-nums;text-shadow:0 0 22px color-mix(in srgb,var(--c) 45%,transparent)}
+.big-num small{font:600 10px var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.card-meta{text-align:right;font-size:11.5px;color:var(--soft);line-height:1.45}
+.card-meta .acled{color:var(--muted);font-size:10.5px}
+.badge{display:inline-flex;align-items:center;gap:5px;font:600 9.5px var(--fd);letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:2px;border:1px solid currentColor}
+.badge.official{color:var(--green)}.badge.researchers{color:var(--accent)}.badge.suspected{color:var(--yellow)}
+
+/* ── Spodní lišta s institutem ── */
+.bar{flex:none;display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding:7px 18px;border-top:1px solid var(--line);background:#050a13;font-size:11.5px;color:var(--muted);position:relative;z-index:30}
+.bar .inst{display:flex;align-items:center;gap:10px;color:var(--soft);min-width:0}
+.bar .inst-mark{width:26px;height:26px;flex:none;display:grid;place-items:center;font:700 10px var(--fd);color:#04121f;background:var(--accent);clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,0 100%)}
+.bar .inst b{font:600 12px var(--fd);color:var(--text)}
+.bar a,.linkbtn{font:600 10.5px var(--fd);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;background:none;border:0;padding:0;color:var(--accent);cursor:pointer}
+.bar .sp{flex:1}
+.bar .asof b,.bar .visits b{color:var(--text);font:700 12px var(--fd)}
+.bar .asof,.bar .visits{font:500 10.5px var(--fd);letter-spacing:.08em;text-transform:uppercase}
+.bar .live{display:flex;align-items:center;gap:7px}
+.bar .live i{width:7px;height:7px;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.side .foot-data{font-size:11px;color:#6f849b;line-height:1.55;border-top:1px solid var(--line);padding-top:10px}
+.side .foot-data a{color:var(--soft)}
+
+/* ── Postranní panel ── */
+.side{position:absolute;top:0;right:0;bottom:0;width:var(--side);z-index:8;border-left:1px solid var(--line);background:linear-gradient(180deg,#0c1726f7,#09121ff7);backdrop-filter:blur(12px);padding:14px 16px 18px;display:flex;flex-direction:column;gap:11px;overflow-y:auto;scrollbar-width:thin;transform:translateX(100%);transition:transform .3s ease;visibility:hidden}
+.app.side-open .side{transform:none;visibility:visible}
+.side-close{border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:var(--r);width:28px;height:28px;cursor:pointer;font-size:15px;flex:none}
+.side-close:hover{border-color:var(--accent);color:var(--text)}
+.side>*{flex:none}
+.side-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.side h2{margin:0;font:700 17px var(--fd);letter-spacing:.06em;text-transform:uppercase}
+.side-tools{display:flex;gap:6px;align-items:center}
+.count{font:600 10.5px var(--fd);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line2);border-radius:var(--r);padding:4px 8px;white-space:nowrap}
+.dl{border:1px solid var(--line2);background:#0a1524;border-radius:var(--r);padding:4px 8px;font:700 10.5px var(--fd);letter-spacing:.08em;color:var(--accent);cursor:pointer}
+.dl:hover{border-color:var(--accent)}
+.filters{display:flex;gap:5px;flex-wrap:wrap}
+.filter{--c:var(--accent);border-radius:var(--r);border:1px solid var(--line2);background:#0a1524;color:var(--soft);padding:5px 9px;font:600 10.5px var(--fd);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.filter.active{color:#fff;border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,#0a1524)}
+.search-row{display:flex;gap:6px}
+.search{flex:1;height:36px;border:1px solid var(--line2);border-radius:var(--r);background:#081220;display:flex;align-items:center;padding:0 11px;gap:9px}
+.search input{width:100%;border:0;outline:0;background:transparent;font-size:13px}
+.search input::placeholder{color:#62768d}
+select.sort{height:36px;border:1px solid var(--line2);border-radius:var(--r);background:#081220;color:var(--soft);font-size:12px;padding:0 8px}
+.timeline{border:1px solid var(--line);border-radius:var(--r);background:#0a1524;padding:9px 12px}
+.timeline-head{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);gap:8px}
+.timeline-head b{font:700 19px var(--fd);color:#fff;font-variant-numeric:tabular-nums}
+.timeline-row{display:flex;align-items:center;gap:9px;margin-top:5px}
+.play{width:28px;height:28px;border-radius:var(--r);border:1px solid var(--line2);background:#10233a;cursor:pointer;font-size:11px;flex:none}
+.play:hover{border-color:var(--accent)}
+input[type=range]{flex:1;accent-color:var(--accent)}
+.ticks{display:flex;justify-content:space-between;font:500 9.5px var(--fd);color:#61758c;margin:2px 0 0 37px}
+.conflict-list{display:flex;flex-direction:column;gap:7px;min-height:200px}
+.item{--c:var(--accent);position:relative;border:1px solid var(--line);border-radius:var(--r);background:#0b1626;padding:10px 12px 10px 14px;cursor:pointer;transition:.15s}
+.item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);opacity:.85}
+.item:hover,.item.selected{border-color:#3b5878;background:#0f2034}
+.item.selected{box-shadow:inset 0 0 0 1px var(--c)}
+.item-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.item-title strong{font:600 14px/1.2 var(--fd);letter-spacing:.02em}
+.level{display:inline-flex;align-items:center;gap:6px;font:600 9.5px var(--fd);letter-spacing:.1em;text-transform:uppercase;color:var(--c);white-space:nowrap}
+.level .sq{width:7px;height:7px}
+.meta{display:flex;gap:4px 12px;color:var(--muted);font-size:11px;margin-top:4px;flex-wrap:wrap}
+.item p{margin:6px 0 0;color:#a8b8c9;font-size:11.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mini-flags{display:flex;gap:3px;margin-top:7px;align-items:center;color:var(--muted);font-size:10px}
+.mini-flags img{width:18px;height:12px;object-fit:cover;border-radius:1px;box-shadow:0 0 0 1px #0006;background:#1b2a3d}
+.empty{color:var(--muted);font-size:12px;text-align:center;padding:18px 6px;border:1px dashed var(--line2);border-radius:var(--r)}
+.detail{display:none;position:relative;border:1px solid var(--line2);background:linear-gradient(170deg,#11233a,#0c1828);padding:15px;--cut:14px}
+.detail.open{display:block;animation:rise .25s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.detail::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:var(--c)}
+.detail-head{display:flex;justify-content:space-between;gap:10px}
+.detail h3{margin:6px 0 0;font:700 20px/1.15 var(--fd)}
+.close{border:0;background:transparent;color:var(--muted);font-size:22px;cursor:pointer;line-height:1}
+.detail .sides{margin:10px 0 4px}
+.detail p{color:#c3d0dd;font-size:12.5px;margin:10px 0}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
+.stat{background:#081322;border:1px solid var(--line);border-radius:var(--r);padding:7px 9px}
+.stat.wide{grid-column:span 2}
+.stat label{display:block;color:#7189a3;font:600 9.5px var(--fd);text-transform:uppercase;letter-spacing:.12em}
+.stat b{font-size:12.5px;font-weight:600}
+.stat b.big{font:700 18px var(--fd);color:var(--c)}
+.box{border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;margin:10px 0;font-size:12px;color:var(--soft);background:#081322}
+.box h4{margin:0 0 5px;font:600 10px var(--fd);letter-spacing:.14em;text-transform:uppercase;color:#7f9bb8}
+.box ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.box li a{color:var(--text);text-decoration:none}.box li a:hover{color:var(--accent)}
+.box li small{color:var(--muted);display:block;font-size:10.5px}
+.sources{display:flex;gap:12px;flex-wrap:wrap}
+.sources a{font:600 10.5px var(--fd);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.detail-nav{display:flex;justify-content:space-between;gap:8px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.detail-nav button{border:1px solid var(--line2);background:#0a1626;color:var(--soft);border-radius:var(--r);padding:5px 9px;font-size:11px;cursor:pointer;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.detail-nav button:hover{border-color:var(--accent)}
+.method{border-top:1px solid var(--line);padding-top:12px;color:#7b8fa6;font-size:11.5px}
+.method strong{font:600 10.5px var(--fd);letter-spacing:.14em;text-transform:uppercase;color:#a9bbcf;display:block;margin-bottom:3px}
+.method kbd{font:600 10px var(--fd);border:1px solid var(--line2);border-radius:2px;padding:0 4px;color:var(--soft)}
+.stamp{margin-top:6px;color:#62768d;font-size:10.5px}
+
+/* ── Metodika (modální okno) ── */
+.modal{position:fixed;inset:0;z-index:50;background:#02060cd9;backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:5vh 16px;overflow:auto}
+.modal.open{display:flex}
+.modal-box{width:min(880px,100%);background:linear-gradient(170deg,#0f2035,#0a1524);border:1px solid var(--line2);padding:28px 32px 30px;--cut:18px;position:relative}
+.modal-box h2{font:700 26px var(--fd);text-transform:uppercase;letter-spacing:.02em;margin:6px 0 14px}
+.modal-box h3{font:700 14px var(--fd);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:22px 0 6px}
+.modal-box p,.modal-box li{color:#c6d3e0;font-size:13.5px;line-height:1.6}
+.modal-box ul{padding-left:18px;margin:6px 0}
+.modal-box table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+.modal-box th,.modal-box td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;color:#c6d3e0}
+.modal-box th{font:600 10.5px var(--fd);letter-spacing:.12em;text-transform:uppercase;color:#7f9bb8}
+.modal-box .x{position:absolute;right:16px;top:12px;font-size:26px;border:0;background:none;color:var(--muted);cursor:pointer}
+.cite{font-family:ui-monospace,monospace;font-size:12px;background:#060c16;border:1px solid var(--line);padding:10px 12px;color:var(--soft)}
+
+.toast{position:absolute;top:60px;left:50%;transform:translateX(-50%);z-index:9;background:#0f2238f0;border:1px solid #34516e;padding:8px 14px;border-radius:var(--r);font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.tooltip{background:#0c1a2b;border:1px solid #38516d;border-radius:var(--r);padding:7px 10px;color:#fff;font:500 12px var(--fb);box-shadow:0 8px 25px #0008;max-width:280px}
+.tooltip b{font-family:var(--fd)}
+.tooltip small{color:#a9bbcf}
+.glabel{pointer-events:none;transform:translate(-50%,-150%);font:600 11px var(--fd);letter-spacing:.04em;color:#fff;white-space:nowrap;padding:2px 7px;background:#060c16d9;border-left:2px solid var(--c);text-shadow:0 1px 2px #000;transition:opacity .25s}
+.side::-webkit-scrollbar{width:6px}.side::-webkit-scrollbar-thumb{background:#2b4058}
+
+@media(min-width:1800px){:root{--side:430px}.kpi .num{font-size:32px}}
+@media(max-width:1500px){.brand small{display:none}.kpi{padding:5px 11px 5px 10px}.kpi .lbl{max-width:74px;font-size:9.5px}.hint{display:none}}
+@media(max-width:1250px){.kpis{order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto}}
+@media(max-width:800px){
+  :root{--side:100%}
+  header{padding:8px 10px;gap:8px}.brand strong{font-size:15px}
+  .hright{width:100%;justify-content:space-between}
+  .seg button{padding:6px 9px;font-size:10px}
+  .kpis{overflow-x:auto;scrollbar-width:none}.kpi{flex:none;padding:4px 10px 4px 9px;gap:7px}.kpi .num{font-size:22px}.kpi .lbl{font-size:9px;max-width:none;white-space:nowrap}
+  .map-controls #tour{display:none}.map-controls{max-width:calc(100% - 20px)}
+  .app.side-open .stage{right:0}
+  .regions{left:8px;top:8px;max-width:calc(100% - 16px)}
+  .view-panel{right:8px;top:50px}.side-tab{right:8px;top:96px}.mode-map .side-tab{top:50px}
+  .view-panel:not(.collapsed){left:8px;width:auto}
+  .legend{display:none}
+  .map-controls{left:8px;bottom:10px}
+  .map-controls #fullscreen,.map-controls #rotate{display:none}
+  .cards{width:calc(100% - 16px)}
+  .stage.cards-open .map-controls{bottom:310px}
+  .bar{padding:6px 10px;gap:4px 12px}.bar .inst b{font-size:11px}.bar .hide-m{display:none}
+  .modal-box{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="./">
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#5cc8ff" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/><rect x="15" y="6" width="3" height="3" fill="#ff4757" stroke="none"/></svg></div>
+    <div><strong data-i="brand"></strong><small data-i="brandSub"></small></div>
+  </a>
+  <div class="kpis" id="kpis" role="group"></div>
+  <div class="hright">
+    <div class="seg" id="layerSeg"><button data-layer="conflicts" style="--c:var(--red)"><i></i><span data-i="layerConflicts"></span></button><button data-layer="cyber" style="--c:var(--violet)"><i></i><span data-i="layerCyber"></span></button></div>
+    <div class="seg" id="viewSeg"><button data-view="globe" data-i="viewGlobe"></button><button data-view="map" data-i="viewMap"></button></div>
+    <button class="hbtn" data-method data-i="methodBtn"></button>
+    <div class="seg" id="langSeg"><button data-lang="cs">CZ</button><button data-lang="en">EN</button></div>
+  </div>
+</header>
+
+<main class="app" id="app">
+  <div class="stage" id="stage">
+    <div id="globeCanvas"></div>
+    <div id="flatMap"></div>
+    <div class="ftip" id="ftip"></div>
+    <div class="regions"><div class="seg" id="regionSeg"></div></div>
+    <div class="view-panel panel-glass cut globe-only collapsed">
+      <button class="vp-head" id="vpToggle"><span class="eyebrow" data-i="viewTitle"></span><span>▾</span></button>
+      <div class="vp-body"><div class="textures" id="textures"></div>
+        <div class="toggles">
+          <button class="chip" data-opt="relief" data-i="optRelief"></button>
+          <button class="chip" data-opt="stars" data-i="optStars"></button>
+          <button class="chip" data-opt="borders" data-i="optBorders"></button>
+          <button class="chip" data-opt="countries" data-i="optCountries"></button>
+          <button class="chip" data-opt="labels" data-i="optLabels"></button>
+        </div></div>
+    </div>
+    <div class="map-controls">
+      <button class="cbtn" id="zoomIn" data-t="zoomIn">＋</button>
+      <button class="cbtn" id="zoomOut" data-t="zoomOut">−</button>
+      <button class="cbtn" id="reset" data-t="reset">⌂</button>
+      <button class="cbtn on globe-only" id="rotate" data-t="rotate">⟳</button>
+      <button class="cbtn" id="fullscreen" data-t="fullscreen">⛶</button>
+      <button class="cbtn ai radarb" id="radarBtn" hidden><i></i><span data-i="radarBtn"></span></button>
+      <button class="cbtn ai" id="aiBtn"><i></i><span data-i="aiBtn"></span></button>
+      <button class="cbtn tour" id="tour"></button>
+      <span class="hint" id="hint"></span>
+    </div>
+    <div class="legend panel-glass" id="legend"></div>
+    <div class="ai-card panel-glass cut" id="aiCard"></div>
+    <div class="readout globe-only" id="readout"></div>
+    <section class="cards" id="cards">
+      <button class="drawer-tab" id="cardsTab"><span id="cardsTitle"></span><span class="ch">▲</span></button>
+      <div class="cards-body"><div class="cards-inner"><div class="cards-head"><span id="cardsSub"></span></div><div class="card-strip" id="cardStrip"></div></div></div>
+    </section>
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <button class="side-tab" id="sideTab">☰ <span id="sideTabLbl"></span> <b id="sideTabCount"></b></button>
+
+  <aside class="side" id="side">
+    <div class="side-top"><h2 id="listTitle"></h2><div class="side-tools"><span class="count" id="count"></span><button class="dl" id="dlCsv" data-t="dlCsv">⬇ CSV</button><button class="dl" id="dlJson" data-t="dlJson">JSON</button><button class="side-close" id="sideClose" data-t="closePanel">✕</button></div></div>
+    <div class="filters" id="filters"></div>
+    <div class="search-row"><label class="search"><span>⌕</span><input id="search" type="search"></label><select class="sort" id="sort"></select></div>
+    <section class="detail cut" id="detail" aria-live="polite"></section>
+    <div class="timeline">
+      <div class="timeline-head"><span id="timelineLbl"></span><b id="yearOut"></b></div>
+      <div class="timeline-row"><button class="play" id="play">▶</button><input type="range" id="year"></div>
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <div class="conflict-list" id="list"></div>
+    <div class="global" id="global"></div>
+    <div class="method"><strong data-i="howTitle"></strong><span id="howText"></span> <button class="linkbtn" data-method data-i="methodMore"></button><br><span data-i="keys"></span><div class="stamp" id="stamp"></div></div>
+    <div class="foot-data" id="footData"></div>
+  </aside>
+</main>
+
+<footer class="bar" id="bar"></footer>
+<noscript><div style="padding:20px;max-width:900px"><h1>Atlas konfliktů</h1><h2>Ozbrojené konflikty</h2><ul><li><b>Rusko–Ukrajina</b> (Ukrajina, od 24. února 2022 (konflikt od 2014)): Plnohodnotná ruská invaze se blíží pátému výročí. V listopadu 2026 se v Abú Zabí obnovila třístranná jednání s USA; Ukrajina nabízí příměří na současné linii dotyku, Rusko trvá na dalších územních požadavcích.</li><li><b>Válka v Súdánu</b> (Súdán (Kordofán, Dárfúr, Modrý Nil), od 15. dubna 2023): Armáda v listopadu 2026 prolomila obklíčení El Obeidu a postupuje do Západního Kordofánu; RSF drží velkou část Dárfúru. Odhadem až 150 tisíc mrtvých a přes 14 milionů vysídlených – jedna z nejhorších humanitárních krizí světa.</li><li><b>Občanská válka v Myanmaru</b> (Myanmar, od 1. února 2021 (vojenský převrat)): Boje pokračují na mnoha frontách – v Šanském státě, Mandalaji, Rakhinu i Karenském státě. Junta se opírá hlavně o letecké údery, které opakovaně zasahují civilisty.</li><li><b>Válka s Íránem a krize v Hormuzu</b> (Írán, Perský záliv, Hormuzský průliv, od 28. února 2026): Válka začala americko-izraelskými údery 28. února 2026. Příměří z dubna a Islámábádské memorandum z června se v červenci rozpadly; v listopadu pokračovala americká blokáda íránských přístavů, útoky na tankery a jednání o ukončení bojů.</li><li><b>Tigraj a Etiopie–Eritrea</b> (Tigraj, etiopsko-eritrejská hranice, od 23. září 2026 (etiopská ofenziva)): Tigrajské vedení v září 2026 vypovědělo pretorijskou mírovou dohodu a etiopská armáda zahájila ofenzivu. Eritrejská vojska vstoupila do Tigraje a boje se přenesly k hranici u Badme – největší eskalace od války 2020–2022.</li><li><b>Jemen a saúdsko-hútíjská válka</b> (Jemen, Saúdská Arábie, Rudé moře, od 2014; nová eskalace od září 2026): V souvislosti s válkou s Íránem Hútíové obnovili raketové a dronové útoky na Saúdskou Arábii včetně Rijádu a přístavů Džizán a Džidda. Saúdy vedená koalice odpovídá leteckou kampaní a boje zesílily u Taizu a Hudajdy.</li><li><b>Gaza – křehké příměří</b> (Pásmo Gazy, od 7. října 2023; příměří od října 2025): Příměří z října 2025 se postupně rozpadá: v listopadu 2026 izraelská armáda zahájila pozemní operaci ve střední části pásma a pokračují smrtící údery. Humanitární situaci zhoršují omezení pomoci.</li><li><b>Izrael–Hizballáh (Libanon)</b> (Jižní Libanon a sever Izraele, od 2. března 2026): Válka v Libanonu propukla v březnu 2026 jako součást regionální války s Íránem. Od 16. dubna platí formální příměří, Izrael však dál provádí letecké údery a na hranici pokračují střety.</li><li><b>Východní DR Kongo</b> (Severní a Jižní Kivu, od 1990. léta; obnovená M23 od konce 2021): Povstalci drží Gomu i Bukavu; v říjnu 2026 vznikla koalice FRN v čele s bývalým prezidentem Kabilou, jejíž hlavní silou je M23 podporovaná podle OSN Rwandou. Koncem listopadu dobyla Luvungi a postupuje k Uviře.</li><li><b>Afghánistán–Pákistán</b> (Hranice (Paktíka, Chajbar Paštúnchwá), od 9. října 2025 (pákistánské údery)): Od podzimu 2025 se střídají pákistánské letecké údery v Afghánistánu a přestřelky s tálibánskými silami na hranici. Jednání v Moskvě v říjnu 2026 skončila bez dohody a střety pokračují.</li><li><b>Sahelské konflikty</b> (Mali · Burkina Faso · Niger, od 2012 (Mali); šíření od 2015): Džihádistická JNIM stále častěji útočí na města a blokuje zásobovací trasy; armády spolu s ruskými silami doprovázejí konvoje. V trojmezí soupeří JNIM s Islámským státem o území.</li><li><b>Severovýchodní Nigérie</b> (Borno a oblast Čadského jezera, od 2009 (povstání Boko Haram)): Armáda bojuje s ISWAP a frakcí Boko Haram, které se zároveň střetávají mezi sebou. Na severozápadě země k tomu působí ozbrojené gangy zaměřené na únosy.</li><li><b>Somálsko</b> (Střední a jižní Somálsko, od 2006 (současná fáze povstání)): Vláda s podporou Africké unie vede dlouhodobý boj s aš-Šabábem, mimo jiné ve státě Galmudug. Na severu se k tomu přidávají klanové střety na hranici se Somalilandem.</li><li><b>Ozbrojené násilí na Haiti</b> (Port-au-Prince a okolí, od výrazná eskalace od 2021): Gangy ovládají velkou část hlavního města. Proti nim nově nasazené mezinárodní jednotky (mj. ze Salvadoru) usilují o rychlé úspěchy, což zvyšuje riziko pro civilisty v křížové palbě.</li><li><b>Sýrie po pádu Asada</b> (Sýrie (Suvajdá, východ země), od 2011; nová fáze od pádu Asada 8. 12. 2024): Přechodná vláda v lednu 2026 převzala většinu území SDF, které se v srpnu rozpustily. Napětí trvá hlavně v drúzské Suvajdě a přetrvávají útoky buněk Islámského státu.</li><li><b>Kolumbie</b> (Kolumbie (Catatumbo, Cauca), od 2016 (po mírové dohodě s FARC)): Mírová dohoda z roku 2016 ukončila konflikt s FARC, ale v několika regionech dál bojují ELN a disidentské frakce o území a pašerácké trasy.</li><li><b>Arménie–Ázerbájdžán</b> (Jižní Kavkaz, od mírová deklarace 8. 8. 2025): Po washingtonské deklaraci ze srpna 2025 panuje na hranici faktický klid a obnovuje se obchod. Mírová smlouva je parafovaná, ale zatím nepodepsaná – Ázerbájdžán požaduje změnu arménské ústavy.</li><li><b>USA–Venezuela</b> (Venezuela, od 3. ledna 2026 (americká intervence)): Americké síly v lednu 2026 zajaly Nicoláse Madura. V listopadu 2026 USA a prozatímní vláda podepsaly dohodu o vojenské spolupráci a Washington válku prohlásil za skončenou; jednání o termínu voleb pokračují.</li></ul><h2>Kybernetické a hybridní operace</h2><ul><li><b>Írán: Handala a wiper proti Strykeru</b> (2026-03-11): Během války s Íránem se persona Handala přihlásila k destruktivnímu útoku na americkou zdravotnickou firmu Stryker a k útokům na izraelské cíle. Ministerstvo spravedlnosti USA ji označilo za krycí identitu íránského ministerstva zpravodajství (MOIS) a FBI zabavila její domény.</li><li><b>Útok na polskou energetickou síť</b> (2025-12-29): Na přelomu roku 2025 zasáhl destruktivní malware DynoWiper řídicí systémy zhruba 30 zařízení decentralizované výroby energie. Výpadku proudu se podařilo zabránit; útok je připisován ruským státním skupinám.</li><li><b>Kybernetická válka proti Ukrajině</b> (2022-02-23): Souběžně s invazí probíhají ruské destruktivní útoky wipery na ukrajinské úřady, energetiku a telekomunikace, kyberšpionáž i vlivové operace. Jde o nejdelší kybernetickou kampaň doprovázející konvenční válku.</li><li><b>Čína: APT31 proti českému MZV</b> (2025-05-28): Česká vláda v květnu 2025 poprvé provedla národní atribuci a s vysokou mírou jistoty označila Čínu za odpovědnou za kampaň proti neutajované síti Ministerstva zahraničních věcí. NÚKIB i v roce 2026 upozorňuje na aktivitu APT31.</li><li><b>Čína: Salt Typhoon v telekomunikacích</b> (2024-09-25): Čínská státní skupina pronikla do nejméně devíti amerických operátorů včetně systémů pro zákonné odposlechy a působí i v sítích dalších zemí. V roce 2026 bezpečnostní firmy dál hlásí nové průniky do telekomunikací.</li><li><b>Čína: Volt Typhoon v kritické infrastruktuře</b> (2023-05-24): Podle amerických úřadů se skupina nesoustředí na krádež dat, ale na skryté předpozicování v energetice, vodárenství a dopravě, aby mohla služby narušit v případě krize nebo konfliktu.</li><li><b>KLDR: krádež 6,3 mld. USD z Binance</b> (2026-10-29): Největší krádež kryptoměn v historii. FBI ji připsala severokorejské skupině TraderTraitor, napojené na Lazarus; část prostředků se podařilo zmrazit. Krádeže kryptoměn jsou pro KLDR významným státním příjmem.</li><li><b>Vlna DDoS útoků na Česko</b> (2026-01-15): V prvním čtvrtletí 2026 evidoval NÚKIB přes 70 incidentů, nejvíce za poslední rok; nárůst způsobila hlavně lednová vlna DDoS útoků proruských hacktivistů na weby úřadů a firem.</li><li><b>Sabotážní dron na letišti Lipsko/Halle</b> (2026-08-04): Dron s výbušninou zasáhl křídlo nákladního letounu An-124 poblíž palivové nádrže. Německá vláda útok připsala Rusku jako součást širšího vzorce hybridních operací v Evropě.</li><li><b>Sabotáže a žhářství v Evropě</b> (2026-04-01): Rusko podle západních zpravodajců najímá přes sociální sítě jednorázové agenty k žhářství a sabotážím, nově i proti výrobcům dronů a munice. Společné vyšetřování EBU a SVT napočítalo mezi dubnem a říjnem 2026 nejméně 54 útoků nebo pokusů spojovaných s Ruskem.</li><li><b>Poškozování kabelů v Baltském moři</b> (2025-12-31): Lodě ruské stínové flotily jsou podezřelé z poškozování podmořských kabelů a plynovodů tažením kotev. Od roku 2023 jde o 11 poškozených prvků infrastruktury; po silvestrovském přerušení kabelů 2025 Finsko obžalovalo kapitána lodi Fitburg.</li><li><b>Drony nad státy NATO</b> (2025-09-09): V září 2025 přeletělo nad Polsko asi 21 ruských dronů a uzavřela se letiště ve Varšavě, Řešově a Lublinu. Narušování vzdušného prostoru pokračovalo i v roce 2026, například nad Öresundem (únor) a Estonskem (září).</li><li><b>Zásahy do voleb (Rumunsko, Moldavsko)</b> (2024-12-06): Rumunský ústavní soud v prosinci 2024 zrušil první kolo prezidentských voleb po odtajnění zpráv o koordinované kampani na sociálních sítích. Moldavské úřady hlásily rozsáhlé ruské vměšování i před parlamentními volbami v září 2025.</li><li><b>Tlak na Tchaj-wan: kyber a kabely</b> (2026-03-30): Tchaj-wan čelí podle vlastních úřadů milionům pokusů o průnik denně, připisovaným Číně, a opakovanému přerušování podmořských kabelů, naposledy kabelu Tchaj-wan–Macu v březnu 2026.</li></ul></div></noscript>
+
+<div class="modal" id="methodModal" role="dialog" aria-modal="true"><div class="modal-box cut"><button class="x" data-i="closeX" id="methodClose"></button><div id="methodBody"></div></div></div>
+
+<script type="application/json" id="embedded-conflicts">{"updated":"2026-12-01","note":"Redakčně ověřený přehled. level: war | major | tension | calm. phase = datum začátku současné fáze (ISO). countries = ISO 3166-1 numerické kódy (world-atlas). acled = názvy zemí v ACLED. sides = dvě strany konfliktu; c = ISO2 kód státu (vlajka), n = nestátní aktér, r: support = podporovatel.","global":{"year":2025,"stateBased":65,"wars":13,"interstate":8,"source":"https://www.uu.se/en/press/press-releases/2026/2026-06-09-ucdp-record-number-of-conflicts-between-states"},"conflicts":[{"id":"ukraine","level":"war","lat":49.0,"lng":32.0,"scale":6.5,"since":2022,"phase":"2022-02-24","countries":["804"],"acled":["Ukraine"],"sides":[[{"c":"ru"}],[{"c":"ua"}]],"name":{"cs":"Rusko–Ukrajina","en":"Russia–Ukraine"},"place":{"cs":"Ukrajina","en":"Ukraine"},"start":{"cs":"24. února 2022 (konflikt od 2014)","en":"24 February 2022 (conflict since 2014)"},"type":{"cs":"Mezistátní válka","en":"Interstate war"},"summary":{"cs":"Plnohodnotná ruská invaze se blíží pátému výročí. V listopadu 2026 se v Abú Zabí obnovila třístranná jednání s USA; Ukrajina nabízí příměří na současné linii dotyku, Rusko trvá na dalších územních požadavcích.","en":"Russia's full-scale invasion is nearing its fifth anniversary. Trilateral talks with the US resumed in Abu Dhabi in November 2026; Ukraine offers a ceasefire along the current contact line while Russia maintains further territorial demands."},"sources":[["ACLED","https://acleddata.com/"],["UCDP","https://ucdp.uu.se/"],["OSN / UN Ukraine","https://ukraine.un.org/"]],"region":"europe"},{"id":"sudan","level":"war","lat":13.5,"lng":30.0,"scale":6.5,"since":2023,"phase":"2023-04-15","countries":["729"],"acled":["Sudan"],"sides":[[{"c":"sd","n":{"cs":"Súdánská armáda (SAF)","en":"Sudanese Armed Forces (SAF)"}}],[{"n":{"cs":"Jednotky rychlé podpory (RSF)","en":"Rapid Support Forces (RSF)"}}]],"name":{"cs":"Válka v Súdánu","en":"War in Sudan"},"place":{"cs":"Súdán (Kordofán, Dárfúr, Modrý Nil)","en":"Sudan (Kordofan, Darfur, Blue Nile)"},"start":{"cs":"15. dubna 2023","en":"15 April 2023"},"type":{"cs":"Vnitrostátní ozbrojený konflikt","en":"Intrastate armed conflict"},"summary":{"cs":"Armáda v listopadu 2026 prolomila obklíčení El Obeidu a postupuje do Západního Kordofánu; RSF drží velkou část Dárfúru. Odhadem až 150 tisíc mrtvých a přes 14 milionů vysídlených – jedna z nejhorších humanitárních krizí světa.","en":"In November 2026 the army broke the siege of El Obeid and is advancing into West Kordofan; the RSF holds much of Darfur. An estimated up to 150,000 dead and over 14 million displaced – one of the world's worst humanitarian crises."},"sources":[["ACLED","https://acleddata.com/"],["OCHA Sudan","https://www.unocha.org/sudan"],["UCDP","https://ucdp.uu.se/"]],"region":"africa"},{"id":"myanmar","level":"war","lat":21.0,"lng":96.0,"scale":5.7,"since":2021,"phase":"2021-02-01","countries":["104"],"acled":["Myanmar"],"sides":[[{"c":"mm","n":{"cs":"Vojenská junta","en":"Military junta"}}],[{"n":{"cs":"Etnické ozbrojené organizace","en":"Ethnic armed organisations"}},{"n":{"cs":"Lidové obranné síly (PDF)","en":"People's Defence Forces (PDF)"}}]],"name":{"cs":"Občanská válka v Myanmaru","en":"Myanmar civil war"},"place":{"cs":"Myanmar","en":"Myanmar"},"start":{"cs":"1. února 2021 (vojenský převrat)","en":"1 February 2021 (military coup)"},"type":{"cs":"Vnitrostátní ozbrojený konflikt","en":"Intrastate armed conflict"},"summary":{"cs":"Boje pokračují na mnoha frontách – v Šanském státě, Mandalaji, Rakhinu i Karenském státě. Junta se opírá hlavně o letecké údery, které opakovaně zasahují civilisty.","en":"Fighting continues on many fronts – Shan State, Mandalay, Rakhine and Karen State. The junta relies heavily on airstrikes that repeatedly hit civilians."},"sources":[["ACLED","https://acleddata.com/"],["UCDP","https://ucdp.uu.se/"],["OSN / UN Myanmar","https://myanmar.un.org/"]],"region":"asia"},{"id":"iran","level":"war","lat":30.5,"lng":53.5,"scale":6.5,"since":2026,"phase":"2026-02-28","countries":["364"],"acled":["Iran"],"sides":[[{"c":"us"},{"c":"il"}],[{"c":"ir"}]],"name":{"cs":"Válka s Íránem a krize v Hormuzu","en":"Iran war & Hormuz crisis"},"place":{"cs":"Írán, Perský záliv, Hormuzský průliv","en":"Iran, Persian Gulf, Strait of Hormuz"},"start":{"cs":"28. února 2026","en":"28 February 2026"},"type":{"cs":"Mezistátní válka","en":"Interstate war"},"summary":{"cs":"Válka začala americko-izraelskými údery 28. února 2026. Příměří z dubna a Islámábádské memorandum z června se v červenci rozpadly; v listopadu pokračovala americká blokáda íránských přístavů, útoky na tankery a jednání o ukončení bojů.","en":"The war began with US-Israeli strikes on 28 February 2026. An April ceasefire and the June Islamabad Memorandum collapsed in July; in November the US blockade of Iranian ports, attacks on tankers and talks on ending the fighting continued."},"sources":[["ACLED","https://acleddata.com/"],["Crisis Group","https://www.crisisgroup.org/middle-east-north-africa/gulf-and-arabian-peninsula/iran"],["UCDP","https://ucdp.uu.se/"]],"region":"mideast"},{"id":"ethiopia","level":"war","lat":14.0,"lng":38.8,"scale":4.8,"since":2026,"phase":"2026-09-23","countries":["231","232"],"acled":["Ethiopia","Eritrea"],"sides":[[{"c":"et"}],[{"n":{"cs":"TPLF / Tigrajské obranné síly","en":"TPLF / Tigray Defense Forces"}},{"c":"er"}]],"name":{"cs":"Tigraj a Etiopie–Eritrea","en":"Tigray & Ethiopia–Eritrea"},"place":{"cs":"Tigraj, etiopsko-eritrejská hranice","en":"Tigray, Ethiopia–Eritrea border"},"start":{"cs":"23. září 2026 (etiopská ofenziva)","en":"23 September 2026 (Ethiopian offensive)"},"type":{"cs":"Vnitrostátní a mezistátní konflikt","en":"Intrastate and interstate conflict"},"summary":{"cs":"Tigrajské vedení v září 2026 vypovědělo pretorijskou mírovou dohodu a etiopská armáda zahájila ofenzivu. Eritrejská vojska vstoupila do Tigraje a boje se přenesly k hranici u Badme – největší eskalace od války 2020–2022.","en":"Tigray's leadership abandoned the Pretoria peace deal in September 2026 and the Ethiopian army launched an offensive. Eritrean troops entered Tigray and fighting reached the border around Badme – the biggest escalation since the 2020–2022 war."},"sources":[["ACLED Ethiopia","https://acleddata.com/country/conflict-ethiopia"],["Crisis Group","https://www.crisisgroup.org/africa/horn-africa/ethiopia"],["UCDP","https://ucdp.uu.se/"]],"region":"africa"},{"id":"yemen","level":"war","lat":16.0,"lng":45.0,"scale":5.5,"since":2014,"phase":"2026-09-23","countries":["887","682"],"acled":["Yemen","Saudi Arabia"],"sides":[[{"c":"ye","n":{"cs":"Jemenská vláda","en":"Yemeni government"}},{"c":"sa"}],[{"n":{"cs":"Hútíové","en":"Houthis"}}]],"name":{"cs":"Jemen a saúdsko-hútíjská válka","en":"Yemen & Saudi–Houthi war"},"place":{"cs":"Jemen, Saúdská Arábie, Rudé moře","en":"Yemen, Saudi Arabia, Red Sea"},"start":{"cs":"2014; nová eskalace od září 2026","en":"2014; renewed escalation since September 2026"},"type":{"cs":"Internacionalizovaná občanská válka","en":"Internationalised civil war"},"summary":{"cs":"V souvislosti s válkou s Íránem Hútíové obnovili raketové a dronové útoky na Saúdskou Arábii včetně Rijádu a přístavů Džizán a Džidda. Saúdy vedená koalice odpovídá leteckou kampaní a boje zesílily u Taizu a Hudajdy.","en":"Linked to the Iran war, the Houthis resumed missile and drone attacks on Saudi Arabia, including Riyadh and the ports of Jizan and Jeddah. The Saudi-led coalition responded with an air campaign, and fighting intensified around Taiz and Hodeidah."},"sources":[["ACLED","https://acleddata.com/"],["OSN / UN Yemen","https://yemen.un.org/"],["UCDP","https://ucdp.uu.se/"]],"region":"mideast"},{"id":"gaza","level":"major","lat":31.4,"lng":34.4,"scale":3.6,"since":2023,"phase":"2023-10-07","countries":["275","376"],"acled":["Palestine","Israel"],"sides":[[{"c":"il"}],[{"n":{"cs":"Hamás a další skupiny","en":"Hamas and other groups"}}]],"name":{"cs":"Gaza – křehké příměří","en":"Gaza – fragile truce"},"place":{"cs":"Pásmo Gazy","en":"Gaza Strip"},"start":{"cs":"7. října 2023; příměří od října 2025","en":"7 October 2023; truce since October 2025"},"type":{"cs":"Ozbrojený konflikt v režimu příměří","en":"Armed conflict under a truce"},"summary":{"cs":"Příměří z října 2025 se postupně rozpadá: v listopadu 2026 izraelská armáda zahájila pozemní operaci ve střední části pásma a pokračují smrtící údery. Humanitární situaci zhoršují omezení pomoci.","en":"The October 2025 truce is unravelling: in November 2026 the Israeli army launched a ground operation in the central strip and deadly strikes continue. Aid restrictions worsen the humanitarian situation."},"sources":[["ACLED","https://acleddata.com/"],["OCHA oPt","https://www.ochaopt.org/"],["Crisis Group","https://www.crisisgroup.org/middle-east-north-africa/east-mediterranean-mena/israelpalestine"]],"region":"mideast"},{"id":"lebanon","level":"major","lat":33.6,"lng":35.7,"scale":3.2,"since":2026,"phase":"2026-03-02","countries":["422"],"acled":["Lebanon"],"sides":[[{"c":"il"}],[{"n":{"cs":"Hizballáh","en":"Hezbollah"}}]],"name":{"cs":"Izrael–Hizballáh (Libanon)","en":"Israel–Hezbollah (Lebanon)"},"place":{"cs":"Jižní Libanon a sever Izraele","en":"Southern Lebanon & northern Israel"},"start":{"cs":"2. března 2026","en":"2 March 2026"},"type":{"cs":"Ozbrojený konflikt","en":"Armed conflict"},"summary":{"cs":"Válka v Libanonu propukla v březnu 2026 jako součást regionální války s Íránem. Od 16. dubna platí formální příměří, Izrael však dál provádí letecké údery a na hranici pokračují střety.","en":"War in Lebanon broke out in March 2026 as part of the regional Iran war. A formal ceasefire has applied since 16 April, but Israel continues airstrikes and border clashes persist."},"sources":[["ACLED","https://acleddata.com/"],["UNIFIL","https://unifil.unmissions.org/"],["Crisis Group","https://www.crisisgroup.org/middle-east-north-africa/east-mediterranean-mena/lebanon"]],"region":"mideast"},{"id":"drc","level":"major","lat":-2.0,"lng":28.9,"scale":5.2,"since":2021,"phase":"2021-11-01","countries":["180"],"acled":["Democratic Republic of Congo"],"sides":[[{"c":"cd"}],[{"n":{"cs":"FRN / M23 (Kabilova koalice)","en":"FRN / M23 (Kabila's coalition)"}},{"c":"rw","r":"support"}]],"name":{"cs":"Východní DR Kongo","en":"Eastern DR Congo"},"place":{"cs":"Severní a Jižní Kivu","en":"North & South Kivu"},"start":{"cs":"1990. léta; obnovená M23 od konce 2021","en":"1990s; M23 resurgence since late 2021"},"type":{"cs":"Internacionalizovaný ozbrojený konflikt","en":"Internationalised armed conflict"},"summary":{"cs":"Povstalci drží Gomu i Bukavu; v říjnu 2026 vznikla koalice FRN v čele s bývalým prezidentem Kabilou, jejíž hlavní silou je M23 podporovaná podle OSN Rwandou. Koncem listopadu dobyla Luvungi a postupuje k Uviře.","en":"Rebels hold Goma and Bukavu; in October 2026 the FRN coalition led by former president Kabila was formed, with M23 – backed by Rwanda according to the UN – as its main force. In late November it took Luvungi and is advancing on Uvira."},"sources":[["ACLED","https://acleddata.com/"],["MONUSCO","https://monusco.unmissions.org/"],["Crisis Group","https://www.crisisgroup.org/africa/great-lakes/democratic-republic-congo"]],"region":"africa"},{"id":"afpak","level":"major","lat":33.0,"lng":69.8,"scale":4.8,"since":2025,"phase":"2025-10-09","countries":["004","586"],"acled":["Afghanistan","Pakistan"],"sides":[[{"c":"pk"}],[{"c":"af","n":{"cs":"Tálibán","en":"Taliban"}},{"n":{"cs":"Pákistánský Tálibán (TTP)","en":"Pakistani Taliban (TTP)"}}]],"name":{"cs":"Afghánistán–Pákistán","en":"Afghanistan–Pakistan"},"place":{"cs":"Hranice (Paktíka, Chajbar Paštúnchwá)","en":"Border (Paktika, Khyber Pakhtunkhwa)"},"start":{"cs":"9. října 2025 (pákistánské údery)","en":"9 October 2025 (Pakistani strikes)"},"type":{"cs":"Mezistátní pohraniční konflikt","en":"Interstate border conflict"},"summary":{"cs":"Od podzimu 2025 se střídají pákistánské letecké údery v Afghánistánu a přestřelky s tálibánskými silami na hranici. Jednání v Moskvě v říjnu 2026 skončila bez dohody a střety pokračují.","en":"Since autumn 2025, Pakistani airstrikes in Afghanistan have alternated with border firefights with Taliban forces. Talks in Moscow in October 2026 ended without agreement and clashes continue."},"sources":[["ACLED","https://acleddata.com/"],["CFR Tracker","https://www.cfr.org/global-conflict-tracker/conflict/war-afghanistan"],["UCDP","https://ucdp.uu.se/"]],"region":"asia"},{"id":"sahel","level":"major","lat":14.5,"lng":-1.0,"scale":7.3,"since":2012,"phase":"2012-01-17","countries":["466","854","562"],"acled":["Mali","Burkina Faso","Niger"],"sides":[[{"c":"ml"},{"c":"bf"},{"c":"ne"}],[{"n":{"cs":"JNIM (al-Káida)","en":"JNIM (al-Qaeda)"}},{"n":{"cs":"Islámský stát – Sahel","en":"Islamic State Sahel"}}]],"name":{"cs":"Sahelské konflikty","en":"Sahel conflicts"},"place":{"cs":"Mali · Burkina Faso · Niger","en":"Mali · Burkina Faso · Niger"},"start":{"cs":"2012 (Mali); šíření od 2015","en":"2012 (Mali); spreading since 2015"},"type":{"cs":"Souběžná povstání","en":"Parallel insurgencies"},"summary":{"cs":"Džihádistická JNIM stále častěji útočí na města a blokuje zásobovací trasy; armády spolu s ruskými silami doprovázejí konvoje. V trojmezí soupeří JNIM s Islámským státem o území.","en":"Jihadist JNIM increasingly attacks cities and blockades supply routes; armies escort convoys alongside Russian forces. In the tri-border area JNIM competes with Islamic State for territory."},"sources":[["ACLED","https://acleddata.com/"],["Crisis Group","https://www.crisisgroup.org/africa/sahel"],["UCDP","https://ucdp.uu.se/"]],"region":"africa"},{"id":"nigeria","level":"major","lat":11.8,"lng":13.2,"scale":4.5,"since":2009,"phase":"2009-07-26","countries":["566"],"acled":["Nigeria"],"sides":[[{"c":"ng"}],[{"n":{"cs":"ISWAP","en":"ISWAP"}},{"n":{"cs":"Boko Haram (JAS)","en":"Boko Haram (JAS)"}}]],"name":{"cs":"Severovýchodní Nigérie","en":"North-east Nigeria"},"place":{"cs":"Borno a oblast Čadského jezera","en":"Borno & Lake Chad basin"},"start":{"cs":"2009 (povstání Boko Haram)","en":"2009 (Boko Haram uprising)"},"type":{"cs":"Vnitrostátní ozbrojený konflikt","en":"Intrastate armed conflict"},"summary":{"cs":"Armáda bojuje s ISWAP a frakcí Boko Haram, které se zároveň střetávají mezi sebou. Na severozápadě země k tomu působí ozbrojené gangy zaměřené na únosy.","en":"The army fights ISWAP and a Boko Haram faction, which also clash with each other. In the north-west, armed bandit gangs focused on kidnapping add to the violence."},"sources":[["ACLED","https://acleddata.com/"],["Crisis Group","https://www.crisisgroup.org/africa/west-africa/nigeria"],["UCDP","https://ucdp.uu.se/"]],"region":"africa"},{"id":"somalia","level":"major","lat":5.5,"lng":46.0,"scale":5.0,"since":2006,"phase":"2006-12-24","countries":["706"],"acled":["Somalia"],"sides":[[{"c":"so"}],[{"n":{"cs":"aš-Šabáb","en":"al-Shabaab"}}]],"name":{"cs":"Somálsko","en":"Somalia"},"place":{"cs":"Střední a jižní Somálsko","en":"Central & southern Somalia"},"start":{"cs":"2006 (současná fáze povstání)","en":"2006 (current insurgency phase)"},"type":{"cs":"Vnitrostátní ozbrojený konflikt","en":"Intrastate armed conflict"},"summary":{"cs":"Vláda s podporou Africké unie vede dlouhodobý boj s aš-Šabábem, mimo jiné ve státě Galmudug. Na severu se k tomu přidávají klanové střety na hranici se Somalilandem.","en":"The government, supported by the African Union, wages a long war against al-Shabaab, including in Galmudug state. In the north, clan clashes on the Somaliland frontline add to the violence."},"sources":[["ACLED","https://acleddata.com/"],["OSN / UN Somalia","https://somalia.un.org/"],["UCDP","https://ucdp.uu.se/"]],"region":"africa"},{"id":"haiti","level":"major","lat":18.9,"lng":-72.3,"scale":4.0,"since":2021,"phase":"2021-07-07","countries":["332"],"acled":["Haiti"],"sides":[[{"c":"ht"},{"n":{"cs":"Mezinárodní síly proti gangům","en":"International anti-gang force"}}],[{"n":{"cs":"Gangová koalice Viv Ansanm","en":"Viv Ansanm gang coalition"}}]],"name":{"cs":"Ozbrojené násilí na Haiti","en":"Armed violence in Haiti"},"place":{"cs":"Port-au-Prince a okolí","en":"Port-au-Prince and surroundings"},"start":{"cs":"výrazná eskalace od 2021","en":"major escalation since 2021"},"type":{"cs":"Organizované ozbrojené násilí","en":"Organised armed violence"},"summary":{"cs":"Gangy ovládají velkou část hlavního města. Proti nim nově nasazené mezinárodní jednotky (mj. ze Salvadoru) usilují o rychlé úspěchy, což zvyšuje riziko pro civilisty v křížové palbě.","en":"Gangs control much of the capital. Newly deployed international troops (including from El Salvador) seek quick wins, raising risks for civilians caught in the crossfire."},"sources":[["ACLED","https://acleddata.com/"],["BINUH / OSN","https://binuh.unmissions.org/"],["Crisis Group","https://www.crisisgroup.org/latin-america-caribbean/haiti"]],"region":"americas"},{"id":"syria","level":"tension","lat":35.0,"lng":38.5,"scale":5.0,"since":2011,"phase":"2024-12-08","countries":["760"],"acled":["Syria"],"sides":[[{"c":"sy","n":{"cs":"Přechodná vláda","en":"Transitional government"}}],[{"n":{"cs":"Místní milice (Suvajdá)","en":"Local militias (Sweida)"}},{"n":{"cs":"Buňky IS","en":"IS cells"}}]],"name":{"cs":"Sýrie po pádu Asada","en":"Syria after Assad"},"place":{"cs":"Sýrie (Suvajdá, východ země)","en":"Syria (Sweida, the east)"},"start":{"cs":"2011; nová fáze od pádu Asada 8. 12. 2024","en":"2011; new phase since Assad's fall on 8 Dec 2024"},"type":{"cs":"Lokální násilí a napětí","en":"Localised violence and tension"},"summary":{"cs":"Přechodná vláda v lednu 2026 převzala většinu území SDF, které se v srpnu rozpustily. Napětí trvá hlavně v drúzské Suvajdě a přetrvávají útoky buněk Islámského státu.","en":"In January 2026 the transitional government took over most SDF territory; the SDF dissolved in August. Tension persists mainly in Druze-majority Sweida, and Islamic State cells continue attacks."},"sources":[["ACLED","https://acleddata.com/"],["OSN / UN Syria","https://syria.un.org/"],["UCDP","https://ucdp.uu.se/"]],"region":"mideast"},{"id":"colombia","level":"tension","lat":6.5,"lng":-73.5,"scale":5.0,"since":2016,"phase":"2016-11-24","countries":["170"],"acled":["Colombia"],"sides":[[{"c":"co"}],[{"n":{"cs":"ELN","en":"ELN"}},{"n":{"cs":"Disidenti FARC","en":"FARC dissidents"}}]],"name":{"cs":"Kolumbie","en":"Colombia"},"place":{"cs":"Kolumbie (Catatumbo, Cauca)","en":"Colombia (Catatumbo, Cauca)"},"start":{"cs":"2016 (po mírové dohodě s FARC)","en":"2016 (after the FARC peace deal)"},"type":{"cs":"Lokální ozbrojené konflikty","en":"Localised armed conflicts"},"summary":{"cs":"Mírová dohoda z roku 2016 ukončila konflikt s FARC, ale v několika regionech dál bojují ELN a disidentské frakce o území a pašerácké trasy.","en":"The 2016 peace deal ended the conflict with the FARC, but in several regions the ELN and dissident factions still fight over territory and trafficking routes."},"sources":[["ACLED","https://acleddata.com/"],["UCDP","https://ucdp.uu.se/"],["Crisis Group","https://www.crisisgroup.org/latin-america-caribbean/andes/colombia"]],"region":"americas"},{"id":"armenia","level":"calm","lat":40.2,"lng":46.7,"scale":3.5,"since":2020,"phase":"2025-08-08","countries":["051","031"],"acled":["Armenia","Azerbaijan"],"sides":[[{"c":"am"}],[{"c":"az"}]],"name":{"cs":"Arménie–Ázerbájdžán","en":"Armenia–Azerbaijan"},"place":{"cs":"Jižní Kavkaz","en":"South Caucasus"},"start":{"cs":"mírová deklarace 8. 8. 2025","en":"peace declaration on 8 Aug 2025"},"type":{"cs":"Mírový proces","en":"Peace process"},"summary":{"cs":"Po washingtonské deklaraci ze srpna 2025 panuje na hranici faktický klid a obnovuje se obchod. Mírová smlouva je parafovaná, ale zatím nepodepsaná – Ázerbájdžán požaduje změnu arménské ústavy.","en":"Since the August 2025 Washington declaration the border has been de facto calm and trade is resuming. The peace treaty is initialled but not yet signed – Azerbaijan demands changes to Armenia's constitution."},"sources":[["Crisis Group","https://www.crisisgroup.org/europe-central-asia/caucasus/nagorno-karabakh-conflict"],["ACLED","https://acleddata.com/"]],"region":"europe"},{"id":"venezuela","level":"calm","lat":7.5,"lng":-66.0,"scale":4.5,"since":2026,"phase":"2026-01-03","countries":["862"],"acled":["Venezuela"],"sides":[[{"c":"us"}],[{"c":"ve"}]],"name":{"cs":"USA–Venezuela","en":"US–Venezuela"},"place":{"cs":"Venezuela","en":"Venezuela"},"start":{"cs":"3. ledna 2026 (americká intervence)","en":"3 January 2026 (US intervention)"},"type":{"cs":"Ukončená intervence","en":"Concluded intervention"},"summary":{"cs":"Americké síly v lednu 2026 zajaly Nicoláse Madura. V listopadu 2026 USA a prozatímní vláda podepsaly dohodu o vojenské spolupráci a Washington válku prohlásil za skončenou; jednání o termínu voleb pokračují.","en":"US forces captured Nicolás Maduro in January 2026. In November 2026 the US and the interim government signed a military cooperation deal and Washington declared the war over; talks on an election date continue."},"sources":[["ACLED","https://acleddata.com/"],["Crisis Group","https://www.crisisgroup.org/latin-america-caribbean/andes/venezuela"]],"region":"americas"}]}</script>
+<script type="application/json" id="embedded-cyber">{"updated":"2026-12-01","note":"Kybernetické a hybridní operace s veřejnou atribucí. kind: cyber | hybrid. cat: destructive | espionage | prepositioning | theft | ddos | influence | sabotage | airspace | undersea. attribution.level: official (oficiální atribuce státu) | researchers (bezpečnostní výzkum) | suspected (podezření, vyšetřování). from.c / targets = ISO2 kódy.","global":[{"n":"3 416","label":{"cs":"politicky významných kyberincidentů 2000–2024 (EuRepoC)","en":"politically relevant cyber incidents 2000–2024 (EuRepoC)"},"url":"https://zenodo.org/records/14965395"},{"n":"151","label":{"cs":"ruských hybridních akcí v Evropě 2/2022–2/2026 (Globsec)","en":"Russian hybrid actions in Europe 2/2022–2/2026 (Globsec)"},"url":"https://www.everycrsreport.com/reports/R49134.html"}],"incidents":[{"id":"handala-stryker","kind":"cyber","cat":"destructive","date":"2026-03-11","from":{"c":"ir","actor":"Handala Hack (MOIS)"},"targets":["us","il"],"attribution":{"level":"official","by":{"cs":"Ministerstvo spravedlnosti USA (březen 2026)","en":"US Department of Justice (March 2026)"}},"name":{"cs":"Írán: Handala a wiper proti Strykeru","en":"Iran: Handala wiper against Stryker"},"summary":{"cs":"Během války s Íránem se persona Handala přihlásila k destruktivnímu útoku na americkou zdravotnickou firmu Stryker a k útokům na izraelské cíle. Ministerstvo spravedlnosti USA ji označilo za krycí identitu íránského ministerstva zpravodajství (MOIS) a FBI zabavila její domény.","en":"During the Iran war the Handala persona claimed a destructive attack on US med-tech firm Stryker and attacks on Israeli targets. The US Justice Department identified it as a front for Iran's Ministry of Intelligence (MOIS), and the FBI seized its domains."},"sources":[["Unit 42","https://unit42.paloaltonetworks.com/iranian-cyberattacks-2026/"],["JISS","https://jiss.org.il/en/davidi-irans-escalating-cyberwar/"],["Wikipedia","https://en.wikipedia.org/wiki/Cyberwarfare_during_the_2026_Iran_war"]]},{"id":"poland-grid","kind":"cyber","cat":"destructive","date":"2025-12-29","from":{"c":"ru","actor":"Sandworm / Berserk Bear"},"targets":["pl"],"attribution":{"level":"researchers","by":{"cs":"CERT Polska (Berserk Bear), ESET (Sandworm, střední jistota)","en":"CERT Polska (Berserk Bear), ESET (Sandworm, medium confidence)"}},"name":{"cs":"Útok na polskou energetickou síť","en":"Attack on Poland's power grid"},"summary":{"cs":"Na přelomu roku 2025 zasáhl destruktivní malware DynoWiper řídicí systémy zhruba 30 zařízení decentralizované výroby energie. Výpadku proudu se podařilo zabránit; útok je připisován ruským státním skupinám.","en":"At the turn of 2025 the destructive DynoWiper malware hit control systems at around 30 distributed energy facilities. A blackout was averted; the attack is attributed to Russian state groups."},"sources":[["ESET","https://www.welivesecurity.com/en/eset-research/eset-research-sandworm-cyberattack-poland-power-grid-late-2025/"],["The Record","https://therecord.media/poland-electrical-grid-cyberattack-30-facilities-affected"]]},{"id":"ukraine-cyber","kind":"cyber","cat":"destructive","date":"2022-02-23","from":{"c":"ru","actor":"GRU – Sandworm (APT44) a další"},"targets":["ua"],"attribution":{"level":"official","by":{"cs":"Ukrajina, EU, Spojené království, USA","en":"Ukraine, EU, United Kingdom, US"}},"name":{"cs":"Kybernetická válka proti Ukrajině","en":"Cyber war against Ukraine"},"summary":{"cs":"Souběžně s invazí probíhají ruské destruktivní útoky wipery na ukrajinské úřady, energetiku a telekomunikace, kyberšpionáž i vlivové operace. Jde o nejdelší kybernetickou kampaň doprovázející konvenční válku.","en":"Alongside the invasion, Russia conducts destructive wiper attacks on Ukrainian government, energy and telecoms, plus espionage and influence operations – the longest cyber campaign accompanying a conventional war."},"sources":[["CERT-UA","https://cert.gov.ua/"],["EuRepoC","https://eurepoc.eu/"]]},{"id":"apt31-czech","kind":"cyber","cat":"espionage","date":"2025-05-28","from":{"c":"cn","actor":"APT31"},"targets":["cz"],"attribution":{"level":"official","by":{"cs":"Vláda ČR – národní atribuce (BIS, VZ, ÚZSI, NÚKIB)","en":"Czech government – national attribution (BIS, VZ, ÚZSI, NÚKIB)"}},"name":{"cs":"Čína: APT31 proti českému MZV","en":"China: APT31 against the Czech MFA"},"summary":{"cs":"Česká vláda v květnu 2025 poprvé provedla národní atribuci a s vysokou mírou jistoty označila Čínu za odpovědnou za kampaň proti neutajované síti Ministerstva zahraničních věcí. NÚKIB i v roce 2026 upozorňuje na aktivitu APT31.","en":"In May 2025 the Czech government made its first national attribution, naming China with high confidence as responsible for a campaign against an unclassified Foreign Ministry network. NÚKIB continued to warn of APT31 activity in 2026."},"sources":[["MZV ČR","https://mzv.gov.cz/jnp/cz/udalosti_a_media/tiskove_zpravy/prohlaseni_vlady_ceske_republiky.html"],["NÚKIB","https://nukib.gov.cz/cs/infoservis/aktuality/2453-nukib-vydal-zpravu-o-stavu-kyberneticke-bezpecnosti-cr-za-rok-2025-incidentu-ubylo-sofistikovanost-utocniku-roste/"]]},{"id":"salt-typhoon","kind":"cyber","cat":"espionage","date":"2024-09-25","from":{"c":"cn","actor":"Salt Typhoon"},"targets":["us"],"attribution":{"level":"official","by":{"cs":"CISA, FBI, NSA a spojenci","en":"CISA, FBI, NSA and allies"}},"name":{"cs":"Čína: Salt Typhoon v telekomunikacích","en":"China: Salt Typhoon in telecoms"},"summary":{"cs":"Čínská státní skupina pronikla do nejméně devíti amerických operátorů včetně systémů pro zákonné odposlechy a působí i v sítích dalších zemí. V roce 2026 bezpečnostní firmy dál hlásí nové průniky do telekomunikací.","en":"A Chinese state group breached at least nine US carriers, including lawful-intercept systems, and operates in other countries' networks too. In 2026 security firms continued to report new telecom intrusions."},"sources":[["CISA","https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors/china"],["Tech Times","https://www.techtimes.com/articles/321930/20260729/state-hackers-already-inside-cisa-demands-pre-built-infrastructure-isolation-plans.htm"]]},{"id":"volt-typhoon","kind":"cyber","cat":"prepositioning","date":"2023-05-24","from":{"c":"cn","actor":"Volt Typhoon"},"targets":["us"],"attribution":{"level":"official","by":{"cs":"CISA, NSA, FBI; výroční hodnocení ODNI 2026","en":"CISA, NSA, FBI; ODNI 2026 Annual Threat Assessment"}},"name":{"cs":"Čína: Volt Typhoon v kritické infrastruktuře","en":"China: Volt Typhoon in critical infrastructure"},"summary":{"cs":"Podle amerických úřadů se skupina nesoustředí na krádež dat, ale na skryté předpozicování v energetice, vodárenství a dopravě, aby mohla služby narušit v případě krize nebo konfliktu.","en":"According to US agencies, the group focuses not on data theft but on covert pre-positioning in energy, water and transport, enabling disruption of services in a crisis or conflict."},"sources":[["CISA","https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors/china"]]},{"id":"binance-heist","kind":"cyber","cat":"theft","date":"2026-10-29","from":{"c":"kp","actor":"TraderTraitor (Lazarus)"},"targets":[],"attribution":{"level":"official","by":{"cs":"FBI (31. října 2026)","en":"FBI (31 October 2026)"}},"name":{"cs":"KLDR: krádež 6,3 mld. USD z Binance","en":"North Korea: $6.3bn Binance theft"},"summary":{"cs":"Největší krádež kryptoměn v historii. FBI ji připsala severokorejské skupině TraderTraitor, napojené na Lazarus; část prostředků se podařilo zmrazit. Krádeže kryptoměn jsou pro KLDR významným státním příjmem.","en":"The largest crypto theft on record. The FBI attributed it to North Korea's TraderTraitor, linked to Lazarus; part of the funds was frozen. Crypto theft is a major state revenue source for Pyongyang."},"sources":[["BleepingComputer","https://www.bleepingcomputer.com/news/security/fbi-links-63-billion-binance-crypto-heist-to-north-korean-hackers/"],["NPR","https://www.npr.org/2026/11/02/nx-s1-6023424/fbi-says-north-korean-hackers-are-behind-the-theft-of-6-3b-from-binance"]]},{"id":"cz-ddos","kind":"cyber","cat":"ddos","date":"2026-01-15","from":{"c":"ru","actor":"Proruští hacktivisté (NoName057(16) aj.)"},"targets":["cz"],"attribution":{"level":"suspected","by":{"cs":"NÚKIB – proruští hacktivisté (bez státní atribuce)","en":"NÚKIB – pro-Russian hacktivists (no state attribution)"}},"name":{"cs":"Vlna DDoS útoků na Česko","en":"DDoS wave against Czechia"},"summary":{"cs":"V prvním čtvrtletí 2026 evidoval NÚKIB přes 70 incidentů, nejvíce za poslední rok; nárůst způsobila hlavně lednová vlna DDoS útoků proruských hacktivistů na weby úřadů a firem.","en":"In Q1 2026 NÚKIB recorded over 70 incidents, the most in a year, driven mainly by a January wave of DDoS attacks by pro-Russian hacktivists on government and company websites."},"sources":[["NÚKIB Q1 2026","https://nukib.gov.cz/download/publikace/vyzkum/2026-Ctvrtletni-prehled-hrozeb_Q1.pdf"]]},{"id":"leipzig-drone","kind":"hybrid","cat":"sabotage","date":"2026-08-04","from":{"c":"ru","actor":"Ruské zpravodajské služby"},"targets":["de"],"attribution":{"level":"official","by":{"cs":"Vláda SRN (1. září 2026)","en":"German government (1 September 2026)"}},"name":{"cs":"Sabotážní dron na letišti Lipsko/Halle","en":"Sabotage drone at Leipzig/Halle airport"},"summary":{"cs":"Dron s výbušninou zasáhl křídlo nákladního letounu An-124 poblíž palivové nádrže. Německá vláda útok připsala Rusku jako součást širšího vzorce hybridních operací v Evropě.","en":"An explosive-laden drone struck the wing of an An-124 cargo aircraft near its fuel tank. The German government attributed the attack to Russia as part of a broader pattern of hybrid operations in Europe."},"sources":[["Recorded Future","https://www.recordedfuture.com/blog/russia-new-generation-warfare"],["ACLED","https://acleddata.com/report/sabotage-escalation-russias-hybrid-threats-ramp-across-europe"]]},{"id":"sabotage-europe","kind":"hybrid","cat":"sabotage","date":"2026-04-01","from":{"c":"ru","actor":"GRU / najímaní agenti"},"targets":["de","pl","ee","lt","bg","sk"],"attribution":{"level":"suspected","by":{"cs":"národní úřady a novináři (EBU/SVT), ACLED, Globsec","en":"national authorities and journalists (EBU/SVT), ACLED, Globsec"}},"name":{"cs":"Sabotáže a žhářství v Evropě","en":"Sabotage and arson across Europe"},"summary":{"cs":"Rusko podle západních zpravodajců najímá přes sociální sítě jednorázové agenty k žhářství a sabotážím, nově i proti výrobcům dronů a munice. Společné vyšetřování EBU a SVT napočítalo mezi dubnem a říjnem 2026 nejméně 54 útoků nebo pokusů spojovaných s Ruskem.","en":"According to Western intelligence, Russia recruits disposable agents via social media for arson and sabotage, increasingly against drone and munitions makers. A joint EBU/SVT investigation counted at least 54 attacks or plots linked to Russia between April and October 2026."},"sources":[["ACLED","https://acleddata.com/report/sabotage-escalation-russias-hybrid-threats-ramp-across-europe"],["CRS","https://www.everycrsreport.com/reports/R49134.html"]]},{"id":"baltic-cables","kind":"hybrid","cat":"undersea","date":"2025-12-31","from":{"c":"ru","actor":"Lodě stínové flotily"},"targets":["fi","ee","lv","se"],"attribution":{"level":"suspected","by":{"cs":"vyšetřování Finska a dalších států, obžaloba kapitána lodi Fitburg","en":"investigations by Finland and others; charges against the Fitburg captain"}},"name":{"cs":"Poškozování kabelů v Baltském moři","en":"Undersea cable damage in the Baltic"},"summary":{"cs":"Lodě ruské stínové flotily jsou podezřelé z poškozování podmořských kabelů a plynovodů tažením kotev. Od roku 2023 jde o 11 poškozených prvků infrastruktury; po silvestrovském přerušení kabelů 2025 Finsko obžalovalo kapitána lodi Fitburg.","en":"Russian shadow-fleet vessels are suspected of damaging undersea cables and pipelines by dragging anchors – 11 pieces of infrastructure since 2023. After the New Year's Eve 2025 cable cuts, Finland charged the captain of the Fitburg."},"sources":[["ACLED","https://acleddata.com/report/russias-shadow-fleet-presents-sustained-hybrid-war-threat-sea"],["UNITED24","https://united24media.com/latest-news/eu-pledges-action-on-russian-shadow-fleet-after-baltic-sea-cable-damage-14704"]]},{"id":"drone-incursions","kind":"hybrid","cat":"airspace","date":"2025-09-09","from":{"c":"ru","actor":"Ruské ozbrojené síly"},"targets":["pl","ee","se"],"attribution":{"level":"official","by":{"cs":"Polsko, Estonsko, Švédsko, NATO","en":"Poland, Estonia, Sweden, NATO"}},"name":{"cs":"Drony nad státy NATO","en":"Drones over NATO states"},"summary":{"cs":"V září 2025 přeletělo nad Polsko asi 21 ruských dronů a uzavřela se letiště ve Varšavě, Řešově a Lublinu. Narušování vzdušného prostoru pokračovalo i v roce 2026, například nad Öresundem (únor) a Estonskem (září).","en":"In September 2025 some 21 Russian drones crossed into Poland, closing airports in Warsaw, Rzeszów and Lublin. Airspace violations continued in 2026, e.g. over the Øresund (February) and Estonia (September)."},"sources":[["Wikipedia","https://en.wikipedia.org/wiki/%C3%98resund_drone_incident"],["Recorded Future","https://www.recordedfuture.com/blog/russia-new-generation-warfare"]]},{"id":"elections","kind":"hybrid","cat":"influence","date":"2024-12-06","from":{"c":"ru","actor":"Vlivové sítě napojené na Rusko"},"targets":["ro","md"],"attribution":{"level":"official","by":{"cs":"rumunské a moldavské úřady","en":"Romanian and Moldovan authorities"}},"name":{"cs":"Zásahy do voleb (Rumunsko, Moldavsko)","en":"Election interference (Romania, Moldova)"},"summary":{"cs":"Rumunský ústavní soud v prosinci 2024 zrušil první kolo prezidentských voleb po odtajnění zpráv o koordinované kampani na sociálních sítích. Moldavské úřady hlásily rozsáhlé ruské vměšování i před parlamentními volbami v září 2025.","en":"Romania's Constitutional Court annulled the first round of the presidential election in December 2024 after declassified reports of a coordinated social-media campaign. Moldovan authorities reported large-scale Russian interference before the September 2025 parliamentary election."},"sources":[["Wikipedia – RO 2024","https://en.wikipedia.org/wiki/2024_Romanian_presidential_election"],["Wikipedia – MD 2025","https://en.wikipedia.org/wiki/2025_Moldovan_parliamentary_election"]]},{"id":"taiwan","kind":"hybrid","cat":"undersea","date":"2026-03-30","from":{"c":"cn","actor":"ČLR – státní a napojení aktéři"},"targets":["tw"],"attribution":{"level":"suspected","by":{"cs":"tchajwanské úřady (Národní bezpečnostní úřad)","en":"Taiwanese authorities (National Security Bureau)"}},"name":{"cs":"Tlak na Tchaj-wan: kyber a kabely","en":"Pressure on Taiwan: cyber and cables"},"summary":{"cs":"Tchaj-wan čelí podle vlastních úřadů milionům pokusů o průnik denně, připisovaným Číně, a opakovanému přerušování podmořských kabelů, naposledy kabelu Tchaj-wan–Macu v březnu 2026.","en":"According to its own authorities, Taiwan faces millions of intrusion attempts a day attributed to China, and repeated undersea cable cuts, most recently the Taiwan–Matsu cable in March 2026."},"sources":[["NSB Taiwan","https://www.nsb.gov.tw/en/"],["War Watch","https://warwatchlive.com/analysis/undersea-cable-security-2026.html"]]}]}</script>
+<script type="application/json" id="embedded-ai">{"updated":"2026-12-01","note":"Zdokumentovaná bojová nasazení zbraní s prvky AI. autonomy: full (plně autonomní – výběr i zasažení cíle bez lidského rozhodnutí) | semi (poloautonomní – člověk vybírá nebo schvaluje cíl, AI navádí či navrhuje). type: loitering | terminal | swarm | strike | targeting. certainty: confirmed | reported | contested. user = ISO2 státu, který systém nasadil.","items":[{"id":"libya-kargu","autonomy":"full","type":"loitering","certainty":"contested","date":"2020-03-27","lat":32.6,"lng":12.5,"user":"ly","system":"STM Kargu-2","conflict":null,"place":{"cs":"Západní Libye","en":"Western Libya"},"summary":{"cs":"Panel expertů OSN uvedl, že síly libyjské vlády (GNA) pronásledovaly ustupující Haftarovy jednotky mimo jiné „letálními autonomními zbraňovými systémy“ typu Kargu-2, naprogramovanými útočit bez datového spojení s operátorem. Zpráva neuvádí, zda systém skutečně jednal autonomně a zda zabil.","en":"A UN Panel of Experts said Libyan government (GNA) forces hunted retreating Haftar forces with “lethal autonomous weapons systems” such as the Kargu-2, programmed to attack without data connectivity to an operator. The report does not state whether it actually acted autonomously or killed anyone."},"sources":[["OSN S/2021/229 (ICRC)","https://casebook.icrc.org/case-study/libya-use-lethal-autonomous-weapon-systems"],["NPR","https://www.npr.org/2021/06/01/1002196245/a-u-n-report-suggests-libya-saw-the-first-battlefield-killing-by-an-autonomous-d"]]},{"id":"ukraine-terminal","autonomy":"semi","type":"terminal","certainty":"confirmed","date":"2025-01-01","lat":48.4,"lng":37.6,"user":"ua","system":"FPV s AI naváděním (Auterion Skynode S, Shrike, Hornet aj.)","conflict":"ukraine","place":{"cs":"Frontová linie na Ukrajině","en":"Front line in Ukraine"},"summary":{"cs":"Obě strany ve velkém nasazují drony s AI naváděním v konečné fázi: operátor vybere cíl a dron jej dokončí sám i při rušení spojení. Od července 2026 dostává ukrajinská armáda tisíce dronů s naváděcími moduly Skynode S.","en":"Both sides field drones with AI terminal guidance at scale: an operator selects the target and the drone completes the strike on its own even when the link is jammed. Since July 2026 Ukraine's army has been receiving thousands of drones with Skynode S guidance kits."},"sources":[["Aeronaut","https://aeronaut.media/news-en/uavs-drones-news-en/en-ukraines-drones-get-ai-upgrades/"],["Forbes","https://www.forbes.com/sites/davidkirichenko/2026/08/09/inside-ukraines-race-to-build-autonomous-strike-capabilities/"]]},{"id":"ukraine-swarm","autonomy":"full","type":"swarm","certainty":"reported","date":"2026-08-01","lat":47.6,"lng":35.6,"user":"ua","system":"Roj 10 dronů s palubní AI","conflict":"ukraine","place":{"cs":"Ukrajina","en":"Ukraine"},"summary":{"cs":"Podle zpráv z léta 2026 roj deseti dronů po přerušení spojení sám vyhledal cíle a zaútočil bez lidského rozhodnutí o útoku. Pokud se to potvrdí, jde o první veřejně známé použití plně autonomních letálních systémů proti lidem v boji. Už v dubnu 2026 analytička CSIS uvedla, že Ukrajina plně autonomní systém v boji pravděpodobně nasadila.","en":"According to reports from summer 2026, a swarm of ten drones cut its link, searched for targets on its own and struck without a human attack decision. If confirmed, it would be the first publicly known use of fully autonomous lethal systems against people in combat. In April 2026 a CSIS analyst already assessed that Ukraine had likely fielded a fully autonomous system in combat."},"sources":[["Small Wars Journal","https://smallwarsjournal.com/2026/08/17/fully-autonomous-drones-reportedly-kill-in-ukraine/"],["France 24","https://www.france24.com/en/live-news/20260515-sci-fi-or-battlefield-reality-ukraine-s-bet-on-swarm-drones"]]},{"id":"russia-ai-drone","autonomy":"full","type":"strike","certainty":"reported","date":"2026-09-01","lat":48.9,"lng":38.4,"user":"ru","system":"Útočný dron s AI modulem","conflict":"ukraine","place":{"cs":"Východní Ukrajina","en":"Eastern Ukraine"},"summary":{"cs":"Analýza New York Times popsala první zaznamenaný případ, kdy Rusko použilo plně autonomní útočný dron s AI: po ztrátě signálu převezme palubní modul řízení, sám zaměří cíl a útok dokončí.","en":"A New York Times analysis described the first recorded case of Russia using a fully autonomous AI attack drone: when the signal is lost, an onboard module takes over, locks onto the target and completes the strike."},"sources":[["Al Jazeera","https://www.aljazeera.com/news/2026/9/14/attacks-will-be-fully-autonomous-russia-ukraine-race-towards-ai-warfare"]]},{"id":"gaza-lavender","autonomy":"semi","type":"targeting","certainty":"reported","date":"2023-10-07","lat":31.45,"lng":34.4,"user":"il","system":"Lavender, Habsora („Gospel“)","conflict":"gaza","place":{"cs":"Pásmo Gazy","en":"Gaza Strip"},"summary":{"cs":"Izraelská armáda podle investigativních zpráv používala systémy AI ke generování cílů: Habsora navrhovala budovy, Lavender osoby. Cíle schvalovali lidé, kritici ale upozorňují na minimální kontrolu a vysoké civilní ztráty.","en":"According to investigative reporting, the Israeli army used AI systems to generate targets: Habsora proposed buildings, Lavender people. Humans approved the targets, but critics point to minimal review and high civilian casualties."},"sources":[["Wikipedia","https://en.wikipedia.org/wiki/AI-assisted_targeting_in_the_Gaza_Strip"]]},{"id":"iran-maven","autonomy":"semi","type":"targeting","certainty":"confirmed","date":"2026-02-28","lat":32.0,"lng":52.0,"user":"us","system":"Maven Smart System (Palantir)","conflict":"iran","place":{"cs":"Írán","en":"Iran"},"summary":{"cs":"Pentagon potvrdil, že při operaci Epic Fury použil systém Maven Smart System k identifikaci a plánování útoků na zhruba 13 000 cílů během 38 dní. Jde o systém na podporu rozhodování, konečné rozhodnutí o útoku zůstává na lidech.","en":"The Pentagon confirmed it used the Maven Smart System in Operation Epic Fury to identify and plan strikes on some 13,000 targets in 38 days. It is a decision-support system; the final strike decision remains with humans."},"sources":[["Breaking Defense","https://breakingdefense.com/2026/05/insatiable-appetite-for-ai-maven-usage-surged-for-strikes-on-iran-pentagon-ai-chief-says/"],["Arms Control Assoc.","https://www.armscontrol.org/act/2026-05/news/ai-plays-major-role-war-iran"]]},{"id":"pakistan-harop","autonomy":"semi","type":"loitering","certainty":"confirmed","date":"2025-05-08","lat":30.4,"lng":71.5,"user":"in","system":"IAI Harop","conflict":null,"place":{"cs":"Pákistán (indicko-pákistánský konflikt)","en":"Pakistan (India–Pakistan conflict)"},"summary":{"cs":"Indie v květnu 2025 nasadila desítky izraelských munic Harop proti pákistánské protivzdušné obraně. Harop umí cíle samostatně vyhledat (např. podle radarového vyzařování), útok však obvykle potvrzuje operátor.","en":"In May 2025 India launched dozens of Israeli Harop munitions against Pakistani air defences. Harop can find targets on its own (e.g. by radar emissions), but an operator usually confirms the attack."},"sources":[["Dawn","https://www.dawn.com/news/1909385"],["Quwa","https://quwa.org/defense-news/2025-indian-pakistani-conflict-may-8/"]]},{"id":"karabakh-harop","autonomy":"semi","type":"loitering","certainty":"confirmed","date":"2020-09-27","lat":39.8,"lng":46.75,"user":"az","system":"IAI Harop, Harpy","conflict":"armenia","place":{"cs":"Náhorní Karabach","en":"Nagorno-Karabakh"},"summary":{"cs":"Ázerbájdžán ve válce v roce 2020 rozsáhle použil bezpilotní munice Harop a Harpy schopné samostatně vyhledávat cíle. Konflikt je často uváděn jako první válka, kterou výrazně ovlivnily zbraně s vysokou mírou autonomie.","en":"In the 2020 war Azerbaijan made extensive use of Harop and Harpy loitering munitions capable of finding targets on their own. The conflict is often cited as the first war strongly shaped by highly autonomous weapons."},"sources":[["Wikipedia","https://en.wikipedia.org/wiki/IAI_Harop"]]}]}</script>
+<script src="https://unpkg.com/globe.gl@2.45.0/dist/globe.gl.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script>
+/* ═════════════ NASTAVENÍ ═════════════ */
+const CONFIG = {
+  api: 'api/',                       // PHP backend (data.php, visit.php); když není, použijí se statické soubory
+  conflictsUrl: 'data/conflicts.json',
+  cyberUrl: 'data/cyber.json',
+  aiUrl: 'data/ai-weapons.json',
+  statsUrl: 'data/acled-stats.json',
+};
+
+/* ═════════════ TEXTY CZ / EN ═════════════ */
+const T={
+cs:{
+  brand:'Atlas konfliktů',brandSub:'Války, ozbrojené konflikty a kybernetické operace ve světě',live:'Aktuální data',updated:'Aktualizováno {d}',
+  methodBtn:'Metodika',methodMore:'Celá metodika →',closeX:'×',
+  layerConflicts:'Ozbrojené konflikty',layerCyber:'Kyber & hybridní',viewGlobe:'Globus',viewMap:'Mapa',
+  asof:'Stav k <b>{d}</b>',asofYear:' · časová osa do roku {y}',
+  L:{conflicts:{eyebrow:'Globální přehled',h1:'Konflikty ve světě',lead:'Otočte globus, přibližte oblast a vyberte místo nebo kartu války.',list:'Konflikty',timeline:'Časová osa · zahájené do roku',cards:'Probíhající války',cardsSub:'Počítadlo dní od začátku současné fáze · kliknutím zobrazíte na mapě'},
+     cyber:{eyebrow:'Kyberprostor a hybridní hrozby',h1:'Kybernetické a hybridní konflikty',lead:'Oblouky vedou od státu, kterému je operace přičítána, k cílovým zemím.',list:'Operace a incidenty',timeline:'Časová osa · do roku',cards:'Nejnovější operace',cardsSub:'Seřazeno podle data · kliknutím zobrazíte na mapě'}},
+  K:{active:['Aktivní konflikty','sledované v atlasu'],war:['Války','nejvyšší intenzita'],major:['Ozbrojené boje','povstání a střety'],tension:['Napětí','lokální násilí'],countries:['Zasažené země','státy a území'],
+     total:['Operace','sledované v atlasu'],cyber:['Kybernetické','útoky a špionáž'],hybrid:['Hybridní','sabotáže, drony, vliv'],official:['Oficiální atribuce','stát označil viníka'],targets:['Cílové země','zasažené státy']},
+  globalLead:'Svět {y} · UCDP',gStates:'konfliktů se zapojením státu, rekord od 1946',gWars:'válek (1 000+ obětí ročně)',gInter:'mezistátních',cyberLead:'Kontext',source:'Zdroj ↗',
+  viewTitle:'Vzhled globusu',texNight:'Noc',texMarble:'Satelit',texDay:'Den',texDark:'Tmavý',texPolitical:'Politický',
+  optRelief:'Reliéf',optStars:'Hvězdy',optBorders:'Hranice',optCountries:'Státy',optLabels:'Popisky',
+  regions:{world:'Svět',europe:'Evropa',mideast:'Blízký východ',africa:'Afrika',asia:'Asie',americas:'Amerika'},
+  zoomIn:'Přiblížit',zoomOut:'Oddálit',reset:'Výchozí pohled',rotate:'Automatické otáčení (R)',fullscreen:'Celá obrazovka',dlCsv:'Stáhnout zobrazená data jako CSV (Excel)',dlJson:'Stáhnout zobrazená data jako JSON',
+  tour:'▶ Prohlídka',tourStop:'■ Zastavit',hintGlobe:'Tažením otáčíte · kolečkem přibližujete',hintMap:'Tažením posouváte · kolečkem přibližujete',
+  lv:{war:'Válka',major:'Ozbrojené boje',tension:'Napětí',calm:'Mírový proces',cyber:'Kybernetická',hybrid:'Hybridní'},
+  lg:{war:'Válka / velmi intenzivní konflikt',major:'Ozbrojené boje',tension:'Napětí / lokální násilí',calm:'Mírový proces / utlumeno',cyber:'Kybernetická operace',hybrid:'Hybridní operace'},
+  legendArc:'Oblouk = přisouzený původ → cíl, nikoli fyzická trasa útoku.',
+  cat:{destructive:'Destruktivní útok',espionage:'Kyberšpionáž',prepositioning:'Předpozicování v infrastruktuře',theft:'Finanční krádež',ddos:'DDoS / hacktivismus',influence:'Vlivová operace',sabotage:'Fyzická sabotáž',airspace:'Drony a vzdušný prostor',undersea:'Podmořská infrastruktura'},
+  att:{official:'Oficiální atribuce',researchers:'Bezpečnostní výzkum',suspected:'Podezření'},
+  fOfficial:'Oficiální atribuce',
+  nuke:'Jaderná mocnost',nukeU:'Nepřiznaný jaderný arzenál (odhad SIPRI)',nukeParty:'Stranou konfliktu je jaderná mocnost',
+  radarBtn:'Živé DDoS toky',radarShare:'útoků (7 dní)',radarNote:'Oranžové toky: podíl DDoS útoků podle polohy zdrojových IP za 7 dní – nejde o atribuci státu.',warwatch:'Právní klasifikace (WAR WATCH)',
+  aiBtn:'AI zbraně',aiFull:'Plně autonomní',aiSemi:'Poloautonomní',aiLegendNote:'◆ plný = plně autonomní, ◇ obrys = poloautonomní',
+  aiType:{loitering:'Bezpilotní munice',terminal:'Dron s AI naváděním',swarm:'Roj dronů',strike:'Útočný dron s AI',targeting:'AI výběr cílů'},
+  aiCert:{confirmed:'Potvrzeno',reported:'Hlášeno, nepotvrzeno',contested:'Sporné'},aiUser:'Nasadil',aiSystem:'Systém',
+  sideTab:'Seznam',closePanel:'Zavřít panel',newsTitle2:'Zprávy z médií',deaths:'Nejvíce obětí (ACLED)',
+  barSources:'Zdroje: ACLED · UCDP · CrisisWatch · EuRepoC',
+  days:'dní ve válce',daysAgo:'dní od incidentu',since:'Od',vs:'VS',to:'→',support:'podpora',fAll:'Vše',
+  search:'Hledat zemi, oblast nebo aktéra…',sort:{level:'Intenzita',newest:'Nejnovější',oldest:'Nejstarší',name:'A–Z'},
+  play:'Přehrát vývoj v čase',empty:'Nic neodpovídá filtru.',
+  start:'Začátek',duration:'Trvání',type:'Typ',affected:'Zasažené',parties:'Strany konfliktu',date:'Datum',category:'Kategorie',actor:'Aktér',attribution:'Atribuce',attributedBy:'Atribuoval',attacker:'Přisouzený původ → cíle',noTarget:'globální cíl',
+  acledTitle:'Posledních {n} dní · ACLED',events:'událostí',fatalities:'hlášených obětí',newsTitle:'Nejnovější zprávy · ReliefWeb',close:'Zavřít',
+  howTitle:'Jak číst mapu',
+  how:{conflicts:'Barva vyjadřuje orientační intenzitu, ne právní klasifikaci. Časová osa řadí dnešní konflikty podle roku zahájení.',cyber:'Zařazeny jsou jen operace s veřejnou atribucí; úroveň jistoty je u každé uvedena.'},
+  keys:'Klávesy: <kbd>←</kbd> <kbd>→</kbd> předchozí/další · <kbd>Esc</kbd> zavřít · <kbd>R</kbd> otáčení',
+  stamp:'Data k {d} · před citací ověřte aktuální stav v uvedených zdrojích',
+  footBy:'Vizualizace a redakce',instName:'Institut výzkumu a vzdělávání v oblasti digitálních technologií a kyberbezpečnosti',instFaculty:'Pedagogická fakulta Univerzity Palackého v Olomouci',
+  footData:'Zdroje: <a href="https://acleddata.com/" target="_blank" rel="noopener">ACLED</a>, <a href="https://ucdp.uu.se/" target="_blank" rel="noopener">UCDP</a>, <a href="https://www.crisisgroup.org/crisiswatch" target="_blank" rel="noopener">CrisisWatch</a>, <a href="https://eurepoc.eu/" target="_blank" rel="noopener">EuRepoC</a>, OSN/OCHA, oficiální atribuce vlád. Viz též <a href="https://armedconflicts.org/" target="_blank" rel="noopener">ArmedConflicts.org</a>. Hranice: Natural Earth. Textury: NASA. Vlajky: flagcdn.com.<br>Zobrazení hranic a názvů neznamená vyjádření k jejich právnímu statusu.',
+  visits:'Návštěvy',visitsNote:'celkem od spuštění',visitsOff:'počítadlo běží na serveru (api/visit.php)',
+  bordersErr:'Hranice států se nepodařilo načíst.',globeErr:'Globus se nenačetl, zkontrolujte připojení k internetu.',bordersLoading:'Hranice států se načítají…',fsErr:'Celá obrazovka není v tomto prohlížeči dostupná.',dlErr:'Stažení se nepodařilo – v náhledu ho prohlížeč blokuje, na webu funguje.',
+  csvK:['id','nazev','uroven','misto','zacatek','faze_od','strana_A','strana_B','typ','shrnuti','zdroje'],
+  csvC:['id','nazev','druh','kategorie','datum','puvod_stat','akter','cilove_zeme','atribuce','atribuoval','shrnuti','zdroje'],
+},
+en:{
+  brand:'Conflict Atlas',brandSub:'Wars, armed conflicts and cyber operations worldwide',live:'Current data',updated:'Updated {d}',
+  methodBtn:'Methodology',methodMore:'Full methodology →',closeX:'×',
+  layerConflicts:'Armed conflicts',layerCyber:'Cyber & hybrid',viewGlobe:'Globe',viewMap:'Map',
+  asof:'Status as of <b>{d}</b>',asofYear:' · timeline up to {y}',
+  L:{conflicts:{eyebrow:'Global overview',h1:'Conflicts worldwide',lead:'Spin the globe, zoom into a region and pick a place or a war card.',list:'Conflicts',timeline:'Timeline · started by year',cards:'Ongoing wars',cardsSub:'Days since the current phase began · click to show on the map'},
+     cyber:{eyebrow:'Cyberspace and hybrid threats',h1:'Cyber and hybrid conflicts',lead:'Arcs run from the state the operation is attributed to towards the targeted countries.',list:'Operations & incidents',timeline:'Timeline · up to year',cards:'Latest operations',cardsSub:'Sorted by date · click to show on the map'}},
+  K:{active:['Active conflicts','tracked in the atlas'],war:['Wars','highest intensity'],major:['Armed fighting','insurgencies & clashes'],tension:['Tension','localised violence'],countries:['Countries affected','states & territories'],
+     total:['Operations','tracked in the atlas'],cyber:['Cyber','attacks & espionage'],hybrid:['Hybrid','sabotage, drones, influence'],official:['Official attribution','a state named the culprit'],targets:['Target countries','states affected']},
+  globalLead:'World {y} · UCDP',gStates:'state-based conflicts, a record since 1946',gWars:'wars (1,000+ deaths a year)',gInter:'interstate',cyberLead:'Context',source:'Source ↗',
+  viewTitle:'Globe style',texNight:'Night',texMarble:'Satellite',texDay:'Day',texDark:'Dark',texPolitical:'Political',
+  optRelief:'Relief',optStars:'Stars',optBorders:'Borders',optCountries:'Countries',optLabels:'Labels',
+  regions:{world:'World',europe:'Europe',mideast:'Middle East',africa:'Africa',asia:'Asia',americas:'Americas'},
+  zoomIn:'Zoom in',zoomOut:'Zoom out',reset:'Default view',rotate:'Auto-rotate (R)',fullscreen:'Full screen',dlCsv:'Download shown data as CSV (Excel)',dlJson:'Download shown data as JSON',
+  tour:'▶ Tour',tourStop:'■ Stop',hintGlobe:'Drag to rotate · scroll to zoom',hintMap:'Drag to pan · scroll to zoom',
+  lv:{war:'War',major:'Armed fighting',tension:'Tension',calm:'Peace process',cyber:'Cyber',hybrid:'Hybrid'},
+  lg:{war:'War / very intense conflict',major:'Armed fighting',tension:'Tension / localised violence',calm:'Peace process / subsided',cyber:'Cyber operation',hybrid:'Hybrid operation'},
+  legendArc:'Arc = attributed origin → target, not the physical path of an attack.',
+  cat:{destructive:'Destructive attack',espionage:'Cyber espionage',prepositioning:'Infrastructure pre-positioning',theft:'Financial theft',ddos:'DDoS / hacktivism',influence:'Influence operation',sabotage:'Physical sabotage',airspace:'Drones & airspace',undersea:'Undersea infrastructure'},
+  att:{official:'Official attribution',researchers:'Security research',suspected:'Suspected'},
+  fOfficial:'Official attribution',
+  nuke:'Nuclear-armed state',nukeU:'Undeclared nuclear arsenal (SIPRI estimate)',nukeParty:'A nuclear-armed state is a party to the conflict',
+  radarBtn:'Live DDoS flows',radarShare:'of attacks (7 days)',radarNote:'Orange flows: share of DDoS attacks by source-IP location over 7 days – not a state attribution.',warwatch:'Legal classification (WAR WATCH)',
+  aiBtn:'AI weapons',aiFull:'Fully autonomous',aiSemi:'Semi-autonomous',aiLegendNote:'◆ filled = fully autonomous, ◇ outline = semi-autonomous',
+  aiType:{loitering:'Loitering munition',terminal:'AI terminal-guidance drone',swarm:'Drone swarm',strike:'AI attack drone',targeting:'AI targeting system'},
+  aiCert:{confirmed:'Confirmed',reported:'Reported, unconfirmed',contested:'Contested'},aiUser:'Used by',aiSystem:'System',
+  sideTab:'List',closePanel:'Close panel',newsTitle2:'Media reports',deaths:'Most fatalities (ACLED)',
+  barSources:'Sources: ACLED · UCDP · CrisisWatch · EuRepoC',
+  days:'days at war',daysAgo:'days since incident',since:'Since',vs:'VS',to:'→',support:'support',fAll:'All',
+  search:'Search country, region or actor…',sort:{level:'Intensity',newest:'Newest',oldest:'Oldest',name:'A–Z'},
+  play:'Play over time',empty:'Nothing matches the filter.',
+  start:'Start',duration:'Duration',type:'Type',affected:'Affected',parties:'Parties to the conflict',date:'Date',category:'Category',actor:'Actor',attribution:'Attribution',attributedBy:'Attributed by',attacker:'Attributed origin → targets',noTarget:'global target',
+  acledTitle:'Last {n} days · ACLED',events:'events',fatalities:'reported fatalities',newsTitle:'Latest reports · ReliefWeb',close:'Close',
+  howTitle:'How to read the map',
+  how:{conflicts:'Colour shows indicative intensity, not a legal classification. The timeline orders today\'s conflicts by start year.',cyber:'Only operations with public attribution are included; the confidence level is shown for each.'},
+  keys:'Keys: <kbd>←</kbd> <kbd>→</kbd> previous/next · <kbd>Esc</kbd> close · <kbd>R</kbd> rotate',
+  stamp:'Data as of {d} · verify the current status in the listed sources before citing',
+  footBy:'Visualisation & editing',instName:'Institute for Research and Education in Digital Technologies and Cybersecurity',instFaculty:'Faculty of Education, Palacký University Olomouc',
+  footData:'Sources: <a href="https://acleddata.com/" target="_blank" rel="noopener">ACLED</a>, <a href="https://ucdp.uu.se/" target="_blank" rel="noopener">UCDP</a>, <a href="https://www.crisisgroup.org/crisiswatch" target="_blank" rel="noopener">CrisisWatch</a>, <a href="https://eurepoc.eu/" target="_blank" rel="noopener">EuRepoC</a>, UN/OCHA, official government attributions. See also <a href="https://armedconflicts.org/" target="_blank" rel="noopener">ArmedConflicts.org</a>. Borders: Natural Earth. Textures: NASA. Flags: flagcdn.com.<br>Borders and names shown do not imply any position on their legal status.',
+  visits:'Visits',visitsNote:'total since launch',visitsOff:'counter runs on the server (api/visit.php)',
+  bordersErr:'Could not load country borders.',globeErr:'The globe failed to load – check your internet connection.',bordersLoading:'Country borders are loading…',fsErr:'Full screen is not available in this browser.',dlErr:'Download failed – the preview blocks it; it works on the website.',
+  csvK:['id','name','level','place','start','phase_since','side_A','side_B','type','summary','sources'],
+  csvC:['id','name','kind','category','date','origin_state','actor','target_countries','attribution','attributed_by','summary','sources'],
+}};
+
+/* ═════════════ METODIKA ═════════════ */
+const METHOD={
+cs:`<div class="eyebrow">Atlas konfliktů</div><h2>Metodika a zdroje dat</h2>
+<p>Atlas je redakčně ověřený přehled. Nesnaží se zachytit každý ozbrojený incident na světě. Vybírá konflikty a operace s největším dopadem a ke každému záznamu uvádí zdroje.</p>
+<h3>1. Dvě vrstvy</h3>
+<ul><li><b>Ozbrojené konflikty</b>: organizované ozbrojené násilí mezi státy, mezi státem a nestátními skupinami nebo dlouhodobé organizované násilí s politickým rozměrem.</li>
+<li><b>Kybernetické a hybridní operace</b>: kybernetické útoky, špionáž a krádeže připisované státům a sabotáže, drony, poškozování infrastruktury a vlivové operace pod prahem otevřené války.</li></ul>
+<h3>2. Zdroje</h3>
+<table><tr><th>Zdroj</th><th>Co poskytuje</th><th>Využití v atlasu</th></tr>
+<tr><td><a href="https://acleddata.com/" target="_blank" rel="noopener">ACLED</a></td><td>události politického násilí s datem, místem a hlášenými oběťmi, aktualizace týdně</td><td>automatické počty událostí a obětí za 30 dní, podklady pro hodnocení intenzity</td></tr>
+<tr><td><a href="https://ucdp.uu.se/" target="_blank" rel="noopener">UCDP</a> (Uppsala)</td><td>definice a roční data ozbrojených konfliktů</td><td>prahy intenzity, globální čísla</td></tr>
+<tr><td><a href="https://www.crisisgroup.org/crisiswatch" target="_blank" rel="noopener">Crisis Group CrisisWatch</a></td><td>měsíční hodnocení zhoršení a zlepšení situace ve ~70 zemích</td><td>měsíční redakční revize zařazení</td></tr>
+<tr><td>OSN, OCHA, <a href="https://reliefweb.int/" target="_blank" rel="noopener">ReliefWeb</a></td><td>humanitární dopady, zprávy</td><td>kontext a souhrny</td></tr>
+<tr><td><a href="https://eurepoc.eu/" target="_blank" rel="noopener">EuRepoC</a></td><td>databáze politicky významných kyberincidentů</td><td>výběr a kontrola kybernetických operací</td></tr>
+<tr><td>vlády a agentury (NÚKIB, CISA, FBI, CERT-UA, CERT Polska…)</td><td>oficiální atribuce a varování</td><td>úroveň atribuce</td></tr>
+<tr><td>bezpečnostní firmy a renomovaná média</td><td>technické analýzy, reportáže</td><td>doplnění a ověření detailů</td></tr></table>
+<h3>3. Intenzita ozbrojených konfliktů</h3>
+<table><tr><th>Úroveň</th><th>Orientační kritérium</th></tr>
+<tr><td style="color:var(--red)">Válka</td><td>vysoce intenzivní konflikt, zpravidla 1 000 a více obětí bojů ročně (práh UCDP pro válku), nebo rozsáhlé mezistátní vojenské operace</td></tr>
+<tr><td style="color:var(--orange)">Ozbrojené boje</td><td>trvalé organizované ozbrojené násilí, zpravidla nejméně 25 obětí ročně (práh UCDP pro ozbrojený konflikt)</td></tr>
+<tr><td style="color:var(--yellow)">Napětí</td><td>lokální nebo sporadické násilí, riziko eskalace</td></tr>
+<tr><td style="color:var(--green)">Mírový proces</td><td>boje utichly, platí příměří nebo dohoda, sledujeme kvůli křehkosti</td></tr></table>
+<p>Symbol ☢ označuje stát s jadernými zbraněmi podle <a href="https://www.sipri.org/yearbook" target="_blank" rel="noopener">SIPRI Yearbook</a> (USA, Rusko, Čína, Francie, Velká Británie, Indie, Pákistán, KLDR; Izrael svůj arzenál oficiálně nepřiznává – obrysový symbol).</p>
+<p>Zařazení je redakční odhad založený na uvedených zdrojích, nikoli právní klasifikace podle mezinárodního humanitárního práva. „Začátek“ označuje začátek současné fáze konfliktu; od něj se počítají dny na kartách válek.</p>
+<h3>4. Atribuce kybernetických a hybridních operací</h3>
+<table><tr><th>Úroveň</th><th>Význam</th></tr>
+<tr><td style="color:var(--green)">Oficiální atribuce</td><td>vláda nebo státní agentura veřejně označila odpovědný stát nebo jeho složku</td></tr>
+<tr><td style="color:var(--accent)">Bezpečnostní výzkum</td><td>atribuce renomovaných bezpečnostních firem nebo národních CERT bez formálního politického prohlášení</td></tr>
+<tr><td style="color:var(--yellow)">Podezření</td><td>vyšetřování probíhá nebo úřady či novináři operaci spojují se státem bez formální atribuce</td></tr></table>
+<p>Atribuce v kyberprostoru je ze své podstaty nejistá. Oblouk na mapě vede od státu, kterému je operace přičítána, k cílovým zemím a nezobrazuje fyzickou trasu útoku. Hacktivistické skupiny uvádíme u státu, s nímž jsou spojovány, jen pokud to výslovně uvádí zdroj.</p>
+<h3>4b. Vrstva AI zbraní</h3>
+<p>Volitelná vrstva (tlačítko „AI zbraně“) ukazuje zdokumentovaná bojová nasazení zbraní s prvky umělé inteligence. <b>Plně autonomní</b> systém sám vybere a zasáhne cíl bez lidského rozhodnutí o konkrétním útoku. <b>Poloautonomní</b> systém nechává výběr nebo schválení cíle na člověku, AI navádí zbraň nebo navrhuje cíle. U každého záznamu uvádíme míru jistoty (potvrzeno, hlášeno, sporné), protože míra autonomie při konkrétním útoku se zpravidla nedá ověřit.</p>
+<h3>5. Aktualizace</h3>
+<ul><li><b>Automaticky každou hodinu</b> (cron na serveru): titulky zpráv k jednotlivým konfliktům z Google News.</li>
+<li><b>Automaticky jednou týdně</b> (cron na serveru): počty násilných událostí a hlášených obětí z ACLED za posledních 30 dní, s týdenním odstupem kvůli zpoždění dat.</li>
+<li><b>Redakčně jednou měsíčně</b>: revize zařazení konfliktů podle CrisisWatch a ACLED, doplnění nových kybernetických a hybridních operací.</li>
+<li><b>Mimořádně</b>: při zásadní změně (vypuknutí války, příměří, oficiální atribuce).</li></ul>
+<h3>6. Omezení</h3>
+<ul><li>Počty obětí jsou hlášené údaje a mohou být podhodnocené i nadhodnocené; v některých oblastech je přístup k informacím omezený.</li>
+<li>Mapa zjednodušuje: body ukazují těžiště konfliktu, ne frontovou linii. Hranice vycházejí z Natural Earth 1:110 m.</li>
+<li>Kybernetická vrstva zahrnuje jen veřejně známé a atribuované operace, skutečný rozsah je výrazně větší.</li></ul>
+<h3>Související projekty</h3>
+<p><a href="https://warwatch.ch/" target="_blank" rel="noopener">WAR WATCH</a> (Geneva Academy) – právní klasifikace konfliktů a sledování škod na civilistech; <a href="https://radar.cloudflare.com/security" target="_blank" rel="noopener">Cloudflare Radar</a> – statistiky DDoS útoků; <a href="https://armedconflicts.org/" target="_blank" rel="noopener">ArmedConflicts.org</a> – interaktivní globus a průběžné briefingy k ozbrojeným konfliktům; <a href="https://www.cfr.org/global-conflict-tracker" target="_blank" rel="noopener">CFR Global Conflict Tracker</a>; <a href="https://eurepoc.eu/" target="_blank" rel="noopener">EuRepoC</a> – databáze kyberincidentů.</p>
+<h3>7. Stažení a citace</h3>
+<p>Zobrazená data lze stáhnout tlačítky CSV a JSON nad seznamem. Kompletní data jsou v souborech <a href="data/conflicts.json">data/conflicts.json</a> a <a href="data/cyber.json">data/cyber.json</a>. Při použití uveďte atlas i původní poskytovatele dat (zejména ACLED a UCDP podle jejich podmínek).</p>
+<div class="cite">Institut výzkumu a vzdělávání v oblasti digitálních technologií a kyberbezpečnosti PdF UP (2026). Atlas konfliktů. Data k {d}. https://www.e-bezpeci.cz/atlaskonfliktu/</div>`,
+en:`<div class="eyebrow">Conflict Atlas</div><h2>Methodology & data sources</h2>
+<p>The atlas is an editorially verified overview. It does not try to capture every armed incident in the world; it selects the conflicts and operations with the greatest impact and lists sources for every entry.</p>
+<h3>1. Two layers</h3>
+<ul><li><b>Armed conflicts</b>: organised armed violence between states, between a state and non-state groups, or sustained organised violence with a political dimension.</li>
+<li><b>Cyber and hybrid operations</b>: cyber attacks, espionage and theft attributed to states, plus sabotage, drones, infrastructure damage and influence operations below the threshold of open war.</li></ul>
+<h3>2. Sources</h3>
+<table><tr><th>Source</th><th>What it provides</th><th>Use in the atlas</th></tr>
+<tr><td><a href="https://acleddata.com/" target="_blank" rel="noopener">ACLED</a></td><td>political violence events with date, location and reported fatalities, weekly updates</td><td>automatic 30-day event and fatality counts, input for intensity</td></tr>
+<tr><td><a href="https://ucdp.uu.se/" target="_blank" rel="noopener">UCDP</a> (Uppsala)</td><td>definitions and annual armed conflict data</td><td>intensity thresholds, global figures</td></tr>
+<tr><td><a href="https://www.crisisgroup.org/crisiswatch" target="_blank" rel="noopener">Crisis Group CrisisWatch</a></td><td>monthly deterioration/improvement assessment for ~70 countries</td><td>monthly editorial review</td></tr>
+<tr><td>UN, OCHA, <a href="https://reliefweb.int/" target="_blank" rel="noopener">ReliefWeb</a></td><td>humanitarian impact, reports</td><td>context and summaries</td></tr>
+<tr><td><a href="https://eurepoc.eu/" target="_blank" rel="noopener">EuRepoC</a></td><td>database of politically relevant cyber incidents</td><td>selection and checking of cyber operations</td></tr>
+<tr><td>governments and agencies (NÚKIB, CISA, FBI, CERT-UA, CERT Polska…)</td><td>official attributions and advisories</td><td>attribution level</td></tr>
+<tr><td>security firms and reputable media</td><td>technical analyses, reporting</td><td>details and verification</td></tr></table>
+<h3>3. Armed conflict intensity</h3>
+<table><tr><th>Level</th><th>Indicative criterion</th></tr>
+<tr><td style="color:var(--red)">War</td><td>high-intensity conflict, typically 1,000+ battle deaths a year (UCDP war threshold), or large-scale interstate military operations</td></tr>
+<tr><td style="color:var(--orange)">Armed fighting</td><td>sustained organised armed violence, typically at least 25 deaths a year (UCDP armed conflict threshold)</td></tr>
+<tr><td style="color:var(--yellow)">Tension</td><td>localised or sporadic violence, risk of escalation</td></tr>
+<tr><td style="color:var(--green)">Peace process</td><td>fighting has subsided under a ceasefire or agreement; tracked because it is fragile</td></tr></table>
+<p>The ☢ symbol marks nuclear-armed states per the <a href="https://www.sipri.org/yearbook" target="_blank" rel="noopener">SIPRI Yearbook</a> (US, Russia, China, France, UK, India, Pakistan, North Korea; Israel does not officially acknowledge its arsenal – outline symbol).</p>
+<p>Classification is an editorial assessment based on the listed sources, not a legal classification under international humanitarian law. “Start” marks the beginning of the current phase; war-card day counters run from that date.</p>
+<h3>4. Attribution of cyber and hybrid operations</h3>
+<table><tr><th>Level</th><th>Meaning</th></tr>
+<tr><td style="color:var(--green)">Official attribution</td><td>a government or state agency publicly named the responsible state or its organ</td></tr>
+<tr><td style="color:var(--accent)">Security research</td><td>attribution by reputable security firms or national CERTs without a formal political statement</td></tr>
+<tr><td style="color:var(--yellow)">Suspected</td><td>under investigation, or linked to a state by authorities or journalists without formal attribution</td></tr></table>
+<p>Attribution in cyberspace is inherently uncertain. Map arcs run from the state an operation is attributed to towards the targeted countries; they do not show the physical path of an attack.</p>
+<h3>4b. AI weapons layer</h3>
+<p>An optional layer (the “AI weapons” button) shows documented combat uses of weapons with artificial-intelligence features. A <b>fully autonomous</b> system selects and engages a target without a human decision on the specific attack. A <b>semi-autonomous</b> system leaves target selection or approval to a human while AI guides the weapon or proposes targets. Each entry carries a confidence level (confirmed, reported, contested), as the degree of autonomy in a specific attack can rarely be verified.</p>
+<h3>5. Updates</h3>
+<ul><li><b>Automatically every hour</b> (server cron): news headlines for each conflict from Google News.</li>
+<li><b>Automatically every week</b> (server cron): ACLED violent-event and reported-fatality counts for the last 30 days, lagged by a week to allow for reporting delays.</li>
+<li><b>Editorially every month</b>: review of conflict levels based on CrisisWatch and ACLED; new cyber and hybrid operations added.</li>
+<li><b>Ad hoc</b>: on major changes (outbreak of war, ceasefire, official attribution).</li></ul>
+<h3>6. Limitations</h3>
+<ul><li>Fatality figures are reported numbers and may be under- or over-counted; access to information is limited in some areas.</li>
+<li>The map simplifies: markers show a conflict's centre of gravity, not front lines. Borders follow Natural Earth 1:110m.</li>
+<li>The cyber layer covers only publicly known and attributed operations; the real scale is far larger.</li></ul>
+<h3>Related projects</h3>
+<p><a href="https://warwatch.ch/" target="_blank" rel="noopener">WAR WATCH</a> (Geneva Academy) – legal classification of conflicts and civilian-harm monitoring; <a href="https://radar.cloudflare.com/security" target="_blank" rel="noopener">Cloudflare Radar</a> – DDoS attack statistics; <a href="https://armedconflicts.org/" target="_blank" rel="noopener">ArmedConflicts.org</a> – interactive globe and ongoing briefings on armed conflicts; <a href="https://www.cfr.org/global-conflict-tracker" target="_blank" rel="noopener">CFR Global Conflict Tracker</a>; <a href="https://eurepoc.eu/" target="_blank" rel="noopener">EuRepoC</a> – cyber incident database.</p>
+<h3>7. Download & citation</h3>
+<p>Shown data can be downloaded with the CSV and JSON buttons above the list. Full data are in <a href="data/conflicts.json">data/conflicts.json</a> and <a href="data/cyber.json">data/cyber.json</a>. When using them, cite the atlas and the original data providers (notably ACLED and UCDP per their terms).</p>
+<div class="cite">Institute for Research and Education in Digital Technologies and Cybersecurity, Faculty of Education, Palacký University Olomouc (2026). Conflict Atlas. Data as of {d}. https://www.e-bezpeci.cz/atlaskonfliktu/</div>`};
+
+/* ═════════════ KONSTANTY ═════════════ */
+const COLORS={war:'#ff4757',major:'#ff9a3c',tension:'#f4cf5d',calm:'#3ddc97',cyber:'#a78bfa',hybrid:'#2dd4bf'};
+const RANK={war:0,major:1,tension:2,calm:3,cyber:0,hybrid:1};
+const ATT_RANK={official:0,researchers:1,suspected:2};
+// ISO2 → [ISO numerický, šířka, délka] (hlavní města; použito pro oblouky kybervrstvy)
+const GEO={ru:['643',55.75,37.62],cn:['156',39.9,116.4],kp:['408',39.03,125.75],ir:['364',35.7,51.4],us:['840',38.9,-77.04],il:['376',31.77,35.21],
+  pl:['616',52.23,21.01],ua:['804',50.45,30.52],cz:['203',50.08,14.43],de:['276',52.52,13.4],ee:['233',59.44,24.75],lt:['440',54.69,25.28],
+  bg:['100',42.7,23.32],sk:['703',48.15,17.11],fi:['246',60.17,24.94],lv:['428',56.95,24.1],se:['752',59.33,18.07],ro:['642',44.43,26.1],
+  md:['498',47.01,28.86],tw:['158',25.03,121.56],gb:['826',51.5,-0.12],fr:['250',48.86,2.35],nl:['528',52.37,4.9],dk:['208',55.68,12.57],no:['578',59.91,10.75],jp:['392',35.68,139.69],kr:['410',37.57,126.98],in:['356',28.61,77.21],ae:['784',24.45,54.38],sa:['682',24.71,46.68]};
+const ISO2NUM={"af":"004","al":"008","dz":"012","as":"016","ad":"020","ao":"024","ai":"660","aq":"010","ag":"028","ar":"032","am":"051","aw":"533","au":"036","at":"040","az":"031","bs":"044","bh":"048","bd":"050","bb":"052","by":"112","be":"056","bz":"084","bj":"204","bm":"060","bt":"064","bo":"068","ba":"070","bw":"072","bv":"074","br":"076","io":"086","bn":"096","bg":"100","bf":"854","bi":"108","kh":"116","cm":"120","ca":"124","cv":"132","ky":"136","cf":"140","td":"148","cl":"152","cn":"156","cx":"162","cc":"166","co":"170","km":"174","cg":"178","cd":"180","ck":"184","cr":"188","ci":"384","hr":"191","cu":"192","cy":"196","cz":"203","dk":"208","dj":"262","dm":"212","do":"214","ec":"218","eg":"818","sv":"222","gq":"226","er":"232","ee":"233","et":"231","fk":"238","fo":"234","fj":"242","fi":"246","fr":"250","gf":"254","pf":"258","tf":"260","ga":"266","gm":"270","ge":"268","de":"276","gh":"288","gi":"292","gr":"300","gl":"304","gd":"308","gp":"312","gu":"316","gt":"320","gn":"324","gw":"624","gy":"328","ht":"332","hm":"334","va":"336","hn":"340","hk":"344","hu":"348","is":"352","in":"356","id":"360","ir":"364","iq":"368","ie":"372","il":"376","it":"380","jm":"388","jp":"392","jo":"400","kz":"398","ke":"404","ki":"296","kp":"408","kr":"410","kw":"414","kg":"417","la":"418","lv":"428","lb":"422","ls":"426","lr":"430","ly":"434","li":"438","lt":"440","lu":"442","mo":"446","mg":"450","mw":"454","my":"458","mv":"462","ml":"466","mt":"470","mh":"584","mq":"474","mr":"478","mu":"480","yt":"175","mx":"484","fm":"583","md":"498","mc":"492","mn":"496","ms":"500","ma":"504","mz":"508","mm":"104","na":"516","nr":"520","np":"524","nl":"528","nc":"540","nz":"554","ni":"558","ne":"562","ng":"566","nu":"570","nf":"574","mp":"580","mk":"807","no":"578","om":"512","pk":"586","pw":"585","ps":"275","pa":"591","pg":"598","py":"600","pe":"604","ph":"608","pn":"612","pl":"616","pt":"620","pr":"630","qa":"634","re":"638","ro":"642","ru":"643","rw":"646","sh":"654","kn":"659","lc":"662","pm":"666","vc":"670","ws":"882","sm":"674","st":"678","sa":"682","sn":"686","sc":"690","sl":"694","sg":"702","sk":"703","si":"705","sb":"090","so":"706","za":"710","gs":"239","es":"724","lk":"144","sd":"729","sr":"740","sj":"744","sz":"748","se":"752","ch":"756","sy":"760","tw":"158","tj":"762","tz":"834","th":"764","tl":"626","tg":"768","tk":"772","to":"776","tt":"780","tn":"788","tr":"792","tm":"795","tc":"796","tv":"798","ug":"800","ua":"804","ae":"784","gb":"826","us":"840","um":"581","uy":"858","uz":"860","vu":"548","ve":"862","vn":"704","vg":"092","vi":"850","wf":"876","eh":"732","ye":"887","zm":"894","zw":"716","ax":"248","bq":"535","cw":"531","gg":"831","im":"833","je":"832","me":"499","bl":"652","mf":"663","rs":"688","sx":"534","ss":"728","xk":"983"};
+function centroidOf(c2){if(GEO[c2])return [GEO[c2][1],GEO[c2][2]];const f=countryFeatures.find(f=>f.id===ISO2NUM[c2]);if(f&&typeof d3!=='undefined'){const p=d3.geoCentroid(f);return [p[1],p[0]]}return null}
+const REGIONS={world:{pov:[22,30,2.3],box:[[-170,-58],[190,80]]},europe:{pov:[50,16,1.05],box:[[-12,34],[45,71]]},mideast:{pov:[28,46,1.0],box:[[24,10],[66,42]]},
+  africa:{pov:[4,20,1.45],box:[[-20,-36],[55,38]]},asia:{pov:[28,95,1.6],box:[[55,-10],[150,56]]},americas:{pov:[10,-78,1.9],box:[[-130,-56],[-30,58]]}};
+const IMG='https://unpkg.com/three-globe@2.45.7/example/img/';
+const solidTexture=c=>{const cv=document.createElement('canvas');cv.width=4;cv.height=2;const x=cv.getContext('2d');x.fillStyle=c;x.fillRect(0,0,4,2);return cv.toDataURL()};
+const TEXTURES={night:{k:'texNight',url:IMG+'earth-night.jpg'},marble:{k:'texMarble',url:IMG+'earth-blue-marble.jpg'},day:{k:'texDay',url:IMG+'earth-day.jpg'},dark:{k:'texDark',url:IMG+'earth-dark.jpg'},
+  political:{k:'texPolitical',url:solidTexture('#0b2036'),swatch:'linear-gradient(135deg,#0b2036 0 42%,#1d3756 42% 70%,#ff4757 70%)',political:true}};
+
+/* ═════════════ DATA ═════════════ */
+let DATA={conflicts:JSON.parse(document.getElementById('embedded-conflicts').textContent),cyber:JSON.parse(document.getElementById('embedded-cyber').textContent),ai:JSON.parse(document.getElementById('embedded-ai').textContent)};
+let STATS=null;
+const ITEMS={conflicts:[],cyber:[]};
+function normalize(){
+  ITEMS.conflicts=DATA.conflicts.conflicts.map(c=>({...c,layer:'conflicts'}));
+  ITEMS.cyber=DATA.cyber.incidents.map(c=>{
+    const o=GEO[c.from.c]||['',0,0],t0=c.targets.length&&GEO[c.targets[0]];
+    return {...c,layer:'cyber',level:c.kind,phase:c.date,since:+c.date.slice(0,4),
+      lat:t0?t0[1]:o[1],lng:t0?t0[2]:o[2],scale:4,countries:c.targets.map(x=>GEO[x]?.[0]).filter(Boolean),originNum:o[0],
+      sides:[[{c:c.from.c,n:{cs:c.from.actor,en:c.from.actor}}],c.targets.map(x=>({c:x}))]};
+  });
+}
+
+/* ═════════════ STAV ═════════════ */
+const state={lang:'cs',layer:'conflicts',view:'globe',filter:'all',selectedId:null,query:'',sort:'level',year:{},texture:'night',
+  opts:{relief:true,stars:true,borders:true,countries:true,labels:false,ai:false},autoRotate:true,touring:false};
+let globe=null,countryFeatures=[],tourTimer=null,playTimer=null,flat=null;
+const RANGE={};
+
+/* ═════════════ POMOCNÉ ═════════════ */
+const $=s=>document.querySelector(s);
+const t=k=>T[state.lang][k]??T.cs[k]??k;
+const L=o=>o==null?'':typeof o==='string'?o:(o[state.lang]??o.cs??'');
+const fmt=(s,v)=>s.replace(/\{(\w+)\}/g,(_,k)=>v[k]);
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const locale=()=>state.lang==='cs'?'cs-CZ':'en-GB';
+const num=n=>Number(n).toLocaleString(locale());
+const fdate=iso=>new Date(iso+'T12:00:00').toLocaleDateString(locale(),{day:'numeric',month:'long',year:'numeric'});
+const fdateShort=iso=>new Date(iso+'T12:00:00').toLocaleDateString(locale());
+const daysSince=iso=>Math.max(0,Math.floor((Date.now()-new Date(iso+'T00:00:00'))/864e5));
+const items=()=>ITEMS[state.layer];
+const REG_ORDER=['mideast','europe','africa','asia','americas'];
+function regionOf(c){if(c.region)return c.region;const p=[c.lng,c.lat];for(const k of REG_ORDER){const b=REGIONS[k].box;if(p[0]>=b[0][0]&&p[0]<=b[1][0]&&p[1]>=b[0][1]&&p[1]<=b[1][1])return k}return 'world'}
+const isCyber=()=>state.layer==='cyber';
+const colorOf=c=>COLORS[c.level];
+function plural(n,f){if(state.lang==='en')return `${n} ${n===1?f[3]:f[4]}`;return `${n} ${n===1?f[0]:n>=2&&n<=4?f[1]:f[2]}`}
+const W={years:['rok','roky','let','year','years'],months:['měsíc','měsíce','měsíců','month','months'],days:['den','dny','dní','day','days'],
+  areas:['oblast','oblasti','oblastí','area','areas'],ops:['operace','operace','operací','operation','operations'],countries:['země','země','zemí','country','countries']};
+function durationText(iso){
+  const a=new Date(iso+'T00:00:00'),b=new Date();let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(b.getDate()<a.getDate())m--;
+  if(m<1)return plural(daysSince(iso),W.days);const y=Math.floor(m/12),mo=m%12;return [y?plural(y,W.years):'',mo?plural(mo,W.months):''].filter(Boolean).join(' ');
+}
+let RN;function countryName(c){try{if(!RN||RN.l!==state.lang){RN=new Intl.DisplayNames([state.lang],{type:'region'});RN.l=state.lang}return RN.of(c.toUpperCase())}catch(e){return c.toUpperCase()}}
+const flagImg=(c,w=40)=>`<img src="https://flagcdn.com/w${w}/${c}.png" srcset="https://flagcdn.com/w${w*2}/${c}.png 2x" alt="${safe(countryName(c))}" loading="lazy">`;
+function partyHtml(p){const name=p.n?L(p.n):countryName(p.c);const lab=p.r==='support'?`${name} (${t('support')})`:name;
+  return `<span class="party ${p.r==='support'?'support':''}" title="${safe(lab)}">${p.c?flagImg(p.c):'<span class="ns">◆</span>'}${safe(lab)}${p.c?nukeIcon(p.c):''}</span>`}
+function sidesHtml(c){
+  const b=c.sides[1].length?c.sides[1].map(partyHtml).join(''):`<span class="party"><span class="ns">◎</span>${t('noTarget')}</span>`;
+  return `<div class="sides"><div class="side-group">${c.sides[0].map(partyHtml).join('')}</div><span class="vs">${isCyber()?t('to'):t('vs')}</span><div class="side-group">${b}</div></div>`}
+// Jaderné mocnosti (SIPRI Yearbook); Izrael arzenál oficiálně nepřiznává
+const NUKES={us:1,ru:1,cn:1,fr:1,gb:1,in:1,pk:1,kp:1,il:'u'};
+const nukeIcon=c=>NUKES[c]?`<span class="nuke ${NUKES[c]==='u'?'u':''}" title="${NUKES[c]==='u'?t('nukeU'):t('nuke')}">☢</span>`:'';
+const hasNuke=c=>c.sides.flat().some(p=>p.c&&NUKES[p.c]&&p.r!=='support');
+const flagsOf=c=>[...new Set(c.sides.flat().filter(p=>p.c).map(p=>p.c))];
+function toast(s){const el=$('#toast');el.textContent=s;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),3400)}
+function animateNum(el,to){const from=+el.dataset.v||0;el.dataset.v=to;if(from===to){el.textContent=to;return}const t0=performance.now();
+  const st=now=>{const p=Math.min(1,(now-t0)/700),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e);if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+const attBadge=c=>c.attribution?`<span class="badge ${c.attribution.level}">${t('att')[c.attribution.level]}</span>`:'';
+
+/* ═════════════ FILTRY ═════════════ */
+const FILTERS={conflicts:['all','war','major','tension','calm'],cyber:['all','cyber','hybrid','official']};
+const inTime=()=>items().filter(c=>c.since<=state.year[state.layer]);
+function matches(c,f){return f==='all'||c.level===f||(f==='official'&&c.attribution?.level==='official')}
+function visible(){
+  const q=state.query.trim().toLocaleLowerCase(locale());
+  const hay=c=>[L(c.name),L(c.place),c.from?.actor,c.sides.flat().map(p=>(p.n?L(p.n):'')+' '+(p.c?countryName(p.c):'')).join(' '),c.name.cs,c.name.en].join(' ').toLocaleLowerCase(locale());
+  const out=inTime().filter(c=>matches(c,state.filter)&&(!q||hay(c).includes(q)));
+  const lvl=isCyber()?(a,b)=>(ATT_RANK[a.attribution.level]-ATT_RANK[b.attribution.level])||b.phase.localeCompare(a.phase):(a,b)=>RANK[a.level]-RANK[b.level]||a.phase.localeCompare(b.phase);
+  const cmp={level:lvl,newest:(a,b)=>b.phase.localeCompare(a.phase),oldest:(a,b)=>a.phase.localeCompare(b.phase),name:(a,b)=>L(a.name).localeCompare(L(b.name),locale()),deaths:(a,b)=>(STATS?.conflicts?.[b.id]?.fatalities||0)-(STATS?.conflicts?.[a.id]?.fatalities||0)}[state.sort]||lvl;
+  return out.sort(cmp);
+}
+function setupYears(){
+  for(const k of ['conflicts','cyber']){const arr=ITEMS[k];if(!arr.length)continue;const upd=new Date((k==='cyber'?DATA.cyber:DATA.conflicts).updated).getFullYear();
+    RANGE[k]=[Math.min(...arr.map(c=>c.since)),Math.max(upd,...arr.map(c=>c.since))];state.year[k]=RANGE[k][1]}
+  syncYearUI();
+}
+function syncYearUI(){const [a,b]=RANGE[state.layer];const r=$('#year');r.min=a;r.max=b;r.value=state.year[state.layer];$('#yearOut').textContent=state.year[state.layer];
+  $('#ticks').innerHTML=`<span>${a}</span><span>${Math.round((a+b)/2)}</span><span>${b}</span>`}
+
+/* ═════════════ STATICKÉ TEXTY ═════════════ */
+function barHtml(){return `<div class="inst"><div class="inst-mark">UP</div><div><b>${t('instName')}</b> <span class="hide-m">· ${t('instFaculty')}</span></div></div>
+  <a href="https://www.e-bezpeci.cz/" target="_blank" rel="noopener">E-Bezpečí ↗</a><a class="hide-m" href="https://institut.upol.cz/" target="_blank" rel="noopener">institut.upol.cz ↗</a><button class="linkbtn" data-method>${t('methodBtn')}</button>
+  <span class="sp"></span>
+  <span class="hide-m">${t('barSources')}</span>
+  <span class="live hide-m"><i></i><span class="asof" id="barAsof"></span></span>
+  <span class="visits">${t('visits')}: <b class="visitCount">${visits.v??'—'}</b></span>`}
+function applyLang(){
+  document.documentElement.lang=state.lang;
+  document.title=`${t('brand')} — ${state.lang==='cs'?'války, kybernetické a hybridní konflikty':'wars, cyber and hybrid conflicts'}`;
+  document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=t(el.dataset.i));
+  document.querySelectorAll('[data-t]').forEach(el=>{el.title=t(el.dataset.t);el.setAttribute('aria-label',t(el.dataset.t))});
+  document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.lang===state.lang));
+  $('#search').placeholder=t('search');$('#play').title=t('play');
+  $('#tour').textContent=state.touring?t('tourStop'):t('tour');
+  $('#sort').innerHTML=Object.entries(t('sort')).map(([k,v])=>`<option value="${k}" ${k===state.sort?'selected':''}>${k==='level'&&isCyber()?t('attribution'):v}</option>`).join('')+(STATS&&!isCyber()?`<option value="deaths" ${state.sort==='deaths'?'selected':''}>${t('deaths')}</option>`:'');
+  $('#regionSeg').innerHTML=Object.keys(REGIONS).map(k=>`<button data-region="${k}">${t('regions')[k]}</button>`).join('');
+  document.querySelectorAll('#regionSeg button').forEach(b=>b.onclick=()=>goRegion(b.dataset.region));
+  $('#bar').innerHTML=barHtml();$('#footData').innerHTML=t('footData');
+  $('#methodBody').innerHTML=fmt(METHOD[state.lang],{d:fdate(DATA.conflicts.updated)});
+  bindMethod();buildTextures();applyLayerTexts();
+}
+function applyLayerTexts(){
+  const Lx=t('L')[state.layer];
+  $('#listTitle').textContent=Lx.list;$('#timelineLbl').textContent=Lx.timeline;$('#sideTabLbl').textContent=Lx.list;
+  $('#cardsSub').textContent=Lx.cardsSub;$('#cards').style.setProperty('--hc',isCyber()?'var(--violet)':'var(--red)');
+  $('#howText').textContent=t('how')[state.layer];
+  $('#hint').textContent=state.view==='map'?t('hintMap'):t('hintGlobe');
+  document.querySelectorAll('#layerSeg button').forEach(b=>b.classList.toggle('on',b.dataset.layer===state.layer));
+  document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.view===state.view));
+  $('#filters').innerHTML=FILTERS[state.layer].map(k=>`<button class="filter ${state.filter===k?'active':''}" data-filter="${k}" style="--c:${k==='all'?'var(--accent)':k==='official'?'var(--green)':COLORS[k]}">${k==='all'?t('fAll'):k==='official'?t('fOfficial'):t('lv')[k]}</button>`).join('');
+  document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>setFilter(b.dataset.filter));
+  $('#radarBtn').hidden=!(isCyber()&&DATA.radar?.pairs?.length);$('#radarBtn').classList.toggle('on',!!state.opts.radar);
+  const lv=isCyber()?['cyber','hybrid']:['war','major','tension','calm'];
+  $('#legend').innerHTML=lv.map(k=>`<div class="legend-row"><i class="sq" style="--c:${COLORS[k]}"></i>${t('lg')[k]}</div>`).join('')+(state.opts.ai?`<div class="ai-row"><i class="f"></i>${t('aiFull')}</div><div class="ai-row"><i></i>${t('aiSemi')}</div>`:'')+(isCyber()&&state.opts.radar&&DATA.radar?`<div class="note" style="color:#ffd08a">${t('radarNote')} <a href="${safe(DATA.radar.url)}" target="_blank" rel="noopener">Cloudflare Radar ↗</a></div>`:'')+(isCyber()?`<div class="note">${t('legendArc')}</div>`:'');
+  const g=DATA.conflicts.global;
+  $('#global').innerHTML=isCyber()?`<strong>${t('cyberLead')}</strong>`+DATA.cyber.global.map(x=>`<span class="g"><b>${safe(x.n)}</b>${safe(L(x.label))} <a href="${safe(x.url)}" target="_blank" rel="noopener">↗</a></span>`).join('')
+    :g?`<strong>${fmt(t('globalLead'),{y:g.year})}</strong><span class="g"><b>${g.stateBased}</b>${t('gStates')}</span><span class="g"><b>${g.wars}</b>${t('gWars')}</span><span class="g"><b>${g.interstate}</b>${t('gInter')}</span><a class="src" href="${safe(g.source)}" target="_blank" rel="noopener">${t('source')}</a>`:'';
+  $('#stamp').textContent=fmt(t('stamp'),{d:fdate((isCyber()?DATA.cyber:DATA.conflicts).updated)});
+  syncYearUI();render();
+  if(state.selectedId)select(state.selectedId,false);
+}
+
+/* ═════════════ VYKRESLENÍ ═════════════ */
+const KPI_DEF={conflicts:[['active','all','var(--accent)'],['war','war','var(--red)'],['major','major','var(--orange)'],['tension','tension','var(--yellow)'],['countries',null,'var(--green)']],
+  cyber:[['total','all','var(--accent)'],['cyber','cyber','var(--violet)'],['hybrid','hybrid','var(--teal)'],['official','official','var(--green)'],['targets',null,'var(--red)']]};
+function renderKpis(){
+  const base=inTime(),active=isCyber()?base:base.filter(c=>c.level!=='calm');
+  const val={active:active.length,total:base.length,war:0,major:0,tension:0,cyber:0,hybrid:0,official:base.filter(c=>c.attribution?.level==='official').length,
+    countries:new Set(active.flatMap(c=>c.countries)).size,targets:new Set(base.flatMap(c=>c.targets||[])).size};
+  base.forEach(c=>val[c.level]=(val[c.level]||0)+1);
+  const defs=KPI_DEF[state.layer],box=$('#kpis');
+  if(box.dataset.layer!==state.layer||box.dataset.lang!==state.lang){
+    box.innerHTML=defs.map(([k,f,c])=>`<button class="kpi cut ${f?'':'static'}" data-k="${k}" data-f="${f||''}" style="--c:${c}" title="${t('K')[k][0]} – ${t('K')[k][1]}"><span class="num" data-v="0">0</span><span class="lbl">${t('K')[k][0]}</span></button>`).join('');
+    box.dataset.layer=state.layer;box.dataset.lang=state.lang;
+    box.querySelectorAll('.kpi:not(.static)').forEach(b=>b.onclick=()=>setFilter(state.filter===b.dataset.f||b.dataset.f==='all'?'all':b.dataset.f));
+  }
+  box.querySelectorAll('.kpi').forEach(b=>{animateNum(b.querySelector('.num'),val[b.dataset.k]);b.classList.toggle('active',b.dataset.f===state.filter&&state.filter!=='all')});
+  const [,mx]=RANGE[state.layer];
+  const ba=$('#barAsof');if(ba)ba.innerHTML=fmt(t('asof'),{d:fdate((isCyber()?DATA.cyber:DATA.conflicts).updated)})+(state.year[state.layer]<mx?fmt(t('asofYear'),{y:state.year[state.layer]}):'');
+}
+function statLine(c){const s=STATS&&STATS.conflicts&&STATS.conflicts[c.id];if(!s)return '';return `${num(s.events)} ${t('events')} · ${num(s.fatalities)} ${t('fatalities')}`}
+function renderCards(){
+  let list;
+  if(isCyber())list=inTime().slice().sort((a,b)=>b.phase.localeCompare(a.phase)).slice(0,6);
+  else list=inTime().filter(c=>c.level==='war').sort((a,b)=>a.phase.localeCompare(b.phase));
+  $('#cards').hidden=!list.length;$('#cardsTitle').textContent=`${t('L')[state.layer].cards} · ${list.length}`;
+  $('#cardStrip').innerHTML=list.map(c=>{
+    const col=colorOf(c);
+    if(isCyber())return `<button class="card cut ${state.selectedId===c.id?'selected':''}" data-id="${c.id}" style="--c:${col}">
+      <div class="eyebrow" style="color:${col}">${t('lv')[c.level]} · ${t('cat')[c.cat]}</div><h3>${safe(L(c.name))}</h3>${sidesHtml(c)}
+      <div class="card-stats"><div class="big-num"><b data-days="${c.phase}">${num(daysSince(c.phase))}</b><small>${t('daysAgo')}</small></div><div class="card-meta">${fdate(c.phase)}<br>${attBadge(c)}</div></div></button>`;
+    return `<button class="card cut ${state.selectedId===c.id?'selected':''}" data-id="${c.id}" style="--c:${col}">
+      <div class="eyebrow" style="color:${col}">${t('lv').war} · ${safe(L(c.place))}</div><h3>${safe(L(c.name))}</h3>${sidesHtml(c)}
+      <div class="card-stats"><div class="big-num"><b data-days="${c.phase}">${num(daysSince(c.phase))}</b><small>${t('days')}</small></div>
+      <div class="card-meta">${t('since')} ${fdate(c.phase)}<br>${durationText(c.phase)}${statLine(c)?`<div class="acled">${fmt(t('acledTitle'),{n:STATS.windowDays||30})}: ${statLine(c)}</div>`:''}</div></div></button>`}).join('');
+  document.querySelectorAll('.card').forEach(el=>el.onclick=()=>{stopTour();select(el.dataset.id,true);if(innerWidth<800)setCards(false)});
+}
+function render(){
+  const data=visible();
+  $('#count').textContent=plural(data.length,isCyber()?W.ops:W.areas);$('#sideTabCount').textContent=data.length;
+  $('#list').innerHTML=data.length?data.map(c=>{const col=colorOf(c);return `<article class="item ${state.selectedId===c.id?'selected':''}" data-id="${c.id}" style="--c:${col}" tabindex="0">
+    <div class="item-title"><strong>${safe(L(c.name))}${!isCyber()&&hasNuke(c)?` <span class="nuke" title="${t('nukeParty')}">☢</span>`:''}</strong><span class="level" style="--c:${col}"><i class="sq"></i>${t('lv')[c.level]}</span></div>
+    <div class="meta">${isCyber()?`<span>${fdateShort(c.phase)}</span><span>${t('cat')[c.cat]}</span>${attBadge(c)}`:`<span class="region-tag">${t('regions')[regionOf(c)]}</span><span>${t('since')} ${safe(L(c.start))}</span>${STATS?.conflicts?.[c.id]?`<span>☠ ${num(STATS.conflicts[c.id].fatalities)}</span>`:''}`}</div>
+    <p>${safe(L(c.summary))}</p><div class="mini-flags">${isCyber()?`${flagImg(c.from.c,20)} → ${c.targets.map(f=>flagImg(f,20)).join('')}`:flagsOf(c).map(f=>flagImg(f,20)).join('')}</div></article>`}).join('')
+    :`<div class="empty">${t('empty')}</div>`;
+  document.querySelectorAll('.item').forEach(el=>{el.onclick=()=>{stopTour();select(el.dataset.id,true)};el.onkeydown=e=>{if(e.key==='Enter'){stopTour();select(el.dataset.id,true)}}});
+  renderKpis();renderCards();
+  if(state.selectedId&&!data.some(c=>c.id===state.selectedId)){select(null,false);return}
+  updateViz();
+}
+function select(id,fly){
+  state.selectedId=id;const d=$('#detail');
+  if(!id){d.classList.remove('open');setHash();if(globe)globe.controls().autoRotate=state.autoRotate&&!state.touring;render();return}
+  const c=items().find(x=>x.id===id);if(!c){state.selectedId=null;return}
+  const list=visible(),i=list.findIndex(x=>x.id===id),col=colorOf(c);
+  d.style.setProperty('--c',col);
+  const grid=isCyber()?`
+    <div class="stat"><label>${t('date')}</label><b>${fdate(c.phase)}</b></div>
+    <div class="stat"><label>${t('category')}</label><b>${t('cat')[c.cat]}</b></div>
+    <div class="stat"><label>${t('actor')}</label><b>${safe(c.from.actor)}</b></div>
+    <div class="stat"><label>${t('attribution')}</label><b>${attBadge(c)}</b></div>
+    <div class="stat wide"><label>${t('attributedBy')}</label><b>${safe(L(c.attribution.by))}</b></div>`:`
+    <div class="stat"><label>${t('start')}</label><b>${safe(L(c.start))}</b></div>
+    <div class="stat"><label>${t('duration')}</label><b class="big">${num(daysSince(c.phase))}</b> <b>${state.lang==='cs'?'dní':'days'}</b></div>
+    <div class="stat"><label>${t('type')}</label><b>${safe(L(c.type))}</b></div>
+    <div class="stat"><label>${t('affected')}</label><b>${plural(c.countries.length,W.countries)}</b></div>`;
+  d.innerHTML=`<div class="detail-head"><div><div class="eyebrow" style="color:${col}">${t('lv')[c.level]} · ${isCyber()?t('cat')[c.cat]:safe(L(c.place))}</div><h3>${safe(L(c.name))}</h3></div><button class="close" aria-label="${t('close')}">×</button></div>
+  <div class="eyebrow" style="margin-top:12px">${isCyber()?t('attacker'):t('parties')}</div>${sidesHtml(c)}
+  <div class="detail-grid">${grid}</div><p>${safe(L(c.summary))}</p>
+  ${!isCyber()&&statLine(c)?`<div class="box"><h4>${fmt(t('acledTitle'),{n:STATS.windowDays||30})}</h4>${statLine(c)}</div>`:''}
+  <div class="box" id="news" hidden></div>
+  <div class="sources">${c.sources.map(s=>`<a href="${safe(s[1])}" target="_blank" rel="noopener noreferrer">${safe(s[0])} ↗</a>`).join('')}${isCyber()?'':`<a href="https://warwatch.ch/" target="_blank" rel="noopener">${t('warwatch')} ↗</a>`}</div>
+  ${list.length>1&&i>-1?`<div class="detail-nav"><button data-step="-1">← ${safe(L(list[(i-1+list.length)%list.length].name))}</button><button data-step="1">${safe(L(list[(i+1)%list.length].name))} →</button></div>`:''}`;
+  d.classList.add('open');
+  d.querySelector('.close').onclick=()=>{stopTour();select(null,false)};
+  d.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{stopTour();step(+b.dataset.step)});
+  setHash();setSide(true);render();loadNews(c);
+  if(fly)focusOn(c);else if(globe)globe.controls().autoRotate=false;
+  const el=document.querySelector(`.item[data-id="${id}"]`),side=$('#side');
+  side.scrollTo({top:Math.max(0,d.offsetTop-12),behavior:'smooth'});
+}
+function step(dir){const list=visible();if(!list.length)return;const i=list.findIndex(x=>x.id===state.selectedId);select(list[i<0?(dir>0?0:list.length-1):(i+dir+list.length)%list.length].id,true)}
+function setHash(){const u=new URL(location);u.hash=state.selectedId||'';u.searchParams.set('lang',state.lang);
+  if(state.layer==='cyber')u.searchParams.set('layer','cyber');else u.searchParams.delete('layer');
+  if(state.view==='map')u.searchParams.set('view','map');else u.searchParams.delete('view');history.replaceState(null,'',u)}
+
+/* ═════════════ STAŽENÍ DAT ═════════════ */
+function downloadBlob(name,text,type){
+  try{const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){toast(t('dlErr'))}
+}
+const csvCell=v=>{const s=String(v??'');return /[";\n\r]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};
+const partyTxt=p=>(p.c?countryName(p.c):'')+(p.n?(p.c?' – ':'')+L(p.n):'');
+function exportCsv(){
+  const rows=visible().map(c=>isCyber()
+    ?[c.id,L(c.name),t('lv')[c.level],t('cat')[c.cat],c.date,countryName(c.from.c),c.from.actor,c.targets.map(countryName).join(', '),t('att')[c.attribution.level],L(c.attribution.by),L(c.summary),c.sources.map(s=>s[1]).join(' ')]
+    :[c.id,L(c.name),t('lv')[c.level],L(c.place),L(c.start),c.phase,c.sides[0].map(partyTxt).join(', '),c.sides[1].map(partyTxt).join(', '),L(c.type),L(c.summary),c.sources.map(s=>s[1]).join(' ')]);
+  const head=isCyber()?t('csvC'):t('csvK');
+  downloadBlob(`atlaskonfliktu-${state.layer}-${new Date().toISOString().slice(0,10)}.csv`,'﻿'+[head,...rows].map(r=>r.map(csvCell).join(';')).join('\r\n'),'text/csv;charset=utf-8');
+}
+function exportJson(){
+  const src=isCyber()?DATA.cyber:DATA.conflicts,ids=new Set(visible().map(c=>c.id));
+  const out={source:'Atlas konfliktů – https://www.e-bezpeci.cz/atlaskonfliktu/',layer:state.layer,updated:src.updated,exported:new Date().toISOString(),
+    items:(isCyber()?src.incidents:src.conflicts).filter(c=>ids.has(c.id))};
+  downloadBlob(`atlaskonfliktu-${state.layer}-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(out,null,1),'application/json');
+}
+
+/* ═════════════ ŽIVÉ ZDROJE ═════════════ */
+async function loadNews(c){
+  if(location.protocol==='file:')return;const box=$('#news');
+  try{const r=await fetch(`${CONFIG.api}news.php?id=${encodeURIComponent(c.id)}&layer=${state.layer}&lang=${state.lang}`);if(!r.ok||!(r.headers.get('content-type')||'').includes('json'))return;
+    const j=await r.json();if(state.selectedId!==c.id||!j.items||!j.items.length)return;
+    box.innerHTML=`<h4>${t('newsTitle2')}</h4><ul>${j.items.slice(0,4).map(x=>`<li><a href="${safe(x.link)}" target="_blank" rel="noopener">${safe(x.title)}</a><small>${safe(x.source||'')}${x.date?' · '+fdateShort(x.date.slice(0,10)):''}</small></li>`).join('')}</ul>`;box.hidden=false}catch(e){}
+}
+const visits={v:null};
+async function countVisit(){
+  if(location.protocol==='file:')return;
+  try{const r=await fetch(CONFIG.api+'visit.php',{method:'POST'});if(!r.ok)return;const j=await r.json();if(j&&j.total!=null){visits.v=num(j.total);document.querySelectorAll('.visitCount').forEach(b=>{b.textContent=visits.v;b.nextElementSibling.textContent=t('visitsNote')})}}catch(e){}
+}
+async function loadExternal(){
+  if(location.protocol==='file:')return;
+  let ok=false;
+  try{const r=await fetch(CONFIG.api+'data.php',{cache:'no-cache'});if(r.ok&&(r.headers.get('content-type')||'').includes('json')){const j=await r.json();if(j.conflicts?.conflicts){DATA.conflicts=j.conflicts;if(j.cyber?.incidents)DATA.cyber=j.cyber;if(j.ai?.items)DATA.ai=j.ai;if(j.radar?.pairs)DATA.radar=j.radar;STATS=j.stats||null;ok=true}}}catch(e){}
+  if(!ok){
+    try{const r=await fetch(CONFIG.conflictsUrl,{cache:'no-cache'});if(r.ok){const j=await r.json();if(j.conflicts?.length)DATA.conflicts=j}}catch(e){}
+    try{const r=await fetch(CONFIG.cyberUrl,{cache:'no-cache'});if(r.ok){const j=await r.json();if(j.incidents?.length)DATA.cyber=j}}catch(e){}
+    try{const r=await fetch('data/radar.json',{cache:'no-cache'});if(r.ok){const j=await r.json();if(j.pairs?.length)DATA.radar=j}}catch(e){}
+    try{const r=await fetch(CONFIG.aiUrl,{cache:'no-cache'});if(r.ok){const j=await r.json();if(j.items?.length)DATA.ai=j}}catch(e){}
+    try{const r=await fetch(CONFIG.statsUrl,{cache:'no-cache'});if(r.ok)STATS=await r.json()}catch(e){}
+  }
+  normalize();setupYears();applyLang();
+}
+
+/* ═════════════ VIZUALIZACE: SPOLEČNÉ ═════════════ */
+function countryMap(){const m=new Map();visible().forEach(c=>c.countries.forEach(id=>{const cur=m.get(id);if(!cur||RANK[c.level]<RANK[cur.level])m.set(id,c)}));return m}
+function originMap(){const m=new Map();if(isCyber())visible().forEach(c=>{if(c.originNum&&!m.has(c.originNum))m.set(c.originNum,c)});return m}
+function radarArcs(){if(!isCyber()||!state.opts.radar||!DATA.radar?.pairs)return [];const mx=Math.max(...DATA.radar.pairs.map(p=>p.v))||1;
+  return DATA.radar.pairs.map(p=>{const a=centroidOf(p.o),b=centroidOf(p.t);return a&&b?{radar:1,p,w:p.v/mx,sLat:a[0],sLng:a[1],eLat:b[0],eLng:b[1]}:null}).filter(Boolean)}
+function arcsFor(data){if(!isCyber())return [];const out=radarArcs();data.forEach(c=>{const o=GEO[c.from.c];if(!o)return;c.targets.forEach(tg=>{const g=GEO[tg];if(g)out.push({c,sLat:o[1],sLng:o[2],eLat:g[1],eLng:g[2]})})});return out}
+function updateViz(){if(state.view==='map')renderFlat();else updateGlobe()}
+function focusOn(c){
+  if(state.view==='map'){flatFocus(c);return}
+  if(!globe)return;globe.controls().autoRotate=false;
+  let lat=c.lat,lng=c.lng,alt=Math.max(1.5,c.scale/2.2);
+  if(isCyber()){const o=GEO[c.from.c];if(o){lat=(o[1]+c.lat)/2;lng=(o[2]+c.lng)/2;const dist=Math.hypot(o[1]-c.lat,o[2]-c.lng);alt=Math.min(3,Math.max(1.4,dist/45))}}
+  globe.pointOfView({lat,lng,altitude:alt},950);
+}
+function goRegion(k){
+  document.querySelectorAll('#regionSeg button').forEach(b=>b.classList.toggle('on',b.dataset.region===k));
+  const R=REGIONS[k];
+  if(state.view==='map')flatFit(R.box);
+  else if(globe){globe.controls().autoRotate=false;globe.pointOfView({lat:R.pov[0],lng:R.pov[1],altitude:R.pov[2]},900)}
+}
+
+/* ═════════════ GLOBUS ═════════════ */
+function updateGlobe(){
+  if(!globe)return;
+  const data=visible(),sel=state.selectedId,cyber=isCyber();
+  globe.pointsData(data).pointColor(colorOf)
+    .pointAltitude(c=>c.id===sel?.08:cyber?.03:c.level==='war'?.04:c.level==='calm'?.012:.024)
+    .pointRadius(c=>c.id===sel?.65:cyber?.4:c.level==='war'?.48:c.level==='calm'?.3:.36);
+  globe.ringsData(data.filter(c=>(!cyber&&c.level==='war')||c.id===sel));
+  globe.arcsData(arcsFor(data)).arcStroke(a=>a.radar?.15+a.w*1.1:a.c.id===sel?.9:.45).arcDashAnimateTime(a=>a.radar?1100+(1-a.w)*1400:2200);
+  globe.htmlElementsData([...(state.opts.labels?data:[]),...(state.opts.ai?DATA.ai.items.map(a=>({...a,_ai:1})):[])]);
+  const political=!!TEXTURES[state.texture].political,cm=countryMap(),om=originMap(),showAll=state.opts.borders||political;
+  const hl=f=>state.opts.countries&&cm.get(f.id),org=f=>state.opts.countries&&om.get(f.id);
+  globe.polygonsData(countryFeatures.filter(f=>showAll||hl(f)||org(f)))
+    .polygonCapColor(f=>{const c=hl(f);if(c)return colorOf(c)+(c.id===sel?'b3':political?'8c':'47');if(org(f))return '#ff475740';return political?'#16304b':'rgba(0,0,0,0)'})
+    .polygonSideColor(f=>{const c=hl(f);return c?colorOf(c)+'33':'rgba(0,0,0,0)'})
+    .polygonStrokeColor(f=>{const c=hl(f);if(c)return colorOf(c)+'cc';if(org(f))return '#ff4757aa';return showAll?(political?'#4d7099':'rgba(225,238,255,.55)'):'rgba(0,0,0,0)'})
+    .polygonAltitude(f=>{const c=hl(f);return c?(c.id===sel?.022:.011):org(f)?.008:.005});
+}
+function applyTexture(){
+  const tx=TEXTURES[state.texture];document.querySelectorAll('.tex').forEach(b=>b.classList.toggle('active',b.dataset.tex===state.texture));
+  if(!globe)return;
+  globe.globeImageUrl(tx.url).bumpImageUrl(state.opts.relief&&!tx.political?IMG+'earth-topology.png':null)
+    .backgroundImageUrl(state.opts.stars?IMG+'night-sky.png':null).atmosphereColor(state.texture==='day'||state.texture==='marble'?'#7fc3ff':'#4d9ce8');
+  updateGlobe();
+}
+function buildTextures(){
+  $('#textures').innerHTML=Object.entries(TEXTURES).map(([k,tx])=>`<button class="tex ${k===state.texture?'active':''}" data-tex="${k}"><i style="background-image:${tx.swatch||`url('${tx.url}')`}"></i>${t(tx.k)}</button>`).join('');
+  document.querySelectorAll('.tex').forEach(b=>b.onclick=()=>{state.texture=b.dataset.tex;applyTexture();savePrefs()});
+  document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',!!state.opts[b.dataset.opt]));
+}
+const radarTip=a=>`<div class="tooltip"><b>DDoS · ${safe(countryName(a.p.o))} → ${safe(countryName(a.p.t))}</b><br><small>${num(Math.round(a.p.v*10)/10)} % ${t('radarShare')}</small></div>`;
+const tipHtml=c=>`<div class="tooltip"><b>${safe(L(c.name))}</b><br><small>${t('lv')[c.level]} · ${isCyber()?fdateShort(c.phase)+' · '+t('att')[c.attribution.level]:t('since')+' '+safe(L(c.start))}</small></div>`;
+function initGlobe(){
+  if(typeof Globe==='undefined'){toast(t('globeErr'));return}
+  globe=Globe()($('#globeCanvas'))
+    .backgroundColor('rgba(0,0,0,0)').showAtmosphere(true).atmosphereAltitude(.18)
+    .pointLat('lat').pointLng('lng').pointResolution(4).pointsTransitionDuration(400)
+    .pointLabel(tipHtml).onPointClick(c=>{stopTour();select(c.id,false)}).onPointHover(c=>{$('#globeCanvas').style.cursor=c?'pointer':''})
+    .ringLat('lat').ringLng('lng').ringColor(c=>{const rgb=[1,3,5].map(i=>parseInt(colorOf(c).slice(i,i+2),16)).join(',');return x=>`rgba(${rgb},${.6*(1-x)})`})
+    .ringMaxRadius(c=>c.scale*.45).ringPropagationSpeed(.8).ringRepeatPeriod(1800)
+    .arcStartLat('sLat').arcStartLng('sLng').arcEndLat('eLat').arcEndLng('eLng').arcColor(a=>a.radar?['rgba(255,154,60,.15)','rgba(255,200,80,.95)']:['#ff4757',colorOf(a.c)])
+    .arcDashLength(.45).arcDashGap(.2).arcDashAnimateTime(2200).arcAltitudeAutoScale(.45).arcsTransitionDuration(0)
+    .arcLabel(a=>a.radar?radarTip(a):tipHtml(a.c)).onArcClick(a=>{if(a.radar)return;stopTour();select(a.c.id,false)})
+    .htmlLat('lat').htmlLng('lng').htmlAltitude(.05)
+    .htmlElement(c=>c._ai?aiIcon(c):(()=>{const el=document.createElement('div');el.className='glabel';el.style.setProperty('--c',colorOf(c));el.textContent=L(c.name);return el})())
+    .polygonsTransitionDuration(300)
+    .polygonLabel(f=>{const c=countryMap().get(f.id)||originMap().get(f.id);return c?tipHtml(c):''})
+    .onPolygonClick(f=>{const c=countryMap().get(f.id)||originMap().get(f.id);if(c){stopTour();select(c.id,false)}})
+    .onPolygonHover(f=>{$('#globeCanvas').style.cursor=f&&(countryMap().has(f.id)||originMap().has(f.id))?'pointer':''});
+  const ctr=globe.controls();ctr.autoRotate=state.autoRotate;ctr.autoRotateSpeed=.35;ctr.enableDamping=true;
+  ctr.addEventListener('start',()=>{if(state.touring)stopTour()});
+  globe.pointOfView(homePov(),0);
+  if(globe.onZoom)globe.onZoom(p=>{$('#readout').textContent=`${p.lat.toFixed(1)}° ${p.lng.toFixed(1)}° · alt ${p.altitude.toFixed(2)}`});
+  new ResizeObserver(sizeViz).observe($('#stage'));sizeViz();
+  applyTexture();
+}
+const AI_GLYPH={loitering:'L',terminal:'T',swarm:'S',strike:'D',targeting:'C'};
+const AI_COL='#ff5fd2';
+function aiIcon(a){const el=document.createElement('div');el.className='aiic '+a.autonomy;el.style.setProperty('--c',AI_COL);el.innerHTML=`<span>${AI_GLYPH[a.type]||'AI'}</span>`;
+  el.title=`${a.system} · ${t(a.autonomy==='full'?'aiFull':'aiSemi')}`;el.onclick=e=>{e.stopPropagation();showAi(a)};return el}
+function showAi(a){
+  const box=$('#aiCard');
+  box.innerHTML=`<button class="x" aria-label="${t('close')}">×</button><div class="eyebrow" style="color:${AI_COL}">${t('aiBtn')} · ${t(a.autonomy==='full'?'aiFull':'aiSemi')}</div>
+  <h3>${safe(a.system)}</h3><div class="tags"><span class="badge" style="color:${AI_COL}">${t('aiType')[a.type]}</span><span class="badge ${a.certainty==='confirmed'?'official':a.certainty==='reported'?'suspected':'researchers'}">${t('aiCert')[a.certainty]}</span></div>
+  <div class="meta" style="margin-top:8px"><span>${safe(L(a.place))}</span><span>${fdate(a.date)}</span><span>${t('aiUser')}: ${a.user?flagImg(a.user,20)+' '+safe(countryName(a.user)):'—'}</span></div>
+  <p>${safe(L(a.summary))}</p><div class="sources">${a.sources.map(s=>`<a href="${safe(s[1])}" target="_blank" rel="noopener">${safe(s[0])} ↗</a>`).join('')}</div>`;
+  box.classList.add('open');box.querySelector('.x').onclick=()=>box.classList.remove('open');
+  if(state.view==='map')flatFit([[a.lng-12,a.lat-8],[a.lng+12,a.lat+8]]);else if(globe){globe.controls().autoRotate=false;globe.pointOfView({lat:a.lat,lng:a.lng,altitude:1.4},900)}
+}
+function setAi(on){state.opts.ai=on;$('#aiBtn').classList.toggle('on',on);if(!on)$('#aiCard').classList.remove('open');applyLayerTexts();savePrefs()}
+const homePov=()=>({lat:22,lng:30,altitude:innerWidth<700?3.1:2.3});
+
+/* ═════════════ PLOCHÁ MAPA (D3) ═════════════ */
+function initFlat(){
+  if(typeof d3==='undefined'||flat)return;
+  const svg=d3.select('#flatMap').append('svg');const g=svg.append('g');
+  flat={svg,g,proj:d3.geoNaturalEarth1(),k:1};
+  flat.path=d3.geoPath(flat.proj);
+  flat.zoom=d3.zoom().scaleExtent([1,14]).on('zoom',e=>{flat.k=e.transform.k;g.attr('transform',e.transform);scaleMarks()});
+  svg.call(flat.zoom).on('dblclick.zoom',null);
+  g.append('path').attr('class','sphere');g.append('path').attr('class','grat');
+  flat.land=g.append('g');flat.arcs=g.append('g');flat.marks=g.append('g');flat.ai=g.append('g');flat.labels=g.append('g');
+  flatResize();
+}
+function flatResize(){
+  if(!flat)return;const el=$('#flatMap'),w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;
+  flat.w=w;flat.h=h;flat.svg.attr('viewBox',`0 0 ${w} ${h}`);
+  flat.proj.fitExtent([[10,10],[w-10,h-10]],{type:'Sphere'});
+  flat.g.select('.sphere').datum({type:'Sphere'}).attr('d',flat.path);
+  flat.g.select('.grat').datum(d3.geoGraticule10()).attr('d',flat.path);
+  flat.zoom.translateExtent([[-w*.2,-h*.2],[w*1.2,h*1.2]]);
+  flat.landDrawn=0;renderFlat();
+}
+function scaleMarks(){
+  if(!flat)return;const k=flat.k;
+  flat.marks.selectAll('.mk').attr('width',d=>d.s/k).attr('height',d=>d.s/k).attr('x',d=>d.x-d.s/k/2).attr('y',d=>d.y-d.s/k/2);
+  flat.marks.selectAll('.pulse').attr('r',14/k);
+  const s2=16/k;flat.ai.selectAll('g.aim').attr('transform',d=>`translate(${d.x},${d.y})`);flat.ai.selectAll('g.aim rect').attr('x',-s2/2).attr('y',-s2/2).attr('width',s2).attr('height',s2).attr('transform','rotate(45)');flat.ai.selectAll('g.aim text').attr('font-size',8/k).attr('y',3/k);
+  flat.labels.selectAll('text').attr('font-size',11/k).attr('stroke-width',3/k).attr('x',d=>d.x+8/k).attr('y',d=>d.y+4/k);
+}
+function renderFlat(){
+  if(!flat||state.view!=='map')return;
+  const data=visible(),sel=state.selectedId,cm=countryMap(),om=originMap(),P=flat.proj;
+  flat.land.selectAll('path').data(countryFeatures,f=>f.id).join('path').attr('class',f=>'land'+(cm.has(f.id)||om.has(f.id)?' hit':''))
+    .attr('d',flat.path)
+    .style('fill',f=>{const c=state.opts.countries&&cm.get(f.id);if(c)return colorOf(c)+(c.id===sel?'cc':'66');if(state.opts.countries&&om.get(f.id))return '#ff475740';return '#14263c'})
+    .style('stroke',f=>{const c=cm.get(f.id);return c&&state.opts.countries?colorOf(c):'#5d7da3'})
+    .on('click',(e,f)=>{const c=cm.get(f.id)||om.get(f.id);if(c){stopTour();select(c.id,false)}})
+    .on('mousemove',(e,f)=>{const c=cm.get(f.id)||om.get(f.id);showTip(e,c)}).on('mouseleave',()=>showTip(null));
+  const arcs=arcsFor(data).map(a=>{const s=P([a.sLng,a.sLat]),e=P([a.eLng,a.eLat]);const mx=(s[0]+e[0])/2,my=(s[1]+e[1])/2,dx=e[0]-s[0],dy=e[1]-s[1],d=Math.hypot(dx,dy);
+    return {...a,d:`M${s[0]},${s[1]} Q${mx+dy*.25},${my-dx*.25 - d*.08} ${e[0]},${e[1]}`}});
+  flat.arcs.selectAll('path').data(arcs).join('path').attr('class',a=>'arc'+(a.radar?' radar':a.c.id===sel?' sel':'')).attr('d',a=>a.d).attr('stroke',a=>a.radar?'#ffb347':colorOf(a.c)).style('stroke-width',a=>a.radar?.6+a.w*3:null).style('opacity',a=>a.radar?.35+a.w*.6:null)
+    .style('cursor','pointer').on('click',(e,a)=>{if(a.radar)return;stopTour();select(a.c.id,false)}).on('mousemove',(e,a)=>{const el=$('#ftip');if(a.radar){const r=$('#stage').getBoundingClientRect();el.innerHTML=radarTip(a);el.style.display='block';el.style.left=(e.clientX-r.left+14)+'px';el.style.top=(e.clientY-r.top+14)+'px'}else showTip(e,a.c)}).on('mouseleave',()=>showTip(null));
+  const marks=data.map(c=>{const p=P([c.lng,c.lat]);return {c,x:p[0],y:p[1],s:c.id===sel?14:(!isCyber()&&c.level==='war')?11:9}});
+  flat.marks.selectAll('circle.pulse').data(marks.filter(m=>m.c.id===sel||(!isCyber()&&m.c.level==='war')),m=>m.c.id).join('circle').attr('class','pulse').attr('cx',m=>m.x).attr('cy',m=>m.y).attr('stroke',m=>colorOf(m.c));
+  flat.marks.selectAll('rect.mk').data(marks,m=>m.c.id).join('rect').attr('class',m=>'mk'+(m.c.id===sel?' sel':'')).attr('fill',m=>colorOf(m.c))
+    .on('click',(e,m)=>{stopTour();select(m.c.id,false)}).on('mousemove',(e,m)=>showTip(e,m.c)).on('mouseleave',()=>showTip(null));
+  const aiData=state.opts.ai?DATA.ai.items.map(a=>{const p=P([a.lng,a.lat]);return {a,x:p[0],y:p[1]}}):[];
+  const ag=flat.ai.selectAll('g.aim').data(aiData,d=>d.a.id).join(en=>{const g=en.append('g').attr('class','aim').style('cursor','pointer');g.append('rect');g.append('text');return g});
+  ag.select('rect').attr('fill',d=>d.a.autonomy==='full'?AI_COL:'#060c16').attr('stroke',AI_COL).style('vector-effect','non-scaling-stroke').attr('stroke-width',2);
+  ag.select('text').text(d=>AI_GLYPH[d.a.type]).attr('fill','#fff').attr('text-anchor','middle').style('font-family','var(--fd)').style('font-weight',700).style('pointer-events','none');
+  ag.on('click',(e,d)=>{e.stopPropagation();showAi(d.a)});
+  flat.labels.selectAll('text').data(state.opts.labels||flat.k>2.5?marks:marks.filter(m=>m.c.id===sel),m=>m.c.id).join('text').attr('class','lbl').text(m=>L(m.c.name));
+  scaleMarks();
+}
+function showTip(e,c){const el=$('#ftip');if(!e||!c){el.style.display='none';return}const r=$('#stage').getBoundingClientRect();el.innerHTML=tipHtml(c);el.style.display='block';el.style.left=(e.clientX-r.left+14)+'px';el.style.top=(e.clientY-r.top+14)+'px'}
+function flatFit(box){
+  if(!flat)return;const P=flat.proj,a=P(box[0]),b=P(box[1]);
+  const x0=Math.min(a[0],b[0]),x1=Math.max(a[0],b[0]),y0=Math.min(a[1],b[1]),y1=Math.max(a[1],b[1]);
+  const k=Math.min(14,.92/Math.max((x1-x0)/flat.w,(y1-y0)/flat.h));
+  flat.svg.transition().duration(800).call(flat.zoom.transform,d3.zoomIdentity.translate(flat.w/2,flat.h/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2));
+}
+function flatFocus(c){
+  if(!flat)return;let pts=[[c.lng,c.lat]];if(isCyber()){const o=GEO[c.from.c];if(o)pts.push([o[2],o[1]]);c.targets.forEach(x=>GEO[x]&&pts.push([GEO[x][2],GEO[x][1]]))}
+  const lons=pts.map(p=>p[0]),lats=pts.map(p=>p[1]),pad=pts.length>1?6:c.scale*2.2;
+  flatFit([[Math.min(...lons)-pad,Math.min(...lats)-pad*.7],[Math.max(...lons)+pad,Math.max(...lats)+pad*.7]]);
+}
+
+/* ═════════════ VELIKOST, REŽIMY ═════════════ */
+function fitStage(){}
+function setSide(open){$('#app').classList.toggle('side-open',open);setTimeout(sizeViz,320)}
+function setCards(open){$('#cards').classList.toggle('open',open);$('#stage').classList.toggle('cards-open',open)}
+function sizeViz(){const s=$('#stage');if(globe)globe.width(s.clientWidth).height(s.clientHeight);flatResize()}
+function setView(v){
+  state.view=v;document.body.classList.toggle('mode-map',v==='map');
+  if(v==='map'){initFlat();if(globe)globe.pauseAnimation?.();flatResize()}else if(globe){globe.resumeAnimation?.();updateGlobe()}
+  applyLayerTexts();setHash();savePrefs();
+  if(state.selectedId){const c=items().find(x=>x.id===state.selectedId);if(c)focusOn(c)}
+}
+function setLayer(l){state.layer=l;state.filter='all';state.selectedId=null;state.query='';$('#search').value='';$('#detail').classList.remove('open');stopTour();applyLayerTexts();setHash();
+  if(state.view==='globe'&&globe)globe.pointOfView(homePov(),800);else if(flat)flatFit(REGIONS.world.box)}
+function setFilter(f){state.filter=f;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===f));render()}
+
+/* ═════════════ PROHLÍDKA, ČASOVÁ OSA ═════════════ */
+function startTour(){if(!visible().length)return;state.touring=true;$('#tour').textContent=t('tourStop');$('#tour').classList.add('on');step(1);tourTimer=setInterval(()=>step(1),5500)}
+function stopTour(){if(!state.touring)return;state.touring=false;clearInterval(tourTimer);$('#tour').textContent=t('tour');$('#tour').classList.remove('on')}
+function setYear(y){state.year[state.layer]=y;$('#year').value=y;$('#yearOut').textContent=y;render()}
+function togglePlay(){
+  if(playTimer){clearInterval(playTimer);playTimer=null;$('#play').textContent='▶';return}
+  const [a,b]=RANGE[state.layer];let y=state.year[state.layer]>=b?a:state.year[state.layer];setYear(y);$('#play').textContent='❚❚';
+  playTimer=setInterval(()=>{y++;setYear(y);if(y>=b){clearInterval(playTimer);playTimer=null;$('#play').textContent='▶'}},600);
+}
+
+/* ═════════════ PREFERENCE, UDÁLOSTI ═════════════ */
+function savePrefs(){try{localStorage.setItem('atlas-prefs2',JSON.stringify({texture:state.texture,opts:state.opts,lang:state.lang,view:state.view}))}catch(e){}}
+function loadPrefs(){
+  let saved=null;try{saved=JSON.parse(localStorage.getItem('atlas-prefs2')||'null')}catch(e){}
+  if(saved){if(TEXTURES[saved.texture])state.texture=saved.texture;Object.assign(state.opts,saved.opts||{});if(T[saved.lang])state.lang=saved.lang;if(saved.view==='map')state.view='map'}
+  else if(!/^(cs|sk)/.test(navigator.language||'cs'))state.lang='en';
+  const q=new URLSearchParams(location.search);if(T[q.get('lang')])state.lang=q.get('lang');
+  if(q.get('layer')==='cyber')state.layer='cyber';if(q.get('view')==='map')state.view='map';else if(q.get('view')==='globe')state.view='globe';
+}
+function bindMethod(){document.querySelectorAll('[data-method]').forEach(b=>b.onclick=()=>$('#methodModal').classList.add('open'))}
+$('#methodClose').onclick=()=>$('#methodModal').classList.remove('open');
+$('#methodModal').onclick=e=>{if(e.target.id==='methodModal')e.currentTarget.classList.remove('open')};
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.opt;state.opts[k]=!state.opts[k];b.classList.toggle('on',state.opts[k]);if(k==='labels')applyLayerTexts();
+  if((k==='borders'||k==='countries')&&!countryFeatures.length)toast(t('bordersLoading'));applyTexture();renderFlat();savePrefs()}));
+document.querySelectorAll('#langSeg button').forEach(b=>b.onclick=()=>{state.lang=b.dataset.lang;savePrefs();setHash();applyLang();if(globe){globe.htmlElementsData([]);updateGlobe()}});
+document.querySelectorAll('#layerSeg button').forEach(b=>b.onclick=()=>setLayer(b.dataset.layer));
+document.querySelectorAll('#viewSeg button').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+$('#search').oninput=e=>{state.query=e.target.value;render()};
+$('#sort').onchange=e=>{state.sort=e.target.value;render()};
+$('#year').oninput=e=>setYear(+e.target.value);
+$('#play').onclick=togglePlay;
+$('#tour').onclick=()=>state.touring?stopTour():startTour();
+$('#dlCsv').onclick=exportCsv;$('#dlJson').onclick=exportJson;
+$('#sideTab').onclick=()=>setSide(true);$('#sideClose').onclick=()=>setSide(false);
+$('#cardsTab').onclick=()=>setCards(!$('#cards').classList.contains('open'));
+$('#aiBtn').onclick=()=>setAi(!state.opts.ai);
+$('#radarBtn').onclick=()=>{state.opts.radar=!state.opts.radar;$('#radarBtn').classList.toggle('on',state.opts.radar);applyLayerTexts();savePrefs()};
+$('#zoomIn').onclick=()=>{if(state.view==='map')flat.svg.transition().duration(300).call(flat.zoom.scaleBy,1.5);else if(globe)globe.pointOfView({altitude:Math.max(.6,globe.pointOfView().altitude*.8)},350)};
+$('#zoomOut').onclick=()=>{if(state.view==='map')flat.svg.transition().duration(300).call(flat.zoom.scaleBy,1/1.5);else if(globe)globe.pointOfView({altitude:Math.min(5,globe.pointOfView().altitude*1.25)},350)};
+$('#reset').onclick=()=>{stopTour();select(null,false);document.querySelectorAll('#regionSeg button').forEach(b=>b.classList.remove('on'));if(state.view==='map')flatFit(REGIONS.world.box);else if(globe)globe.pointOfView(homePov(),650)};
+$('#rotate').onclick=()=>{state.autoRotate=!state.autoRotate;$('#rotate').classList.toggle('on',state.autoRotate);if(globe&&!state.selectedId)globe.controls().autoRotate=state.autoRotate};
+$('#fullscreen').onclick=()=>{const m=$('#stage');if(document.fullscreenElement)document.exitFullscreen();else if(m.requestFullscreen)m.requestFullscreen();else toast(t('fsErr'))};
+document.addEventListener('fullscreenchange',()=>setTimeout(sizeViz,100));
+const vp=$('.view-panel');$('#vpToggle').onclick=()=>vp.classList.toggle('collapsed');
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('#methodModal').classList.contains('open')){$('#methodModal').classList.remove('open');return}
+  if(e.target.matches('input,select,textarea'))return;
+  if(e.key==='ArrowRight'){stopTour();step(1)}else if(e.key==='ArrowLeft'){stopTour();step(-1)}
+  else if(e.key==='Escape'){stopTour();if($('#aiCard').classList.contains('open'))$('#aiCard').classList.remove('open');else if(state.selectedId)select(null,false);else if($('#app').classList.contains('side-open'))setSide(false);else setCards(false)}else if((e.key==='r'||e.key==='R')&&state.view==='globe')$('#rotate').click();
+});
+setInterval(()=>document.querySelectorAll('[data-days]').forEach(el=>el.textContent=num(daysSince(el.dataset.days))),60000);
+
+/* ═════════════ START ═════════════ */
+normalize();loadPrefs();setupYears();$('#aiBtn').classList.toggle('on',!!state.opts.ai);
+document.body.classList.toggle('mode-map',state.view==='map');
+initGlobe();if(state.view==='map')initFlat();
+applyLang();
+fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json').then(r=>r.json())
+  .then(w=>{countryFeatures=topojson.feature(w,w.objects.countries).features.filter(f=>f.id!=='010');updateViz()})
+  .catch(()=>toast(t('bordersErr')));
+const fromHash=decodeURIComponent(location.hash.slice(1));
+if(items().some(c=>c.id===fromHash))setTimeout(()=>select(fromHash,true),500);
+loadExternal().then(()=>{if(fromHash&&items().some(c=>c.id===fromHash)&&state.selectedId!==fromHash)select(fromHash,true)});
+countVisit();
+</script>
+</body>
+</html>

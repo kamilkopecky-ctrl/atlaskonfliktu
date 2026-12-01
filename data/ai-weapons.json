@@ -1,0 +1,86 @@
+{
+  "updated": "2026-12-01",
+  "note": "Zdokumentovaná bojová nasazení zbraní s prvky AI. autonomy: full (plně autonomní – výběr i zasažení cíle bez lidského rozhodnutí) | semi (poloautonomní – člověk vybírá nebo schvaluje cíl, AI navádí či navrhuje). type: loitering | terminal | swarm | strike | targeting. certainty: confirmed | reported | contested. user = ISO2 státu, který systém nasadil.",
+  "items": [
+    {
+      "id": "libya-kargu", "autonomy": "full", "type": "loitering", "certainty": "contested", "date": "2020-03-27",
+      "lat": 32.6, "lng": 12.5, "user": "ly", "system": "STM Kargu-2", "conflict": null,
+      "place": {"cs": "Západní Libye", "en": "Western Libya"},
+      "summary": {
+        "cs": "Panel expertů OSN uvedl, že síly libyjské vlády (GNA) pronásledovaly ustupující Haftarovy jednotky mimo jiné „letálními autonomními zbraňovými systémy“ typu Kargu-2, naprogramovanými útočit bez datového spojení s operátorem. Zpráva neuvádí, zda systém skutečně jednal autonomně a zda zabil.",
+        "en": "A UN Panel of Experts said Libyan government (GNA) forces hunted retreating Haftar forces with “lethal autonomous weapons systems” such as the Kargu-2, programmed to attack without data connectivity to an operator. The report does not state whether it actually acted autonomously or killed anyone."
+      },
+      "sources": [["OSN S/2021/229 (ICRC)", "https://casebook.icrc.org/case-study/libya-use-lethal-autonomous-weapon-systems"], ["NPR", "https://www.npr.org/2021/06/01/1002196245/a-u-n-report-suggests-libya-saw-the-first-battlefield-killing-by-an-autonomous-d"]]
+    },
+    {
+      "id": "ukraine-terminal", "autonomy": "semi", "type": "terminal", "certainty": "confirmed", "date": "2025-01-01",
+      "lat": 48.4, "lng": 37.6, "user": "ua", "system": "FPV s AI naváděním (Auterion Skynode S, Shrike, Hornet aj.)", "conflict": "ukraine",
+      "place": {"cs": "Frontová linie na Ukrajině", "en": "Front line in Ukraine"},
+      "summary": {
+        "cs": "Obě strany ve velkém nasazují drony s AI naváděním v konečné fázi: operátor vybere cíl a dron jej dokončí sám i při rušení spojení. Od července 2026 dostává ukrajinská armáda tisíce dronů s naváděcími moduly Skynode S.",
+        "en": "Both sides field drones with AI terminal guidance at scale: an operator selects the target and the drone completes the strike on its own even when the link is jammed. Since July 2026 Ukraine's army has been receiving thousands of drones with Skynode S guidance kits."
+      },
+      "sources": [["Aeronaut", "https://aeronaut.media/news-en/uavs-drones-news-en/en-ukraines-drones-get-ai-upgrades/"], ["Forbes", "https://www.forbes.com/sites/davidkirichenko/2026/08/09/inside-ukraines-race-to-build-autonomous-strike-capabilities/"]]
+    },
+    {
+      "id": "ukraine-swarm", "autonomy": "full", "type": "swarm", "certainty": "reported", "date": "2026-08-01",
+      "lat": 47.6, "lng": 35.6, "user": "ua", "system": "Roj 10 dronů s palubní AI", "conflict": "ukraine",
+      "place": {"cs": "Ukrajina", "en": "Ukraine"},
+      "summary": {
+        "cs": "Podle zpráv z léta 2026 roj deseti dronů po přerušení spojení sám vyhledal cíle a zaútočil bez lidského rozhodnutí o útoku. Pokud se to potvrdí, jde o první veřejně známé použití plně autonomních letálních systémů proti lidem v boji. Už v dubnu 2026 analytička CSIS uvedla, že Ukrajina plně autonomní systém v boji pravděpodobně nasadila.",
+        "en": "According to reports from summer 2026, a swarm of ten drones cut its link, searched for targets on its own and struck without a human attack decision. If confirmed, it would be the first publicly known use of fully autonomous lethal systems against people in combat. In April 2026 a CSIS analyst already assessed that Ukraine had likely fielded a fully autonomous system in combat."
+      },
+      "sources": [["Small Wars Journal", "https://smallwarsjournal.com/2026/08/17/fully-autonomous-drones-reportedly-kill-in-ukraine/"], ["France 24", "https://www.france24.com/en/live-news/20260515-sci-fi-or-battlefield-reality-ukraine-s-bet-on-swarm-drones"]]
+    },
+    {
+      "id": "russia-ai-drone", "autonomy": "full", "type": "strike", "certainty": "reported", "date": "2026-09-01",
+      "lat": 48.9, "lng": 38.4, "user": "ru", "system": "Útočný dron s AI modulem", "conflict": "ukraine",
+      "place": {"cs": "Východní Ukrajina", "en": "Eastern Ukraine"},
+      "summary": {
+        "cs": "Analýza New York Times popsala první zaznamenaný případ, kdy Rusko použilo plně autonomní útočný dron s AI: po ztrátě signálu převezme palubní modul řízení, sám zaměří cíl a útok dokončí.",
+        "en": "A New York Times analysis described the first recorded case of Russia using a fully autonomous AI attack drone: when the signal is lost, an onboard module takes over, locks onto the target and completes the strike."
+      },
+      "sources": [["Al Jazeera", "https://www.aljazeera.com/news/2026/9/14/attacks-will-be-fully-autonomous-russia-ukraine-race-towards-ai-warfare"]]
+    },
+    {
+      "id": "gaza-lavender", "autonomy": "semi", "type": "targeting", "certainty": "reported", "date": "2023-10-07",
+      "lat": 31.45, "lng": 34.4, "user": "il", "system": "Lavender, Habsora („Gospel“)", "conflict": "gaza",
+      "place": {"cs": "Pásmo Gazy", "en": "Gaza Strip"},
+      "summary": {
+        "cs": "Izraelská armáda podle investigativních zpráv používala systémy AI ke generování cílů: Habsora navrhovala budovy, Lavender osoby. Cíle schvalovali lidé, kritici ale upozorňují na minimální kontrolu a vysoké civilní ztráty.",
+        "en": "According to investigative reporting, the Israeli army used AI systems to generate targets: Habsora proposed buildings, Lavender people. Humans approved the targets, but critics point to minimal review and high civilian casualties."
+      },
+      "sources": [["Wikipedia", "https://en.wikipedia.org/wiki/AI-assisted_targeting_in_the_Gaza_Strip"]]
+    },
+    {
+      "id": "iran-maven", "autonomy": "semi", "type": "targeting", "certainty": "confirmed", "date": "2026-02-28",
+      "lat": 32.0, "lng": 52.0, "user": "us", "system": "Maven Smart System (Palantir)", "conflict": "iran",
+      "place": {"cs": "Írán", "en": "Iran"},
+      "summary": {
+        "cs": "Pentagon potvrdil, že při operaci Epic Fury použil systém Maven Smart System k identifikaci a plánování útoků na zhruba 13 000 cílů během 38 dní. Jde o systém na podporu rozhodování, konečné rozhodnutí o útoku zůstává na lidech.",
+        "en": "The Pentagon confirmed it used the Maven Smart System in Operation Epic Fury to identify and plan strikes on some 13,000 targets in 38 days. It is a decision-support system; the final strike decision remains with humans."
+      },
+      "sources": [["Breaking Defense", "https://breakingdefense.com/2026/05/insatiable-appetite-for-ai-maven-usage-surged-for-strikes-on-iran-pentagon-ai-chief-says/"], ["Arms Control Assoc.", "https://www.armscontrol.org/act/2026-05/news/ai-plays-major-role-war-iran"]]
+    },
+    {
+      "id": "pakistan-harop", "autonomy": "semi", "type": "loitering", "certainty": "confirmed", "date": "2025-05-08",
+      "lat": 30.4, "lng": 71.5, "user": "in", "system": "IAI Harop", "conflict": null,
+      "place": {"cs": "Pákistán (indicko-pákistánský konflikt)", "en": "Pakistan (India–Pakistan conflict)"},
+      "summary": {
+        "cs": "Indie v květnu 2025 nasadila desítky izraelských munic Harop proti pákistánské protivzdušné obraně. Harop umí cíle samostatně vyhledat (např. podle radarového vyzařování), útok však obvykle potvrzuje operátor.",
+        "en": "In May 2025 India launched dozens of Israeli Harop munitions against Pakistani air defences. Harop can find targets on its own (e.g. by radar emissions), but an operator usually confirms the attack."
+      },
+      "sources": [["Dawn", "https://www.dawn.com/news/1909385"], ["Quwa", "https://quwa.org/defense-news/2025-indian-pakistani-conflict-may-8/"]]
+    },
+    {
+      "id": "karabakh-harop", "autonomy": "semi", "type": "loitering", "certainty": "confirmed", "date": "2020-09-27",
+      "lat": 39.8, "lng": 46.75, "user": "az", "system": "IAI Harop, Harpy", "conflict": "armenia",
+      "place": {"cs": "Náhorní Karabach", "en": "Nagorno-Karabakh"},
+      "summary": {
+        "cs": "Ázerbájdžán ve válce v roce 2020 rozsáhle použil bezpilotní munice Harop a Harpy schopné samostatně vyhledávat cíle. Konflikt je často uváděn jako první válka, kterou výrazně ovlivnily zbraně s vysokou mírou autonomie.",
+        "en": "In the 2020 war Azerbaijan made extensive use of Harop and Harpy loitering munitions capable of finding targets on their own. The conflict is often cited as the first war strongly shaped by highly autonomous weapons."
+      },
+      "sources": [["Wikipedia", "https://en.wikipedia.org/wiki/IAI_Harop"]]
+    }
+  ]
+}
