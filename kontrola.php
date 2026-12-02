@@ -62,11 +62,12 @@ if ($cfg) {
                 $pdo = new PDO($cfg['db']['dsn'], $cfg['db']['user'], $cfg['db']['pass'], array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
                 line(true, 'připojení k databázi funguje');
                 $tables = $pdo->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
-                $need = is_file($root . '/admin/index.php') ? array('visits_daily', 'visit_seen', 'candidates') : array('visits_daily', 'visit_seen', 'acled_stats');
+                $pre = isset($cfg['table_prefix']) ? preg_replace('/[^a-z0-9_]/i', '', $cfg['table_prefix']) : (is_file($root . '/admin/index.php') ? '' : 'ak_');
+                $need = is_file($root . '/admin/index.php') ? array($pre . 'visits_daily', $pre . 'visit_seen', $pre . 'candidates') : array($pre . 'visits_daily', $pre . 'visit_seen', $pre . 'acled_stats');
                 $missing = array_diff($need, $tables);
                 if ($missing && is_file($root . '/sql/schema.sql')) {
                     // tabulky vytvoříme rovnou (totéž dělá aplikace při prvním připojení)
-                    $body = preg_replace('/^\s*--.*$/m', '', file_get_contents($root . '/sql/schema.sql'));
+                    $body = str_replace('{p}', $pre, preg_replace('/^\s*--.*$/m', '', file_get_contents($root . '/sql/schema.sql')));
                     foreach (array_filter(array_map('trim', explode(';', $body))) as $stmt) $pdo->exec($stmt);
                     $tables = $pdo->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
                     echo "[ .. ] chybějící tabulky byly právě vytvořeny\n";

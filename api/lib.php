@@ -96,12 +96,18 @@ function fetch_news(string $query, string $lang): array {
     return $out;
 }
 
+/** Název tabulky s předponou (výchozí ak_). */
+function tbl(string $name): string {
+    $p = preg_replace('/[^a-z0-9_]/i', '', (string)(config()['table_prefix'] ?? 'ak_'));
+    return $p . $name;
+}
+
 /** Při prvním připojení vytvoří tabulky podle sql/schema.sql (není třeba phpMyAdmin). */
 function ensure_schema(PDO $pdo): void {
     $sql = ROOT . '/sql/schema.sql';
-    $flag = ROOT . '/cache/.schema-' . substr(md5_file($sql) ?: 'x', 0, 8);
+    $flag = ROOT . '/cache/.schema-' . substr(md5((string)md5_file($sql) . tbl('')), 0, 8);
     if (is_file($flag)) return;
-    $body = preg_replace('/^\s*--.*$/m', '', (string)file_get_contents($sql));
+    $body = str_replace('{p}', tbl(''), preg_replace('/^\s*--.*$/m', '', (string)file_get_contents($sql)));
     foreach (array_filter(array_map('trim', explode(';', $body))) as $stmt) $pdo->exec($stmt);
     @file_put_contents($flag, date('c'));
 }

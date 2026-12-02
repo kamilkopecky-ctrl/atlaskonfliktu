@@ -1,6 +1,8 @@
 <?php
 // Zkopírujte jako api/config.php a vyplňte. Soubor config.php NEVKLÁDEJTE do Gitu.
 return [
+    // Předpona tabulek – databázi lze sdílet s aplikací AI a demokracie
+    'table_prefix' => 'ak_',
     'db' => [
         'dsn'  => 'mysql:host=localhost;dbname=atlaskonfliktu;charset=utf8mb4',
         'user' => 'atlas',

@@ -1,7 +1,7 @@
 <?php
 // Cron (týdně): počty násilných událostí a hlášených obětí z ACLED za posledních N dní.
 //   23 4 * * 1 php /cesta/k/atlaskonfliktu/cron/update_acled.php
-// Výsledek: tabulka acled_stats (historie) + data/acled-stats.json (záloha pro web).
+// Výsledek: tabulka ak_acled_stats (historie) + data/acled-stats.json (záloha pro web).
 if (PHP_SAPI !== 'cli') { http_response_code(403); exit; }
 require __DIR__ . '/../api/lib.php';
 
@@ -33,7 +33,7 @@ foreach ($countries as $country) {
 
 $out = ['source' => 'ACLED', 'generated' => date('Y-m-d'), 'from' => $from->format('Y-m-d'), 'to' => $to->format('Y-m-d'), 'windowDays' => $window, 'conflicts' => []];
 $pdo = db();
-$ins = $pdo ? $pdo->prepare('INSERT INTO acled_stats (conflict_id, date_from, date_to, events, fatalities, fetched_at) VALUES (?,?,?,?,?,NOW())') : null;
+$ins = $pdo ? $pdo->prepare('INSERT INTO ' . tbl('acled_stats') . ' (conflict_id, date_from, date_to, events, fatalities, fetched_at) VALUES (?,?,?,?,?,NOW())') : null;
 foreach ($conflicts as $c) {
     if (empty($c['acled'])) continue;
     $e = array_sum(array_map(fn($n) => $per[$n]['events'] ?? 0, $c['acled']));

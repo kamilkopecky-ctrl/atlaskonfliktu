@@ -10,14 +10,14 @@ try {
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && !preg_match('/bot|crawl|spider|slurp|preview/i', $_SERVER['HTTP_USER_AGENT'] ?? '')) {
         $day = date('Y-m-d');
         $hash = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . '|' . ($_SERVER['HTTP_USER_AGENT'] ?? '') . '|' . $day . '|' . app_salt());
-        $ins = $pdo->prepare('INSERT IGNORE INTO visit_seen (hash, day) VALUES (?, ?)');
+        $ins = $pdo->prepare('INSERT IGNORE INTO ' . tbl('visit_seen') . ' (hash, day) VALUES (?, ?)');
         $ins->execute([$hash, $day]);
         if ($ins->rowCount() > 0) {
-            $pdo->prepare('INSERT INTO visits_daily (day, hits) VALUES (?, 1) ON DUPLICATE KEY UPDATE hits = hits + 1')->execute([$day]);
+            $pdo->prepare('INSERT INTO ' . tbl('visits_daily') . ' (day, hits) VALUES (?, 1) ON DUPLICATE KEY UPDATE hits = hits + 1')->execute([$day]);
         }
-        if (random_int(1, 50) === 1) $pdo->prepare('DELETE FROM visit_seen WHERE day < ?')->execute([$day]);
+        if (random_int(1, 50) === 1) $pdo->prepare('DELETE FROM ' . tbl('visit_seen') . ' WHERE day < ?')->execute([$day]);
     }
-    $total = (int)$pdo->query('SELECT COALESCE(SUM(hits),0) FROM visits_daily')->fetchColumn();
+    $total = (int)$pdo->query('SELECT COALESCE(SUM(hits),0) FROM ' . tbl('visits_daily'))->fetchColumn();
     json_out(['total' => $total]);
 } catch (Throwable $e) {
     json_out(['total' => null]);
