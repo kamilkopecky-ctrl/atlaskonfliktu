@@ -37,9 +37,10 @@ scripts/build.py        vloží data do šablony → index.html
 ## Nasazení na e-bezpeci.cz/atlaskonfliktu
 
 1. Nahrajte celou složku do `/atlaskonfliktu/` na webu (všechny cesty jsou relativní).
-2. Vytvořte databázi MySQL a spusťte `sql/schema.sql`.
+2. Vytvořte prázdnou databázi MySQL. Tabulky se vytvoří samy při prvním připojení.
 3. Zkopírujte `api/config.sample.php` jako `api/config.php` a vyplňte přístup k DB, údaje ACLED, token Cloudflare a náhodný `salt`.
-4. Nastavte zápis pro webový server do `data/` a `cache/`.
+4. Nastavte zápis pro webový server do `data/` a `cache/`. Ve `cache/` se ukládá i přihlášení do administrace.
+   Kontrolu instalace provede `kontrola.php` (po použití ho smažte).
 5. Nastavte cron (nejlépe jako uživatel webu):
 
 ```cron

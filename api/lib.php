@@ -18,6 +18,7 @@ function db(): ?PDO {
         $d = config()['db'];
         try {
             $pdo = new PDO($d['dsn'], $d['user'], $d['pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+            ensure_schema($pdo);
         } catch (Throwable $e) {
             error_log('atlas db: ' . $e->getMessage());
             $pdo = null;
@@ -93,4 +94,23 @@ function fetch_news(string $query, string $lang): array {
         if (count($out) >= 6) break;
     }
     return $out;
+}
+
+/** Při prvním připojení vytvoří tabulky podle sql/schema.sql (není třeba phpMyAdmin). */
+function ensure_schema(PDO $pdo): void {
+    $sql = ROOT . '/sql/schema.sql';
+    $flag = ROOT . '/cache/.schema-' . substr(md5_file($sql) ?: 'x', 0, 8);
+    if (is_file($flag)) return;
+    $body = preg_replace('/^\s*--.*$/m', '', (string)file_get_contents($sql));
+    foreach (array_filter(array_map('trim', explode(';', $body))) as $stmt) $pdo->exec($stmt);
+    @file_put_contents($flag, date('c'));
+}
+
+/** Tajný řetězec pro anonymizaci návštěv; pokud v konfiguraci zůstal výchozí, vygeneruje se a uloží do cache/. */
+function app_salt(): string {
+    $s = (string)(config()['salt'] ?? '');
+    if ($s !== '' && strpos($s, 'ZMENTE') === false) return $s;
+    $f = ROOT . '/cache/.salt';
+    if (!is_file($f)) @file_put_contents($f, bin2hex(random_bytes(24)));
+    return (string)@file_get_contents($f) ?: 'fallback-salt';
 }
