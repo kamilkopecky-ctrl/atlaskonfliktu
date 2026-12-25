@@ -1,11 +1,69 @@
 # Atlas konfliktů / Conflict Atlas
 
-Interaktivní 3D globus a mapa válek, ozbrojených konfliktů a kybernetických a hybridních operací (CZ/EN).
-Běží na **https://www.e-bezpeci.cz/atlaskonfliktu/**.
+[![Web](https://img.shields.io/badge/web-e--bezpeci.cz%2Fatlaskonfliktu-5cc8ff)](https://www.e-bezpeci.cz/atlaskonfliktu/)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-podpo%C5%99it%20%2F%20support-ffdd00?logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/kopeckyk)
 
-Institut výzkumu a vzdělávání v oblasti digitálních technologií a kyberbezpečnosti, Pedagogická fakulta UP v Olomouci · E-Bezpečí.
+**🌍 [www.e-bezpeci.cz/atlaskonfliktu](https://www.e-bezpeci.cz/atlaskonfliktu/)** · [🇨🇿 Česky](#-česky) · [🇬🇧 English](#-english) · [☕ Podpora / Support](#-podpořte-projekt--support-the-project)
 
-## Co umí
+---
+
+## 🇨🇿 Česky
+
+**Atlas konfliktů** je interaktivní 3D globus a mapa, která přehledně ukazuje, kde ve světě probíhají války a ozbrojené konflikty a kde státy vedou kybernetické a hybridní operace.
+
+Projekt vznikl jako vzdělávací a popularizační nástroj. Má pomoci studentům, učitelům, novinářům i veřejnosti rychle se zorientovat v aktuálním dění. Ke každému záznamu uvádí zdroje a vysvětluje, jak data vznikají.
+
+**Co v atlasu najdete:**
+- **Ozbrojené konflikty:** 18 konfliktů rozdělených podle intenzity (válka, ozbrojené boje, napětí, mírový proces). Karty válek ukazují vlajky stran a počet dní od začátku války, symbol ☢ označuje jaderné mocnosti.
+- **Kybernetické a hybridní operace:** kyberútoky, špionáž, sabotáže, drony nad státy NATO nebo poškozování podmořských kabelů. Oblouky vedou od státu, kterému je operace přičítána, k cílovým zemím, a u každé operace je uvedeno, kdo ji připsal a s jakou jistotou.
+- **AI zbraně:** volitelná vrstva se zdokumentovanými nasazeními plně autonomních a poloautonomních zbraní.
+- **Globus i plochá mapa** s regiony, časová osa, vyhledávání, filtry, čeština i angličtina.
+- **Otevřená data:** zobrazené záznamy lze stáhnout jako CSV (Excel) nebo JSON, metodika je přímo na webu.
+
+Data vycházejí z ACLED, UCDP, Crisis Group CrisisWatch, EuRepoC, OSN a oficiálních vládních atribucí. Redakce je jednou měsíčně reviduje, statistiky se aktualizují automaticky.
+
+Autorem je Institut výzkumu a vzdělávání v oblasti digitálních technologií a kyberbezpečnosti, Pedagogická fakulta Univerzity Palackého v Olomouci, v rámci projektu [E-Bezpečí](https://www.e-bezpeci.cz/).
+
+---
+
+## 🇬🇧 English
+
+**Conflict Atlas** is an interactive 3D globe and map showing where wars and armed conflicts are taking place around the world, and where states conduct cyber and hybrid operations.
+
+The project is an educational and outreach tool. It helps students, teachers, journalists and the public get a quick overview of current events. Every entry lists its sources, and the methodology explains how the data are produced.
+
+**What you will find:**
+- **Armed conflicts:** 18 conflicts grouped by intensity (war, armed fighting, tension, peace process). War cards show the flags of the parties and the number of days since the war began; the ☢ symbol marks nuclear-armed states.
+- **Cyber and hybrid operations:** cyber attacks, espionage, sabotage, drones over NATO states and undersea cable damage. Arcs run from the state an operation is attributed to towards the targeted countries, with who made the attribution and how confident it is.
+- **AI weapons:** an optional layer with documented combat uses of fully autonomous and semi-autonomous weapons.
+- **Globe and flat map** with regions, timeline, search, filters, Czech and English.
+- **Open data:** the records shown can be downloaded as CSV (Excel) or JSON; the methodology is on the website.
+
+Data come from ACLED, UCDP, Crisis Group CrisisWatch, EuRepoC, the UN and official government attributions. Editors review them monthly; statistics update automatically.
+
+Created by the Institute for Research and Education in Digital Technologies and Cybersecurity, Faculty of Education, Palacký University Olomouc, as part of the [E-Bezpečí](https://www.e-bezpeci.cz/) project.
+
+---
+
+## ☕ Podpořte projekt / Support the project
+
+Atlas je zdarma a bez reklam. Pokud vám pomáhá ve výuce, práci nebo při sledování dění ve světě, můžete jeho další vývoj podpořit:
+
+The atlas is free and ad-free. If it helps you in teaching, work or following world events, you can support its further development:
+
+<a href="https://buymeacoffee.com/kopeckyk"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-kopeckyk-ffdd00?style=for-the-badge&logo=buymeacoffee&logoColor=000" alt="Buy Me a Coffee"></a>
+
+**[buymeacoffee.com/kopeckyk](https://buymeacoffee.com/kopeckyk)**
+
+Děkujeme! / Thank you!
+
+---
+
+# Pro vývojáře / For developers
+
+*Technická dokumentace je v češtině. / Technical documentation below is in Czech.*
+
+## Funkce
 
 - **Dvě vrstvy:** ozbrojené konflikty a kybernetické a hybridní operace. Přepínač je v záhlaví.
 - **Globus i plochá mapa** s rychlými pohledy na regiony: Svět, Evropa, Blízký východ, Afrika, Asie, Amerika.
@@ -38,8 +96,8 @@ scripts/build.py        vloží data do šablony → index.html
 
 1. Nahrajte celou složku do `/atlaskonfliktu/` na webu (všechny cesty jsou relativní).
 2. Vytvořte prázdnou databázi MySQL. Tabulky se vytvoří samy při prvním připojení. Databázi lze sdílet s aplikací AI a demokracie: tabulky atlasu mají předponu `ak_` (nastavitelná v `table_prefix`).
-3. Zkopírujte `api/config.sample.php` jako `api/config.php` a vyplňte přístup k DB, údaje ACLED, token Cloudflare a náhodný `salt`.
-4. Nastavte zápis pro webový server do `data/` a `cache/`. Ve `cache/` se ukládá i přihlášení do administrace.
+3. Zkopírujte `api/config.sample.php` jako `api/config.php` a vyplňte přístup k DB, případně údaje ACLED a token Cloudflare. `salt` můžete nechat výchozí, aplikace si vygeneruje vlastní.
+4. Nastavte zápis pro webový server do `data/` a `cache/`.
    Kontrolu instalace provede `kontrola.php` (po použití ho smažte).
 5. Nastavte cron (nejlépe jako uživatel webu):
 
@@ -50,6 +108,8 @@ scripts/build.py        vloží data do šablony → index.html
 41 5 * * *  php /cesta/atlaskonfliktu/cron/update_radar.php >/dev/null
 # ACLED (události a oběti za 30 dní) – každé pondělí
 23 4 * * 1  php /cesta/atlaskonfliktu/cron/update_acled.php >/dev/null
+# převzetí měsíčně aktualizovaných dat z GitHubu – denně
+53 6 * * *  php /cesta/atlaskonfliktu/cron/sync_data.php   >/dev/null
 ```
 
 Soubory `.htaccess` blokují přímý přístup do `cron/`, `sql/`, `cache/` a ke konfiguraci (Apache 2.4).
@@ -62,6 +122,8 @@ Počítadlo návštěv neukládá IP adresy ani cookies. Ukládá jen jednodenn�
 3. Volitelně spusťte `python3 scripts/build.py`. Obnoví zálohu dat uvnitř `index.html` a zkontroluje správnost JSONu.
 
 Doporučený rytmus: **jednou měsíčně** revize podle Crisis Group CrisisWatch (vychází na začátku měsíce) a ACLED; **mimořádně** při vypuknutí války, příměří nebo oficiální atribuci.
+
+**Automatická měsíční aktualizace:** každý měsíc (3. den) se data zrevidují a uloží do tohoto repozitáře. Cron `cron/sync_data.php` na serveru je odtud denně přebírá, takže se změny na web dostanou samy. Předchozí verze souborů zůstává v `cache/prev-*.json`.
 
 ## Zdroje dat – co je k dispozici
 
