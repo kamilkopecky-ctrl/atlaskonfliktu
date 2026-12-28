@@ -108,7 +108,7 @@ scripts/build.py        vloží data do šablony → index.html
 41 5 * * *  php /cesta/atlaskonfliktu/cron/update_radar.php >/dev/null
 # ACLED (události a oběti za 30 dní) – každé pondělí
 23 4 * * 1  php /cesta/atlaskonfliktu/cron/update_acled.php >/dev/null
-# převzetí měsíčně aktualizovaných dat z GitHubu – denně
+# převzetí týdně aktualizovaných dat z GitHubu – denně
 53 6 * * *  php /cesta/atlaskonfliktu/cron/sync_data.php   >/dev/null
 ```
 
@@ -123,7 +123,7 @@ Počítadlo návštěv neukládá IP adresy ani cookies. Ukládá jen jednodenn�
 
 Doporučený rytmus: **jednou měsíčně** revize podle Crisis Group CrisisWatch (vychází na začátku měsíce) a ACLED; **mimořádně** při vypuknutí války, příměří nebo oficiální atribuci.
 
-**Automatická měsíční aktualizace:** každý měsíc (3. den) se data zrevidují a uloží do tohoto repozitáře. Cron `cron/sync_data.php` na serveru je odtud denně přebírá, takže se změny na web dostanou samy. Předchozí verze souborů zůstává v `cache/prev-*.json`.
+**Automatická týdenní aktualizace:** každé pondělí se data zrevidují a uloží do tohoto repozitáře. Na web je převezme `cron/sync_data.php` (cron na serveru, denně), nebo – pokud hosting umí jen cron přes URL – adresa `https://…/atlaskonfliktu/api/sync.php?key=KLÍČ` (klíč `sync_key` v `api/config.php`). Při změně se stáhnou `data/*.json` i `index.html`; předchozí verze zůstávají v `cache/prev-*`.
 
 ## Zdroje dat – co je k dispozici
 
