@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-28",
   "note": "Redakčně ověřený přehled. level: war | major | tension | calm. phase = datum začátku současné fáze (ISO). countries = ISO 3166-1 numerické kódy (world-atlas). acled = názvy zemí v ACLED. sides = dvě strany konfliktu; c = ISO2 kód státu (vlajka), n = nestátní aktér, r: support = podporovatel.",
   "global": {
     "year": 2025,
@@ -52,10 +52,18 @@
         "en": "Interstate war"
       },
       "summary": {
-        "cs": "Plnohodnotná ruská invaze se blíží pátému výročí. V listopadu 2026 se v Abú Zabí obnovila třístranná jednání s USA; Ukrajina nabízí příměří na současné linii dotyku, Rusko trvá na dalších územních požadavcích.",
-        "en": "Russia's full-scale invasion is nearing its fifth anniversary. Trilateral talks with the US resumed in Abu Dhabi in November 2026; Ukraine offers a ceasefire along the current contact line while Russia maintains further territorial demands."
+        "cs": "Plnohodnotná ruská invaze se blíží pátému výročí. Jednání vedená USA v prosinci nepřinesla průlom. Po telefonátech prezidenta Trumpa obě strany přijaly krátká sváteční příměří: vánoční 48hodinové od 24. prosince (obě strany hlásí stovky porušení) a novoroční od 31. 12. do 2. 1. Před příměřím ruské útoky zabily desítky civilistů.",
+        "en": "Russia's full-scale invasion is nearing its fifth anniversary. US-led talks made no breakthrough in December. After calls with President Trump both sides accepted brief holiday truces: a 48-hour Christmas truce from 24 December (each side reports hundreds of violations) and a New Year truce from 31 December to 2 January. Russian strikes killed dozens of civilians before the truce."
       },
       "sources": [
+        [
+          "Al Jazeera – dohoda o svátečním příměří (12. 12. 2026)",
+          "https://www.aljazeera.com/news/2026/12/12/russia-ukraine-agree-holiday-ceasefire-will-it-hold"
+        ],
+        [
+          "Al Jazeera – vánoční příměří (24. 12. 2026)",
+          "https://www.aljazeera.com/news/2026/12/24/russia-ukraine-ceasefire-begins-history-suggests-these-deals-rarely-hold"
+        ],
         [
           "ACLED",
           "https://acleddata.com/"
@@ -121,10 +129,18 @@
         "en": "Intrastate armed conflict"
       },
       "summary": {
-        "cs": "Armáda v listopadu 2026 prolomila obklíčení El Obeidu a postupuje do Západního Kordofánu; RSF drží velkou část Dárfúru. Odhadem až 150 tisíc mrtvých a přes 14 milionů vysídlených – jedna z nejhorších humanitárních krizí světa.",
-        "en": "In November 2026 the army broke the siege of El Obeid and is advancing into West Kordofan; the RSF holds much of Darfur. An estimated up to 150,000 dead and over 14 million displaced – one of the world's worst humanitarian crises."
+        "cs": "Armáda v prosinci 2026 postupuje v Kordofánu: 8. prosince znovu obsadila oblast Abú Zabad a ohlásila velkou ofenzivu v Západním Kordofánu. Z RSF přebíhají vyšší velitelé. RSF se spojenci naopak postupují v Modrém Nilu k Damazinu a drží velkou část Dárfúru. Válka podle OSN zabila desítky tisíc lidí a vyhnala z domovů kolem 13 milionů.",
+        "en": "In December 2026 the army is advancing in Kordofan: it retook the Abu Zabad area on 8 December and announced a major offensive in West Kordofan. Senior RSF commanders are defecting. The RSF and its allies, by contrast, are advancing towards Damazin in Blue Nile and hold much of Darfur. According to the UN, the war has killed tens of thousands and displaced around 13 million people."
       },
       "sources": [
+        [
+          "Yeni Şafak – Abú Zabad (27. 12. 2026)",
+          "https://en.yenisafak.com/world/sudanese-army-claims-heavy-losses-inflicted-on-rsf-in-west-kordofan-3727220"
+        ],
+        [
+          "Anadolu – Západní Kordofán (11. 12. 2026)",
+          "https://www.aa.com.tr/en/africa/sudanese-army-says-rsf-commanders-killed-in-west-kordofan-operations/4156112"
+        ],
         [
           "ACLED",
           "https://acleddata.com/"
@@ -196,10 +212,18 @@
         "en": "Intrastate armed conflict"
       },
       "summary": {
-        "cs": "Boje pokračují na mnoha frontách – v Šanském státě, Mandalaji, Rakhinu i Karenském státě. Junta se opírá hlavně o letecké údery, které opakovaně zasahují civilisty.",
-        "en": "Fighting continues on many fronts – Shan State, Mandalay, Rakhine and Karen State. The junta relies heavily on airstrikes that repeatedly hit civilians."
+        "cs": "Junta v prosinci 2026 stupňuje letecké údery a pozemní ofenzivy, mimo jiné v Kačinském státě (Bhamo), v jižním Čjinském státě (boje o Kanpetlet) a v Rakhinu proti Arakanské armádě u Kjaukpju a Sittwe. Vyhlášené 36hodinové vánoční příměří se nedodržovalo.",
+        "en": "In December 2026 the junta is stepping up air strikes and ground offensives, including in Kachin State (Bhamo), southern Chin State (fighting over Kanpetlet) and Rakhine against the Arakan Army near Kyaukphyu and Sittwe. A declared 36-hour Christmas ceasefire was not observed."
       },
       "sources": [
+        [
+          "BNI – Kanpetlet (17. 12. 2026)",
+          "https://www.bnionline.net/en/news/junta-launches-two-days-airstrikes-amid-fierce-resistance-kanpetlet"
+        ],
+        [
+          "Mizzima – vánoční příměří (28. 12. 2026)",
+          "https://eng.mizzima.com/2026/12/28/42398"
+        ],
         [
           "ACLED",
           "https://acleddata.com/"
@@ -261,10 +285,18 @@
         "en": "Interstate war"
       },
       "summary": {
-        "cs": "Válka začala americko-izraelskými údery 28. února 2026. Příměří z dubna a Islámábádské memorandum z června se v červenci rozpadly; v listopadu pokračovala americká blokáda íránských přístavů, útoky na tankery a jednání o ukončení bojů.",
-        "en": "The war began with US-Israeli strikes on 28 February 2026. An April ceasefire and the June Islamabad Memorandum collapsed in July; in November the US blockade of Iranian ports, attacks on tankers and talks on ending the fighting continued."
+        "cs": "Válka začala americko-izraelskými údery 28. února 2026 a přesáhla 300 dní. V prosinci pokračuje americká námořní blokáda, útoky na tankery v Perském zálivu a u Basry a útoky proíránských milicí na základny v Kuvajtu. Nová izraelská vláda Gadiho Eisenkota a prezident Trump 23. prosince oznámili, že nové údery na Írán nechystají. Írán podle svého ministra zahraničí žádná vážná jednání o příměří nevede.",
+        "en": "The war began with US-Israeli strikes on 28 February 2026 and has passed 300 days. In December the US naval blockade continues, as do attacks on tankers in the Gulf and off Basra and attacks by pro-Iranian militias on bases in Kuwait. Israel's new Eisenkot government and President Trump announced on 23 December that no new strikes on Iran are planned. Iran's foreign minister says no serious ceasefire talks are under way."
       },
       "sources": [
+        [
+          "GlobalSecurity – Iran War, den 302 (26. 12. 2026)",
+          "https://www.globalsecurity.org/military/ops/iran-war-20261226.htm"
+        ],
+        [
+          "CFR Global Conflict Tracker – Írán",
+          "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran"
+        ],
         [
           "ACLED",
           "https://acleddata.com/"
@@ -331,10 +363,14 @@
         "en": "Intrastate and interstate conflict"
       },
       "summary": {
-        "cs": "Tigrajské vedení v září 2026 vypovědělo pretorijskou mírovou dohodu a etiopská armáda zahájila ofenzivu. Eritrejská vojska vstoupila do Tigraje a boje se přenesly k hranici u Badme – největší eskalace od války 2020–2022.",
-        "en": "Tigray's leadership abandoned the Pretoria peace deal in September 2026 and the Ethiopian army launched an offensive. Eritrean troops entered Tigray and fighting reached the border around Badme – the biggest escalation since the 2020–2022 war."
+        "cs": "Tigrajské vedení v září 2026 vypovědělo pretorijskou mírovou dohodu a etiopská armáda zahájila ofenzivu, při níž obsadila Mekele. Do Tigraje vstoupila i eritrejská vojska. V prosinci se boje přesunuly k eritrejské hranici: armáda útočí drony a dělostřelectvem v oblasti Irob, tigrajské síly odpovídají přepady a protiútoky u Zalambessy. Jde o největší eskalaci od války 2020–2022.",
+        "en": "Tigray's leadership renounced the Pretoria peace agreement in September 2026 and the Ethiopian army launched an offensive, capturing Mekelle. Eritrean troops also entered Tigray. In December the fighting shifted to the Eritrean border: the army is using drones and artillery in the Irob area, while Tigrayan forces respond with ambushes and counterattacks near Zalambessa. It is the largest escalation since the 2020–2022 war."
       },
       "sources": [
+        [
+          "Critical Threats – Ethiopia War Security Review (22. 12. 2026)",
+          "https://www.criticalthreats.org/briefs/ethiopia-war-security-review"
+        ],
         [
           "ACLED Ethiopia",
           "https://acleddata.com/country/conflict-ethiopia"
@@ -405,10 +441,18 @@
         "en": "Internationalised civil war"
       },
       "summary": {
-        "cs": "V souvislosti s válkou s Íránem Hútíové obnovili raketové a dronové útoky na Saúdskou Arábii včetně Rijádu a přístavů Džizán a Džidda. Saúdy vedená koalice odpovídá leteckou kampaní a boje zesílily u Taizu a Hudajdy.",
-        "en": "Linked to the Iran war, the Houthis resumed missile and drone attacks on Saudi Arabia, including Riyadh and the ports of Jizan and Jeddah. The Saudi-led coalition responded with an air campaign, and fighting intensified around Taiz and Hodeidah."
+        "cs": "Čtyřleté příměří se v létě 2026 zhroutilo a Hútíové se Saúdskou Arábií si vyměňují údery téměř denně. V prosinci Hútíové zasáhli elektrárny v Džízánu a plynový sklad v Džiddě a vyzvali k evakuaci saúdských přístavů. Koalice bombarduje Saná a Saadu, kde podle hútíjských médií zahynuly desítky lidí. Boje pokračují i u Taizu.",
+        "en": "A four-year truce collapsed in summer 2026 and the Houthis and Saudi Arabia exchange strikes almost daily. In December the Houthis hit power stations in Jazan and a gas facility in Jeddah and called for Saudi Red Sea ports to be evacuated. The coalition is bombing Sanaa and Saada, where Houthi media report dozens killed. Fighting also continues around Taiz."
       },
       "sources": [
+        [
+          "Euronews – údery na Saná (20. 12. 2026)",
+          "https://www.euronews.com/2026/12/20/saudi-strikes-kill-10-in-sanaa-yemens-houthis-say"
+        ],
+        [
+          "Al Jazeera – údery na elektrárny v Džízánu (19. 12. 2026)",
+          "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations"
+        ],
         [
           "ACLED",
           "https://acleddata.com/"
@@ -472,10 +516,18 @@
         "en": "Armed conflict under a truce"
       },
       "summary": {
-        "cs": "Příměří z října 2025 se postupně rozpadá: v listopadu 2026 izraelská armáda zahájila pozemní operaci ve střední části pásma a pokračují smrtící údery. Humanitární situaci zhoršují omezení pomoci.",
-        "en": "The October 2025 truce is unravelling: in November 2026 the Israeli army launched a ground operation in the central strip and deadly strikes continue. Aid restrictions worsen the humanitarian situation."
+        "cs": "Příměří z října 2025 se postupně rozpadá. V listopadu 2026 izraelská armáda poprvé od příměří vedla pozemní operaci západně od tzv. žluté linie a Izrael ovládá přibližně 60 % pásma. I po nástupu vlády Gadiho Eisenkota (10. prosince) pokračují téměř každodenní údery a demolice. Palestinské ministerstvo zdravotnictví uvádí přes 1 800 mrtvých od začátku příměří.",
+        "en": "The October 2025 ceasefire is gradually unravelling. In November 2026 the Israeli army conducted its first ground operation west of the so-called Yellow Line since the truce; Israel controls around 60% of the Strip. Near-daily strikes and demolitions have continued after Gadi Eisenkot's government took office on 10 December. The Palestinian Health Ministry reports over 1,800 killed since the truce began."
       },
       "sources": [
+        [
+          "Next Century Foundation – Gaza Information Index (15. 12. 2026)",
+          "https://www.nextcenturyfoundation.org/gaza-information-index-15-december-2026/"
+        ],
+        [
+          "The New Arab – údery v Gaze (26. 12. 2026)",
+          "https://www.newarab.com/news/israeli-strikes-gaza-kill-eight-people"
+        ],
         [
           "ACLED",
           "https://acleddata.com/"
@@ -537,10 +589,18 @@
         "en": "Armed conflict"
       },
       "summary": {
-        "cs": "Válka v Libanonu propukla v březnu 2026 jako součást regionální války s Íránem. Od 16. dubna platí formální příměří, Izrael však dál provádí letecké údery a na hranici pokračují střety.",
-        "en": "War in Lebanon broke out in March 2026 as part of the regional Iran war. A formal ceasefire has applied since 16 April, but Israel continues airstrikes and border clashes persist."
+        "cs": "Válka v Libanonu propukla v březnu 2026 jako součást regionální války s Íránem. Od léta platí příměří, Izrael však dál útočí a drží části jižního Libanonu. Koncem prosince 2026 nová vláda Gadiho Eisenkota eskalovala: 26. prosince izraelský úder u Bejrútu zabil vojenského velitele Hizballáhu a následovala vlna úderů v údolí Bikáa.",
+        "en": "The war in Lebanon broke out in March 2026 as part of the regional war with Iran. A ceasefire has been in place since the summer, but Israel continues to strike and holds parts of southern Lebanon. In late December 2026 Gadi Eisenkot's new government escalated: on 26 December an Israeli strike near Beirut killed Hezbollah's military commander, followed by a wave of strikes in the Bekaa Valley."
       },
       "sources": [
+        [
+          "NPR (27. 12. 2026)",
+          "https://www.npr.org/2026/12/27/g-s1-161208/israel-kills-hezbollah-military-chief-in-major-attack-in-lebanon"
+        ],
+        [
+          "Al Jazeera – úder u Bejrútu (27. 12. 2026)",
+          "https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut"
+        ],
         [
           "ACLED",
           "https://acleddata.com/"
@@ -606,10 +666,14 @@
         "en": "Internationalised armed conflict"
       },
       "summary": {
-        "cs": "Povstalci drží Gomu i Bukavu; v říjnu 2026 vznikla koalice FRN v čele s bývalým prezidentem Kabilou, jejíž hlavní silou je M23 podporovaná podle OSN Rwandou. Koncem listopadu dobyla Luvungi a postupuje k Uviře.",
-        "en": "Rebels hold Goma and Bukavu; in October 2026 the FRN coalition led by former president Kabila was formed, with M23 – backed by Rwanda according to the UN – as its main force. In late November it took Luvungi and is advancing on Uvira."
+        "cs": "Povstalci drží Gomu i Bukavu. V říjnu 2026 vznikla koalice FRN v čele s bývalým prezidentem Kabilou, jejíž hlavní silou je M23, podle OSN podporovaná Rwandou. Koncem listopadu FRN dobyla Luvungi a 22. prosince podle místních obyvatel postoupila do Sange na cestě k Uviře. Vládní vojáci se stahují.",
+        "en": "Rebels hold Goma and Bukavu. In October 2026 the FRN coalition led by former President Kabila was formed, with M23 – backed by Rwanda according to the UN – as its main force. In late November the FRN took Luvungi and on 22 December, residents say, advanced into Sange on the road to Uvira. Government troops are withdrawing."
       },
       "sources": [
+        [
+          "Al Jazeera – Sange (22. 12. 2026)",
+          "https://www.aljazeera.com/news/2026/12/22/kabila-led-rebels-reportedly-seize-key-dr-congo-town-near-uvira"
+        ],
         [
           "ACLED",
           "https://acleddata.com/"
@@ -680,10 +744,18 @@
         "en": "Interstate border conflict"
       },
       "summary": {
-        "cs": "Od podzimu 2025 se střídají pákistánské letecké údery v Afghánistánu a přestřelky s tálibánskými silami na hranici. Jednání v Moskvě v říjnu 2026 skončila bez dohody a střety pokračují.",
-        "en": "Since autumn 2025, Pakistani airstrikes in Afghanistan have alternated with border firefights with Taliban forces. Talks in Moscow in October 2026 ended without agreement and clashes continue."
+        "cs": "Od podzimu 2025 se střídají pákistánské letecké údery v Afghánistánu a přestřelky s tálibánskými silami na hranici; hraniční přechody jsou zavřené přes rok. V prosinci 2026 se střety vyostřily: Pákistán bombardoval Nimróz (8. 12.) a Paktiku (23. 12., nejméně 12 mrtvých) a Afghánistán poprvé ohlásil vlastní údery v Balúčistánu a Severním Vazíristánu. Islámábád mluví o „otevřené válce“.",
+        "en": "Since autumn 2025 Pakistani air strikes in Afghanistan have alternated with border clashes with Taliban forces; border crossings have been closed for over a year. In December 2026 the clashes escalated: Pakistan struck Nimroz (8 Dec) and Paktika (23 Dec, at least 12 killed), and Afghanistan for the first time announced its own strikes in Balochistan and North Waziristan. Islamabad speaks of an 'open war'."
       },
       "sources": [
+        [
+          "France 24 (9. 12. 2026)",
+          "https://www.france24.com/en/middle-east/20261209-afghanistan-launches-retaliatory-strikes-on-pakistan-as-conflict-intensifies"
+        ],
+        [
+          "Al Jazeera – údery v Paktice (23. 12. 2026)",
+          "https://www.aljazeera.com/news/2026/12/23/afghan-taliban-says-12-killed-in-pakistani-air-strike"
+        ],
         [
           "ACLED",
           "https://acleddata.com/"
@@ -968,10 +1040,14 @@
         "en": "Organised armed violence"
       },
       "summary": {
-        "cs": "Gangy ovládají velkou část hlavního města. Proti nim nově nasazené mezinárodní jednotky (mj. ze Salvadoru) usilují o rychlé úspěchy, což zvyšuje riziko pro civilisty v křížové palbě.",
-        "en": "Gangs control much of the capital. Newly deployed international troops (including from El Salvador) seek quick wins, raising risks for civilians caught in the crossfire."
+        "cs": "Gangy ovládají velkou část hlavního města. Proti nim nasazené mezinárodní jednotky (mj. ze Salvadoru) usilují o rychlé úspěchy: při bezpečnostních operacích v Carrefouru 2.–10. prosince 2026 zahynulo nejméně 300 lidí a přes 30 tisíc muselo opustit domovy.",
+        "en": "Gangs control much of the capital. International forces deployed against them (including from El Salvador) are seeking quick results: security operations in Carrefour on 2–10 December 2026 killed at least 300 people and displaced over 30,000."
       },
       "sources": [
+        [
+          "The New Humanitarian (prosinec 2026)",
+          "https://www.thenewhumanitarian.org/node/264682"
+        ],
         [
           "ACLED",
           "https://acleddata.com/"
@@ -1250,6 +1326,68 @@
         ]
       ],
       "region": "americas"
+    },
+    {
+      "id": "cuba",
+      "level": "tension",
+      "lat": 23.13,
+      "lng": -82.36,
+      "scale": 3,
+      "since": 2026,
+      "phase": "2026-12-28",
+      "region": "americas",
+      "countries": [
+        "192"
+      ],
+      "acled": [
+        "Cuba"
+      ],
+      "sides": [
+        [
+          {
+            "c": "us"
+          }
+        ],
+        [
+          {
+            "c": "cu"
+          }
+        ]
+      ],
+      "name": {
+        "cs": "USA–Kuba",
+        "en": "United States–Cuba"
+      },
+      "place": {
+        "cs": "Kuba (Havana)",
+        "en": "Cuba (Havana)"
+      },
+      "start": {
+        "cs": "28. prosince 2026 (úder USA)",
+        "en": "28 December 2026 (US strike)"
+      },
+      "type": {
+        "cs": "Mezistátní napětí",
+        "en": "Interstate tension"
+      },
+      "summary": {
+        "cs": "Po týdnech tlaku, včetně omezení dodávek ropy a sankcí, provedly USA 28. prosince 2026 letecký úder stíhačkami F-35 na vojenské zařízení a loděnici v havanském přístavu. Podle prezidenta Trumpa šlo o likvidaci kubánského programu útočných dronů a raket. Američtí představitelé uvádějí, že šlo o jednorázovou akci a další údery nechystají, pokud Kuba neodpoví.",
+        "en": "After weeks of pressure, including restrictions on oil supplies and sanctions, the US carried out an F-35 air strike on 28 December 2026 against a military facility and shipyard in Havana harbour. President Trump said the aim was to destroy Cuba's attack drone and missile programme. US officials say it was a one-off operation and no further strikes are planned unless Cuba retaliates."
+      },
+      "sources": [
+        [
+          "NBC News (28. 12. 2026)",
+          "https://www.nbcnews.com/world/latin-america/us-launches-military-strike-cuba-rcna616710"
+        ],
+        [
+          "CBS News (28. 12. 2026)",
+          "https://www.cbsnews.com/news/cuba-us-military-strikes/"
+        ],
+        [
+          "CNBC (28. 12. 2026)",
+          "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html"
+        ]
+      ]
     }
   ]
 }

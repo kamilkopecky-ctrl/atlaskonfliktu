@@ -22,7 +22,7 @@ for c in conf["conflicts"]:
         assert c[k].get("cs") and c[k].get("en"), f"{c['id']}: {k} cs/en"
     ids.add(c["id"])
 for c in cyber["incidents"]:
-    assert c["kind"] in {"cyber", "hybrid"} and c["attribution"]["level"] in {"official", "researchers", "suspected"}, c["id"]
+    assert c["kind"] in {"cyber", "hybrid"} and c["attribution"]["level"] in {"official", "researchers", "suspected", "unknown"}, c["id"]
     for k in ("name", "summary"):
         assert c[k].get("cs") and c[k].get("en"), f"{c['id']}: {k}"
 for a in ai["items"]:

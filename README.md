@@ -14,7 +14,7 @@
 Projekt vznikl jako vzdělávací a popularizační nástroj. Má pomoci studentům, učitelům, novinářům i veřejnosti rychle se zorientovat v aktuálním dění. Ke každému záznamu uvádí zdroje a vysvětluje, jak data vznikají.
 
 **Co v atlasu najdete:**
-- **Ozbrojené konflikty:** 18 konfliktů rozdělených podle intenzity (válka, ozbrojené boje, napětí, mírový proces). Karty válek ukazují vlajky stran a počet dní od začátku války, symbol ☢ označuje jaderné mocnosti.
+- **Ozbrojené konflikty:** 19 konfliktů rozdělených podle intenzity (válka, ozbrojené boje, napětí, mírový proces). Karty válek ukazují vlajky stran a počet dní od začátku války, symbol ☢ označuje jaderné mocnosti.
 - **Kybernetické a hybridní operace:** kyberútoky, špionáž, sabotáže, drony nad státy NATO nebo poškozování podmořských kabelů. Oblouky vedou od státu, kterému je operace přičítána, k cílovým zemím, a u každé operace je uvedeno, kdo ji připsal a s jakou jistotou.
 - **AI zbraně:** volitelná vrstva se zdokumentovanými nasazeními plně autonomních a poloautonomních zbraní.
 - **Globus i plochá mapa** s regiony, časová osa, vyhledávání, filtry, čeština i angličtina.
@@ -33,7 +33,7 @@ Autorem je Institut výzkumu a vzdělávání v oblasti digitálních technologi
 The project is an educational and outreach tool. It helps students, teachers, journalists and the public get a quick overview of current events. Every entry lists its sources, and the methodology explains how the data are produced.
 
 **What you will find:**
-- **Armed conflicts:** 18 conflicts grouped by intensity (war, armed fighting, tension, peace process). War cards show the flags of the parties and the number of days since the war began; the ☢ symbol marks nuclear-armed states.
+- **Armed conflicts:** 19 conflicts grouped by intensity (war, armed fighting, tension, peace process). War cards show the flags of the parties and the number of days since the war began; the ☢ symbol marks nuclear-armed states.
 - **Cyber and hybrid operations:** cyber attacks, espionage, sabotage, drones over NATO states and undersea cable damage. Arcs run from the state an operation is attributed to towards the targeted countries, with who made the attribution and how confident it is.
 - **AI weapons:** an optional layer with documented combat uses of fully autonomous and semi-autonomous weapons.
 - **Globe and flat map** with regions, timeline, search, filters, Czech and English.
