@@ -16,6 +16,6 @@ return [
     'salt' => 'ZMENTE-NA-NAHODNY-RETEZEC',
     // Jak dlouho platí uložené zprávy (s)
     'news_ttl' => 3600,
-    // Tajný klíč pro webovou synchronizaci dat z GitHubu (api/sync.php?key=…); aspoň 20 náhodných znaků, prázdné = vypnuto
+    // Volitelný klíč pro webovou synchronizaci (api/sync.php?key=…); prázdné = adresa funguje bez klíče (max. 1× za 10 min)
     'sync_key' => '',
 ];

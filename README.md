@@ -123,7 +123,7 @@ Počítadlo návštěv neukládá IP adresy ani cookies. Ukládá jen jednodenn�
 
 Doporučený rytmus: **jednou měsíčně** revize podle Crisis Group CrisisWatch (vychází na začátku měsíce) a ACLED; **mimořádně** při vypuknutí války, příměří nebo oficiální atribuci.
 
-**Automatická týdenní aktualizace:** každé pondělí se data zrevidují a uloží do tohoto repozitáře. Na web je převezme `cron/sync_data.php` (cron na serveru, denně), nebo – pokud hosting umí jen cron přes URL – adresa `https://…/atlaskonfliktu/api/sync.php?key=KLÍČ` (klíč `sync_key` v `api/config.php`). Při změně se stáhnou `data/*.json` i `index.html`; předchozí verze zůstávají v `cache/prev-*`.
+**Automatická týdenní aktualizace:** každé pondělí se data zrevidují a uloží do tohoto repozitáře. Na web je převezme `cron/sync_data.php` (cron na serveru, denně), nebo – pokud hosting umí jen cron přes URL – adresa `https://www.e-bezpeci.cz/atlaskonfliktu/api/sync.php` (nejvýš 1× za 10 minut; volitelně s klíčem `sync_key` z `api/config.php`). Při změně se stáhnou `data/*.json` i `index.html`; předchozí verze zůstávají v `cache/prev-*`.
 
 ## Zdroje dat – co je k dispozici
 
